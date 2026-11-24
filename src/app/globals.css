@@ -1,0 +1,237 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+/* globals.css */
+@font-face {
+  font-family: "Poppins";
+  src: url("/fonts/Poppins-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("/fonts/Poppins-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("/fonts/Poppins-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("/fonts/Poppins-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("/fonts/Poppins-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@theme inline {
+  --color-soft-primary: #84d187;
+  --color-primary: #00b207;
+  --color-hard-primary: #2c742f;
+
+  --color-warning: #ff8a00;
+  --color-danger: #ea4b48;
+  --color-white: #ffffff;
+
+  --color-gray-05: #f2f2f2;
+  --color-gray-1: #e5e5e5;
+  --color-gray-2: #cccccc;
+  --color-gray-3: #b3b3b3;
+  --color-gray-4: #999999;
+  --color-gray-5: #808080;
+  --color-gray-6: #666666;
+  --color-gray-7: #4d4d4d;
+  --color-gray-8: #333333;
+  --color-gray-9: #1a1a1a;
+
+  --color-green-gray-05: #edf2ee;
+  --color-green-gray-1: #dae5da;
+  --color-green-gray-2: #b4ccb4;
+  --color-green-gray-3: #96b297;
+  --color-green-gray-4: #7a997c;
+  --color-green-gray-5: #618062;
+  --color-green-gray-6: #406b42;
+  --color-green-gray-7: #2b572e;
+  --color-green-gray-8: #173b1a;
+  --color-green-gray-9: #002603;
+
+  --font-poppins: "Poppins", sans-serif;
+}
+
+/* =========================================
+   Display
+   ========================================= */
+@utility d1r {
+  @apply text-[72px] font-poppins text-gray-9 font-normal;
+}
+@utility d1s {
+  @apply text-[72px] font-poppins text-gray-9 font-semibold;
+}
+
+/* =========================================
+   Headings (1 to 5)
+   ========================================= */
+@utility h1r {
+  @apply text-[56px] font-poppins text-gray-9 font-normal;
+}
+@utility h1s {
+  @apply text-[56px] font-poppins text-gray-9 font-semibold;
+}
+
+@utility h2r {
+  @apply text-[48px] font-poppins text-gray-9 font-normal;
+}
+@utility h2s {
+  @apply text-[48px] font-poppins text-gray-9 font-semibold;
+}
+
+@utility h3r {
+  @apply text-[40px] font-poppins text-gray-9 font-normal;
+}
+@utility h3s {
+  @apply text-[40px] font-poppins text-gray-9 font-semibold;
+}
+
+@utility h4r {
+  @apply text-[36px] font-poppins text-gray-9 font-normal;
+}
+@utility h4s {
+  @apply text-[36px] font-poppins text-gray-9 font-semibold;
+}
+
+@utility h5r {
+  @apply text-[32px] font-poppins text-gray-9 font-normal;
+}
+@utility h5s {
+  @apply text-[32px] font-poppins text-gray-9 font-semibold;
+}
+
+/* =========================================
+   Body (xxl, xl, lg, md, sm, tiny)
+   ========================================= */
+/* XXL (24px) */
+@utility bxr {
+  @apply text-[24px] font-poppins text-gray-9 font-normal;
+}
+@utility bxm {
+  @apply text-[24px] font-poppins text-gray-9 font-medium;
+}
+@utility bxs {
+  @apply text-[24px] font-poppins text-gray-9 font-semibold;
+}
+
+/* XL (20px) */
+@utility blr {
+  @apply text-[20px] font-poppins text-gray-9 font-normal;
+}
+@utility blm {
+  @apply text-[20px] font-poppins text-gray-9 font-medium;
+}
+@utility bls {
+  @apply text-[20px] font-poppins text-gray-9 font-semibold;
+}
+
+/* Large (18px) */
+@utility bgr {
+  @apply text-[18px] font-poppins text-gray-9 font-normal;
+}
+@utility bgm {
+  @apply text-[18px] font-poppins text-gray-9 font-medium;
+}
+@utility bgs {
+  @apply text-[18px] font-poppins text-gray-9 font-semibold;
+}
+
+/* Medium (16px) */
+@utility bmr {
+  @apply text-[16px] font-poppins text-gray-9 font-normal;
+}
+@utility bmm {
+  @apply text-[16px] font-poppins text-gray-9 font-medium;
+}
+@utility bms {
+  @apply text-[16px] font-poppins text-gray-9 font-semibold;
+}
+
+/* Small (14px) */
+@utility bsr {
+  @apply text-[14px] font-poppins text-gray-9 font-normal;
+}
+@utility bsm {
+  @apply text-[14px] font-poppins text-gray-9 font-medium;
+}
+@utility bss {
+  @apply text-[14px] font-poppins text-gray-9 font-semibold;
+}
+
+/* Tiny (12px) */
+@utility btr {
+  @apply text-[12px] font-poppins text-gray-9 font-normal;
+}
+@utility btm {
+  @apply text-[12px] font-poppins text-gray-9 font-medium;
+}
+@utility bts {
+  @apply text-[12px] font-poppins text-gray-9 font-semibold;
+}
+
+.wrapper {
+  @apply mx-75;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Popins, Helvetica, sans-serif;
+}
+
+/* =========================================
+                EmblaCarousel
+   ========================================= */
+
+.embla__viewport {
+  overflow: hidden;
+}
+
+.embla__container {
+  display: flex;
+  touch-action: pan-y pinch-zoom;
+}
+
+.embla__slide {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+.embla__prev,
+.embla__next {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px, solid, rgb(230, 230, 230);
+  color: #000000;
+  transition: all 0.2s ease-in-out;
+}
+
+.embla__prev:hover,
+.embla__next:hover {
+  background-color: #00b207;
+  color: white;
+}
