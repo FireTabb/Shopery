@@ -1,8 +1,8 @@
-import ProductCard from "../../products/components/product-card/product-card";
-import type { Product } from "../../products/types/product";
-import { mapProduct } from "../../products/mapper/product.mapper";
-import { getFeaturedProducts } from "../../products/services/product-service";
-import { SectionHeader } from "./section-header";
+import ProductCard from "../../../products/components/product-card/product-card";
+import type { Product } from "../../../products/types/product";
+import { mapProduct } from "../../../products/mapper/product.mapper";
+import { getFeaturedProducts } from "../../../products/services/product-service";
+import { SectionHeader } from "./../section-header";
 
 async function FeaturedProducts() {
   const databaseProducts = await getFeaturedProducts();

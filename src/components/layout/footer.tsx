@@ -2,7 +2,7 @@ import Link from "next/link";
 
 function Footer() {
   return (
-    <footer className="w-full font-poppins">
+    <footer className="w-full font-poppins mt-10">
       {/* --- Newsletter Section --- */}
       <div className="bg-gray-05 py-10 border-b border-gray-1">
         <div className="container mx-auto px-4 max-w-[1320px] flex flex-col lg:flex-row items-center justify-between gap-6">

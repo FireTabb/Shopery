@@ -48,6 +48,8 @@ export async function getProducts() {
       ascending: true,
     });
 
+  await new Promise((resolve) => setTimeout(resolve, 2000));
+
   if (error) {
     console.error("Error fetching products:", error);
     throw new Error("Could not fetch products.");
