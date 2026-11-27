@@ -39,7 +39,6 @@ async function ProductCard({ product }: ProductCardProps) {
       {/* Product Details */}
       <div className="mt-auto">
         <h3 className="bss text-gray-6 mb-1 line-clamp-1">{product.name}</h3>
-
         <div className="flex items-center justify-between mt-2">
           <div className="flex flex-col">
             <span className="bms font-semibold text-gray-9">${product.price.toFixed(2)}</span>

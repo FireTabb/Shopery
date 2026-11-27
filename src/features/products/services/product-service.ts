@@ -2,6 +2,7 @@ import "server-only";
 
 import { createClient } from "@/src/lib/supabase/server";
 import type { QueryData } from "@supabase/supabase-js";
+import { setTimeout } from "timers";
 
 const PRODUCT_SELECT = `
   id,
@@ -57,6 +58,8 @@ export async function getProducts() {
 
 export async function getFeaturedProducts() {
   const supabase = await createClient();
+
+  await new Promise((resolve) => setTimeout(resolve, 3000));
 
   const { data, error } = await productsQuery(supabase)
     .eq("is_active", true)
