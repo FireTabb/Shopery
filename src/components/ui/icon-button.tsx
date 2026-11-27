@@ -7,7 +7,7 @@ interface IconButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   children: React.ReactNode;
   size?: ButtonSize;
-  icon?: React.ReactNode; // پراپ اختیاری برای آیکون (اگر پاس داده نشود، از فلش پیش‌فرض استفاده می‌کند)
+  icon?: React.ReactNode;
 }
 
 export function IconButton({

@@ -6,7 +6,7 @@ type QuickViewButtonProps = {
   productId: string;
 };
 
-export function QuickViewButton({ productId }: QuickViewButtonProps) {
+function QuickViewButton({ productId }: QuickViewButtonProps) {
   const handleClick = () => {
     // The QuickView logic will be implemented here using the productId
     console.log(`Opening QuickView for product: ${productId}`);
@@ -42,3 +42,5 @@ export function QuickViewButton({ productId }: QuickViewButtonProps) {
     </button>
   );
 }
+
+export default QuickViewButton;

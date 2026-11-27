@@ -1,10 +1,14 @@
-import { WishlistButton } from "@/src/features/wishlist/wishlist-button";
-import HomeHero  from "@/src/features/home/components/home-hero/home-hero";
+import HomeHero from "@/src/features/home/components/home-hero/home-hero";
+import FeaturedProducts from "@/src/features/home/components/featured-products";
+import { Suspense } from "react";
 
-function page() {
+async function page() {
   return (
     <div>
       <HomeHero />
+      <Suspense fallback={<p>Loading...</p>}>
+        <FeaturedProducts />
+      </Suspense>
     </div>
   );
 }

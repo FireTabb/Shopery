@@ -7,7 +7,7 @@ type AddToCartButtonProps = {
   isInCart?: boolean;
 };
 
-export function AddToCartButton({ productId, isInCart = false }: AddToCartButtonProps) {
+function AddToCartButton({ productId, isInCart = false }: AddToCartButtonProps) {
   const handleClick = () => {
     // The AddToCart logic will be implemented here using the productId
     console.log(`Adding product ${productId} to cart`);
@@ -41,3 +41,5 @@ export function AddToCartButton({ productId, isInCart = false }: AddToCartButton
     </button>
   );
 }
+
+export default AddToCartButton;

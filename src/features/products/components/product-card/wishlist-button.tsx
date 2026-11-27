@@ -7,7 +7,7 @@ type WishlistButtonProps = {
   isWishlisted?: boolean;
 };
 
-export function WishlistButton({ productId, isWishlisted = false }: WishlistButtonProps) {
+function WishlistButton({ productId, isWishlisted = false }: WishlistButtonProps) {
   const handleClick = () => {
     console.log(
       isWishlisted ? `Removing ${productId} from wishlist` : `Adding ${productId} to wishlist`,
@@ -19,12 +19,8 @@ export function WishlistButton({ productId, isWishlisted = false }: WishlistButt
       onClick={handleClick}
       aria-pressed={isWishlisted}
       className={clsx(
-        "w-10 h-10 rounded-full flex items-center justify-center border shadow-sm transition-all duration-200 group",
-
-        // Base State
+        "group/wishlist w-10 h-10 rounded-full flex items-center justify-center border shadow-sm transition-all duration-200",
         isWishlisted ? "bg-white border-gray-1 text-primary" : "bg-white border-gray-1 text-gray-8",
-
-        // Hover State (always overrides base state)
         "hover:bg-primary hover:text-white hover:border-primary",
       )}
       aria-label={isWishlisted ? "Remove from Wishlist" : "Add to Wishlist"}
@@ -35,11 +31,10 @@ export function WishlistButton({ productId, isWishlisted = false }: WishlistButt
         fill="none"
         stroke="currentColor"
         className={clsx(
-          "w-5 h-5 transition-all duration-200 group-hover:scale-110",
-
-          // SVG Logic: Solid when wishlisted, but turns into an outline on hover
+          "w-5 h-5 transition-all duration-200",
+          "group-hover/wishlist:scale-110",
           isWishlisted
-            ? "fill-current stroke-0 group-hover:fill-transparent group-hover:stroke-2"
+            ? "fill-current stroke-0 group-hover/wishlist:fill-transparent group-hover/wishlist:stroke-2"
             : "fill-transparent stroke-2",
         )}
       >
@@ -52,3 +47,5 @@ export function WishlistButton({ productId, isWishlisted = false }: WishlistButt
     </button>
   );
 }
+
+export default WishlistButton;
