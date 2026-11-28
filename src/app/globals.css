@@ -266,7 +266,7 @@
 }
 
 .wrapper {
-  @apply 2xl:mx-75 xl:mx-60 lg:mx-50 md:mx-30 sm:mx-10;
+  @apply 2xl:mx-75 xl:mx-60 lg:mx-50 md:mx-30 mx-10;
 }
 
 section {

@@ -65,15 +65,15 @@ function BlogCard({
         </div>
 
         {/* عنوان */}
-        {/* 3. اضافه کردن transition-colors و group-hover:text-green-600 */}
-        <h3 className="mt-4 text-[17px] font-semibold text-slate-800 leading-relaxed line-clamp-2 transition-colors duration-300 group-hover:text-green-600">
+        {/* 3. اضافه کردن transition-colors و group-hover:text-primary */}
+        <h3 className="mt-4 text-[17px] font-semibold text-slate-800 leading-relaxed line-clamp-2 transition-colors duration-300 group-hover:text-primary">
           {title}
         </h3>
 
         {/* لینک ادامه مطلب */}
         <Link
           href={href}
-          className="mt-auto pt-5 inline-flex items-center gap-2 text-sm font-bold text-green-600 hover:text-green-700 transition-colors group/link"
+          className="mt-auto pt-5 inline-flex items-center gap-2 text-sm font-bold text-primary hover:text-hard-primary transition-colors group/link"
         >
           Read More
           {/* با اضافه شدن group به کل کارت، این فلش هم وقتی روی کل کارت hover شود حرکت می‌کند */}

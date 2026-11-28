@@ -1,9 +1,9 @@
-import { getCategories } from "@/src/features/categories/servicies/category-service";
+import { getCategoriesWithProductCount } from "@/src/features/categories/servicies/category-service";
 import TopCategoriesSlider from "./top-categories-slider";
 import { SectionHeader } from "../section-header";
 
 async function TopCategory() {
-  const categories = await getCategories();
+  const categories = await getCategoriesWithProductCount();
 
   return (
     <section>

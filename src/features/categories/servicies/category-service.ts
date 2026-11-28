@@ -3,6 +3,7 @@ import "server-only";
 import { createClient } from "@/src/lib/supabase/server";
 import type { QueryData } from "@supabase/supabase-js";
 
+// Shared category columns
 const CATEGORY_SELECT = `
   id,
   name,
@@ -11,35 +12,64 @@ const CATEGORY_SELECT = `
   image_url
 `;
 
+// Category columns with related products count
+const CATEGORY_WITH_COUNT_SELECT = `
+  ${CATEGORY_SELECT},
+  products(count)
+`;
+
 type SupabaseClient = Awaited<ReturnType<typeof createClient>>;
 
-const categoryQuery = (supabase: SupabaseClient) =>
-  supabase.from("categories").select(`${CATEGORY_SELECT},products(count)`);
+// Category queries
+const getCategoryQuery = (supabase: SupabaseClient) =>
+  supabase.from("categories").select(CATEGORY_SELECT);
 
-type CategoryData = QueryData<ReturnType<typeof categoryQuery>>;
+const getCategoryWithCountQuery = (supabase: SupabaseClient) =>
+  supabase.from("categories").select(CATEGORY_WITH_COUNT_SELECT);
 
-export type DatabaseCategory = CategoryData[number];
+// Database types inferred from queries
+export type DatabaseCategory = QueryData<ReturnType<typeof getCategoryQuery>>[number];
 
-export type CategoryWithProductCount = DatabaseCategory & {
+type DatabaseCategoryWithCount = QueryData<ReturnType<typeof getCategoryWithCountQuery>>[number];
+
+// Transformed category type
+export type CategoryWithProductCount = Omit<DatabaseCategoryWithCount, "products"> & {
   productCount: number;
 };
 
+// Fetch categories without product count
 export async function getCategories() {
   const supabase = await createClient();
 
- await new Promise((resolve) => setTimeout(resolve, 3000));
+  const { data, error } = await getCategoryQuery(supabase);
 
-  const { data, error } = await categoryQuery(supabase);
+  if (error) throw new Error("Could not fetch categories.");
 
-  if (error) {
-    console.error("Error fetching categories:", error);
-    throw new Error("Could not fetch categories.");
-  }
+  return data;
+}
+
+// Fetch categories with product count, sorted by product count
+export async function getCategoriesWithProductCount() {
+  const supabase = await createClient();
+
+  const { data, error } = await getCategoryWithCountQuery(supabase);
+
+  if (error) throw new Error("Could not fetch categories.");
 
   return data
-    .map((category) => ({
+    .map(({ products, ...category }) => ({
       ...category,
-      productCount: category.products[0]?.count ?? 0,
+      productCount: products[0]?.count ?? 0,
     }))
     .sort((a, b) => b.productCount - a.productCount);
+}
+
+export async function getCategoryIdBySlug(slug: string) {
+  const supabase = await createClient();
+
+  const { data, error } = await supabase.from("categories").select("id").eq("slug", slug);
+
+  if (error) throw new Error("Could not fetch categories.");
+
+  return data;
 }

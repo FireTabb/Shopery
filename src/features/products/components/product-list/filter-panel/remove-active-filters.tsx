@@ -1,0 +1,45 @@
+"use client";
+
+import { X } from "lucide-react";
+import { useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+
+type RemoveActiveFiltersProps = {
+  filters: [string, string | number][];
+};
+
+function RemoveActiveFilters({ filters }: RemoveActiveFiltersProps) {
+  const pathname = usePathname();
+  const { replace } = useRouter();
+
+  const searchParams = useSearchParams();
+
+  function handleRemoveFilter(e: React.MouseEvent<HTMLButtonElement>) {
+    const filter = e.currentTarget.value;
+    const params = new URLSearchParams(searchParams);
+    params.delete(filter);
+
+    replace(`${pathname}?${params}`)
+  }
+
+  return (
+    <div className="flex flex-wrap items-center gap-3 text-sm">
+      <span className="text-gray-500">Active Filters:</span>
+      {filters.map(([key, value]) => (
+        <div
+          key={key}
+          className="flex items-center gap-2 bg-gray-100 text-gray-800 px-3 py-1 rounded-xs border border-gray-200 bsm"
+        >
+          <span>{key !== "minPrice" && key !== "maxPrice" && `${value}`}</span>
+          <span>{key === "minPrice" && `min - $${value}`}</span>
+          <span>{key === "maxPrice" && `max - $${value}`}</span>
+          <button onClick={handleRemoveFilter} value={key} className="text-gray-500 hover:text-gray-800 outline-none">
+            <X className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export default RemoveActiveFilters;

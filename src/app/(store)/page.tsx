@@ -7,7 +7,7 @@ import { CategorySkeleton } from "@/src/features/categories/components/category-
 import TopSellingProducts from "@/src/features/home/components/top-sell-products/top-selling-products";
 import BlogCard from "@/src/features/blogs/components/blog-card";
 
-async function page() {
+function page() {
   return (
     <div>
       <HomeHero />
