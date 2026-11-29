@@ -1,5 +1,6 @@
 import ProductsPage from "@/src/features/products/components/product-list/products-page";
 import { ProductSearchParams } from "@/src/features/products/types/product-filters";
+import { Suspense } from "react";
 
 type PageProps = {
   searchParams: Promise<ProductSearchParams>;
@@ -7,7 +8,9 @@ type PageProps = {
 async function page({ searchParams }: PageProps) {
   return (
     <div>
-      <ProductsPage searchParams={searchParams} />
+      <Suspense fallback={<p className="wrapper">Loading...</p>}>
+        <ProductsPage searchParams={searchParams} />
+      </Suspense>
     </div>
   );
 }

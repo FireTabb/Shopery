@@ -1,22 +1,34 @@
-import { Suspense } from "react";
 import FilterPanel from "./filter-panel/filter-panel";
 import ProductsGrid from "./products-grid";
 import { ProductSearchParams } from "../../types/product-filters";
-import { Spinner } from "@/src/components/ui/Spinner";
+import { getProducts } from "../../services/product-service";
+import { Product } from "../../types/product";
+import { mapProduct } from "../../mapper/product.mapper";
 
 type ProductsPageProps = {
   searchParams: Promise<ProductSearchParams>;
 };
 
-function ProductsPage({ searchParams }: ProductsPageProps) {
+async function ProductsPage({ searchParams }: ProductsPageProps) {
+  const params = await searchParams;
+
+  const databaseProducts = await getProducts({
+    category: params?.category,
+    minPrice: params?.minPrice ? Number(params.minPrice) : undefined,
+    maxPrice: params?.maxPrice ? Number(params.maxPrice) : undefined,
+    rate: params?.rate ? Number(params.rate) : undefined,
+    sort: params?.sort,
+    page: params?.page ? Number(params.page) : undefined,
+  });
+
+  const products: Product[] = databaseProducts.map((databaseProduct) =>
+    mapProduct(databaseProduct),
+  );
+
   return (
     <div className="wrapper">
-      <Suspense fallback={<p>loading...</p>}>
-        <FilterPanel searchParams={searchParams} />
-      </Suspense>
-      <Suspense key={"all"} fallback={<Spinner color="black" />}>
-        <ProductsGrid searchParams={searchParams} />
-      </Suspense>
+      <FilterPanel foundProductsCount={products.length} params={params} />
+      <ProductsGrid products={products} />
     </div>
   );
 }

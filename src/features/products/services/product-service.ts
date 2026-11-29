@@ -118,3 +118,19 @@ export async function getProductBySlug(slug: string) {
 
   return data;
 }
+
+export async function getProductById(id: string) {
+  const supabase = await createClient();
+
+  const { data, error } = await productsQuery(supabase)
+    .eq("id", id)
+    .eq("is_active", true)
+    .maybeSingle();
+
+  if (error) {
+    console.error("Error fetching product:", error);
+    throw new Error("Could not fetch product.");
+  }
+
+  return data;
+}

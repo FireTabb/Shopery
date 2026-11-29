@@ -8,11 +8,11 @@ import RemoveActiveFilters from "./remove-active-filters";
 import { ProductSearchParams } from "../../../types/product-filters";
 
 type FilterPanelProps = {
-  searchParams: Promise<ProductSearchParams>;
+  params: ProductSearchParams;
+  foundProductsCount: number;
 };
 
-async function FilterPanel({ searchParams }: FilterPanelProps) {
-  const params = await searchParams;
+async function FilterPanel({ params, foundProductsCount }: FilterPanelProps) {
   const filters = Object.entries(params);
 
   return (
@@ -44,7 +44,7 @@ async function FilterPanel({ searchParams }: FilterPanelProps) {
 
         {/* --- RESULTS COUNT --- */}
         <div className="text-sm text-gray-600 whitespace-nowrap">
-          <span className="bsm text-gray-900">2,547</span> Results found.
+          <span className="bsm text-gray-900">{foundProductsCount}</span> Results found.
         </div>
       </div>
     </div>

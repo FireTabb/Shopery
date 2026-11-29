@@ -1,15 +1,17 @@
 "use client";
 
 import clsx from "clsx";
+import { useProductQuickView } from "@/src/features/products/components/product-quick-view/quick-view-contex/use-product-quick-view";
 
 type QuickViewButtonProps = {
   productId: string;
 };
 
 function QuickViewButton({ productId }: QuickViewButtonProps) {
+  const { openQuickView } = useProductQuickView();
+
   const handleClick = () => {
-    // The QuickView logic will be implemented here using the productId
-    console.log(`Opening QuickView for product: ${productId}`);
+    openQuickView(productId);
   };
 
   return (

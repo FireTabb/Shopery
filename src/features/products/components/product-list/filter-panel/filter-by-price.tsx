@@ -1,7 +1,7 @@
 "use client";
 
 import { useSearchParams, usePathname, useRouter } from "next/navigation";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, X } from "lucide-react";
 import { useState } from "react";
 
 function FilterByPrice() {
@@ -38,10 +38,6 @@ function FilterByPrice() {
 
   return (
     <div className="relative w-full sm:w-auto">
-      {/*
-       * In a real scenario, this would trigger a dropdown/popover.
-       * Here we build the visual representation of the trigger.
-       */}
       <button
         onClick={() => setIsOpen((prev) => !prev)}
         className="flex items-center justify-between border border-gray-300 rounded-xs px-4 py-2 text-sm text-gray-500 bg-white hover:border-gray-400 w-full sm:min-w-[160px]"
@@ -50,13 +46,16 @@ function FilterByPrice() {
         <ChevronDown className="w-4 h-4" />
       </button>
 
-      {/*
-       * Visual Representation of the Price Inputs (Hidden by default in real app, shown here for UI structure)
-       * You can uncomment this block to see how the min/max inputs would look.
-       */}
-
       {isOpen && (
         <div className="absolute top-full left-0 mt-2 p-4 bg-white border border-gray-200 rounded-xs shadow-lg z-10 w-64 flex flex-col gap-3">
+          <div className="flex justify-end">
+            <button
+              onClick={() => setIsOpen(false)}
+              className="w-fit text-sm bsm hover:text-gray-4"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
           <div className="flex items-center gap-2">
             <input
               value={minPrice ?? ""}
