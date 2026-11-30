@@ -12,8 +12,20 @@ export type ProductImage = {
   isPrimary: boolean;
 };
 
+export type Brand = {
+  id: string;
+  name: string;
+};
+
+export type tags = {
+  id: string;
+  name: string;
+};
+
 export type Product = {
   id: string;
+  brand: Brand;
+  tags: tags[];
   category: Category;
   createdAt: string;
   description: string | null;

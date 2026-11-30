@@ -33,14 +33,40 @@ function QuickViewPanelHead({ product }: QuickViewPanelHeadProps) {
       {/* Pricing Section */}
       <div className="flex items-center gap-3 mb-6">
         {product.discountedPrice && (
-          <span className="blm text-gray-400 line-through">${product.price}</span>
+          <>
+            <span className="blm text-gray-400 line-through">${product.price}</span>
+            <span className="bxm text-primary">${product.discountedPrice}</span>
+            <span className="bss text-red-500 bg-red-50 px-2 py-1 rounded-md">
+              {product.discountPercentage}% Off
+            </span>
+          </>
         )}
-        <span className="bxm text-primary">${product.discountedPrice}</span>
-        {product.discountPercentage && (
-          <span className="bss text-red-500 bg-red-50 px-2 py-1 rounded-md">
-            {product.discountPercentage}% Off
-          </span>
-        )}
+
+        {!product.discountedPrice && <span className="bxm text-primary">${product.price}</span>}
+      </div>
+
+      {/* Brand & Share Actions */}
+      <div className="flex items-center justify-between mb-6">
+        <div className="flex items-center gap-2">
+          <span className="bms text-gray-900">Brand:</span>
+          <span className="bsr text-gray-500">{product.brand.name}</span>
+        </div>
+
+        <div className="flex items-center gap-3">
+          <span className="bss text-gray-900">Share items:</span>
+          <button className="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center hover:bg-hard-primary transition-colors">
+            <div className="w-4 h-4">F</div>
+          </button>
+          <button className="w-8 h-8 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+            <div className="w-4 h-4">T</div>
+          </button>
+          <button className="w-8 h-8 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+            <div className="w-4 h-4">P</div> {/* Placeholder for Pinterest */}
+          </button>
+          <button className="w-8 h-8 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+            <div className="w-4 h-4">I</div>
+          </button>
+        </div>
       </div>
     </>
   );

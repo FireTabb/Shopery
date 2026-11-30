@@ -41,7 +41,18 @@ async function ProductCard({ product }: ProductCardProps) {
         <h3 className="bss text-gray-6 mb-1 line-clamp-1">{product.name}</h3>
         <div className="flex items-center justify-between mt-2">
           <div className="flex flex-col">
-            <span className="bms font-semibold text-gray-9">${product.price.toFixed(2)}</span>
+            <div className="flex gap-1">
+              {product.discountedPrice && (
+                <>
+                  <span className="bms text-gray-9">${product.discountedPrice}</span>
+                  <span className="bmr text-gray-400 line-through">${product.price}</span>
+                </>
+              )}
+
+              {!product.discountedPrice && (
+                <span className="bms font-semibold text-gray-9">${product.price.toFixed(2)}</span>
+              )}
+            </div>
 
             {/* Rating */}
             <div className="flex items-center gap-0.5 mt-1">

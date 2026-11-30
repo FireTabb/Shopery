@@ -6,9 +6,14 @@ import { mapImages } from "./images.mapper";
 export function mapProduct(row: DatabaseProduct): Product {
   return {
     id: row.id,
+    tags:
+      row.product_tags
+        ?.map((productTag) => productTag.tag)
+        .filter((tag): tag is NonNullable<typeof tag> => Boolean(tag)) ?? [],
     category: row.category,
     name: row.name,
     price: row.price,
+    brand: row.brand,
     discountPercentage: row.discount_percentage,
     discountedPrice: calculateDiscountedPrice(row.price, row.discount_percentage),
     images: mapImages(row.images),

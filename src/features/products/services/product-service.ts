@@ -20,6 +20,16 @@ const PRODUCT_SELECT = `
     name,
     slug
   ),
+  brand:brands (
+    id,
+    name
+  ),
+  product_tags (
+    tag:tags (
+      id,
+      name
+    )
+  ),
   images:product_images (
     id,
     image_url,

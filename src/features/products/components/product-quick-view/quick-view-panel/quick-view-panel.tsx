@@ -74,7 +74,7 @@ function QuickViewPanel({ product }: ProductQuickViewProps) {
               <span className="bms text-gray-900 w-20 shrink-0">Category:</span>
               <span className="bmr text-gray-500">{product.category.name}</span>
             </div>
-            {/* <div className="flex items-start gap-2">
+            <div className="flex items-start gap-2">
               <span className="bms text-gray-900 w-20 shrink-0">Tag:</span>
               <div className="flex flex-wrap gap-2">
                 {product.tags.map((tag, index) => (
@@ -82,11 +82,11 @@ function QuickViewPanel({ product }: ProductQuickViewProps) {
                     key={index}
                     className="bmr text-gray-500 hover:text-primary cursor-pointer transition-colors"
                   >
-                    {tag}
+                    {tag.name + ","}
                   </span>
                 ))}
               </div>
-            </div> */}
+            </div>
           </div>
         </div>
       </div>
