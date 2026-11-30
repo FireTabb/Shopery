@@ -4,7 +4,7 @@ export type Category = {
   slug: string;
 };
 
-export type Image = {
+export type ProductImage = {
   id: string;
   altText: string | null;
   displayOrder: number | null;
@@ -18,7 +18,7 @@ export type Product = {
   createdAt: string;
   description: string | null;
   discountPercentage: number | null;
-  images: Image[];
+  images: ProductImage[];
   isFeatured: boolean;
   name: string;
   price: number;

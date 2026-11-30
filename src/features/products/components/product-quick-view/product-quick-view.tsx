@@ -3,6 +3,8 @@
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 import type { DatabaseProduct } from "../../services/product-service";
+import QuickViewPanel from "./quick-view-panel/quick-view-panel";
+import { mapProduct } from "../../mapper/product.mapper";
 
 type ProductResponse = {
   product: DatabaseProduct;
@@ -10,7 +12,7 @@ type ProductResponse = {
 
 function ProductQuickView({ productId }: { productId: string }) {
   const {
-    data: product,
+    data: databaseProduct,
     isError,
     isPending,
     error,
@@ -36,7 +38,13 @@ function ProductQuickView({ productId }: { productId: string }) {
     return <div>{error.message}</div>;
   }
 
-  return <div>{product.name}</div>;
+  const product = mapProduct(databaseProduct);
+
+  return (
+    <div>
+      <QuickViewPanel product={product} />
+    </div>
+  );
 }
 
 export default ProductQuickView;
