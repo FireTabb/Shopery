@@ -34,3 +34,4 @@ export async function getBrandIdByName(name: string) {
 
   return data;
 }
+

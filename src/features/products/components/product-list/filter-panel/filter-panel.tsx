@@ -7,6 +7,7 @@ import { Suspense } from "react";
 import RemoveActiveFilters from "./remove-active-filters";
 import { ProductSearchParams } from "../../../types/product-filters";
 import FilterByBrandLoader from "./filter-by-brand-loader";
+import FilterByTagLoader from "./filter-by-tag-loader";
 
 type FilterPanelProps = {
   params: ProductSearchParams;
@@ -40,6 +41,10 @@ async function FilterPanel({ params, foundProductsCount }: FilterPanelProps) {
 
         {/* --- RIGHT SIDE: SORT BY --- */}
         <SortBy />
+      </div>
+      <div className="flex flex-wrap mb-5 items-center gap-3 bgs w-full lg:w-auto">
+        tags:
+        <FilterByTagLoader />
       </div>
 
       {/* --- BOTTOM ROW: ACTIVE FILTERS AND RESULTS COUNT --- */}

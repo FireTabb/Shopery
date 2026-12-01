@@ -4,7 +4,7 @@ import { X } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 type RemoveActiveFiltersProps = {
-  filters: [string, string | number][];
+  filters: [string, string | number | string[]][];
 };
 
 function RemoveActiveFilters({ filters }: RemoveActiveFiltersProps) {
@@ -18,7 +18,7 @@ function RemoveActiveFilters({ filters }: RemoveActiveFiltersProps) {
     const params = new URLSearchParams(searchParams);
     params.delete(filter);
 
-    replace(`${pathname}?${params}`)
+    replace(`${pathname}?${params}`);
   }
 
   return (
@@ -29,10 +29,15 @@ function RemoveActiveFilters({ filters }: RemoveActiveFiltersProps) {
           key={key}
           className="flex items-center gap-2 bg-gray-100 text-gray-800 px-3 py-1 rounded-xs border border-gray-200 bsm"
         >
-          <span>{key !== "minPrice" && key !== "maxPrice" && `${value}`}</span>
-          <span>{key === "minPrice" && `min - $${value}`}</span>
-          <span>{key === "maxPrice" && `max - $${value}`}</span>
-          <button onClick={handleRemoveFilter} value={key} className="text-gray-500 hover:text-gray-800 outline-none">
+          {key !== "minPrice" && key !== "maxPrice" && key !== "tags" && <span>{value}</span>}
+          {key === "minPrice" && <span> min - ${value}</span>}
+          {key === "maxPrice" && <span> max - ${value}</span>}
+          {key === "tags" && <span>tags - {value + ","}</span>}
+          <button
+            onClick={handleRemoveFilter}
+            value={key}
+            className="text-gray-500 hover:text-gray-800 outline-none"
+          >
             <X className="w-3.5 h-3.5" />
           </button>
         </div>

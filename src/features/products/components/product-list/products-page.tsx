@@ -12,7 +12,10 @@ type ProductsPageProps = {
 async function ProductsPage({ searchParams }: ProductsPageProps) {
   const params = await searchParams;
 
+  const selectedTags = Array.isArray(params.tags) ? params.tags : params.tags ? [params.tags] : [];
+
   const databaseProducts = await getProducts({
+    tags: selectedTags,
     category: params?.category,
     brand: params?.brand,
     minPrice: params?.minPrice ? Number(params.minPrice) : undefined,

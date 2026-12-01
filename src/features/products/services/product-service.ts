@@ -5,6 +5,7 @@ import type { QueryData } from "@supabase/supabase-js";
 import { ProductSearchParams } from "../types/product-filters";
 import { getCategoryIdBySlug } from "../../categories/servicies/category-service";
 import { getBrandIdByName } from "../../brands/servicies/brand-service";
+import { getTagIdByNames } from "../../tags/servicies/tag-service";
 
 const PRODUCT_SELECT = `
   id,
@@ -30,6 +31,9 @@ const PRODUCT_SELECT = `
       id,
       name
     )
+  ),
+  matching_tags:product_tags!inner (
+  tag_id
   ),
   images:product_images (
     id,
@@ -58,6 +62,16 @@ export async function getProducts(filters?: ProductSearchParams) {
     const categoryId = await getCategoryIdBySlug(filters?.category);
     query = query.eq("category_id", categoryId[0].id);
   }
+
+  if (filters?.tags && filters?.tags.length > 0) {
+    const tagIds = await getTagIdByNames(filters.tags);
+    if (tagIds.length === 0) {
+      return [];
+    }
+    console.log('tag idsssssssssssssss : ' , tagIds)
+    query = query.in("matching_tags.tag_id", tagIds);
+  }
+
   if (filters?.brand) {
     const brandId = await getBrandIdByName(filters?.brand);
     query = query.eq("brand_id", brandId[0].id);
