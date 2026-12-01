@@ -1,9 +1,10 @@
 import FilterPanel from "./filter-panel/filter-panel";
 import ProductsGrid from "./products-grid";
 import { ProductSearchParams } from "../../types/product-filters";
-import { getProducts } from "../../services/product-service";
+import { getProducts, PAGE_SIZE } from "../../services/product-service";
 import { Product } from "../../types/product";
 import { mapProduct } from "../../mapper/product.mapper";
+import ProductsPagination from "../products-pagination";
 
 type ProductsPageProps = {
   searchParams: Promise<ProductSearchParams>;
@@ -14,7 +15,14 @@ async function ProductsPage({ searchParams }: ProductsPageProps) {
 
   const selectedTags = Array.isArray(params.tags) ? params.tags : params.tags ? [params.tags] : [];
 
-  const databaseProducts = await getProducts({
+  const requestedPage = Number(params.page);
+  const page = Number.isInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
+
+  const {
+    products: databaseProducts,
+    totalCount,
+    invalidPage,
+  } = await getProducts({
     tags: selectedTags,
     category: params?.category,
     brand: params?.brand,
@@ -22,8 +30,10 @@ async function ProductsPage({ searchParams }: ProductsPageProps) {
     maxPrice: params?.maxPrice ? Number(params.maxPrice) : undefined,
     rate: params?.rate ? Number(params.rate) : undefined,
     sort: params?.sort,
-    page: params?.page ? Number(params.page) : undefined,
+    page: page,
   });
+
+  const totalPages = Math.ceil(totalCount / PAGE_SIZE);
 
   const products: Product[] = databaseProducts.map((databaseProduct) =>
     mapProduct(databaseProduct),
@@ -31,8 +41,9 @@ async function ProductsPage({ searchParams }: ProductsPageProps) {
 
   return (
     <div className="wrapper">
-      <FilterPanel foundProductsCount={products.length} params={params} />
+      <FilterPanel foundProductsCount={totalCount} params={params} />
       <ProductsGrid products={products} />
+      <ProductsPagination currentPage={page} invalidPage={invalidPage} totalPages={totalPages} />
     </div>
   );
 }

@@ -16,6 +16,7 @@ function FilterByTag({ tags }: FilterByTagProps) {
 
   function handleSelect(tag: string) {
     const params = new URLSearchParams(searchParams);
+    params.delete("page");
 
     const selectedTags = params.getAll("tags");
     if (selectedTags.includes(tag)) {

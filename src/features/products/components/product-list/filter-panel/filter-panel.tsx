@@ -1,13 +1,12 @@
-import { X } from "lucide-react";
-import FilterByCategoryLoader from "./filter-by-category-loader";
+import FilterByCategoryLoader from "./filter-by-category/filter-by-category-loader";
 import FilterByPrice from "./filter-by-price";
 import FilterByRating from "./filter-by-rating";
 import SortBy from "./sort-by";
 import { Suspense } from "react";
 import RemoveActiveFilters from "./remove-active-filters";
 import { ProductSearchParams } from "../../../types/product-filters";
-import FilterByBrandLoader from "./filter-by-brand-loader";
-import FilterByTagLoader from "./filter-by-tag-loader";
+import FilterByBrandLoader from "./filter-by-brand/filter-by-brand-loader";
+import FilterByTagLoader from "./filter-by-tag/filter-by-tag-loader";
 
 type FilterPanelProps = {
   params: ProductSearchParams;
@@ -42,10 +41,12 @@ async function FilterPanel({ params, foundProductsCount }: FilterPanelProps) {
         {/* --- RIGHT SIDE: SORT BY --- */}
         <SortBy />
       </div>
-      <div className="flex flex-wrap mb-5 items-center gap-3 bgs w-full lg:w-auto">
-        tags:
-        <FilterByTagLoader />
-      </div>
+      <Suspense fallback={<p>loading tags...</p>}>
+        <div className="flex flex-wrap mb-5 items-center gap-3 bgs w-full lg:w-auto">
+          tags:
+          <FilterByTagLoader />
+        </div>
+      </Suspense>
 
       {/* --- BOTTOM ROW: ACTIVE FILTERS AND RESULTS COUNT --- */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pt-2">

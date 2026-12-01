@@ -11,7 +11,7 @@ async function FeaturedProducts() {
     .slice(0, 4);
 
   return (
-    <section className="wrapper mt-35">
+    <section className="wrapper mt-35 flex items-center flex-col">
       <SectionHeader header={"Featued Products"} href="/" />
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
         {products.map((product) => (

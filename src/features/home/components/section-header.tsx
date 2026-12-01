@@ -8,7 +8,7 @@ type ViewAllProps = {
 
 export function SectionHeader({ header, href, label = "View All" }: ViewAllProps) {
   return (
-    <div className="flex justify-between items-center mb-10">
+    <div className="flex w-full justify-between items-center mb-10">
       <h3 className="h5s xl:h3s">{header}</h3>
       <Link href={href} className="text-primary bms group flex gap-2">
         {`${label}`}

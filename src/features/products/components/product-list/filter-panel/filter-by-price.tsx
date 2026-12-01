@@ -16,6 +16,7 @@ function FilterByPrice() {
 
   function handleApply() {
     const params = new URLSearchParams(searchParams);
+    params.delete("page");
 
     if (minPrice) {
       params.set("minPrice", minPrice.toString());

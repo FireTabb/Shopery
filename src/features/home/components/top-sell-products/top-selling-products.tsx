@@ -5,7 +5,7 @@ import { getProducts } from "../../../products/services/product-service";
 import { SectionHeader } from "../section-header";
 
 async function TopSellingProducts() {
-  const databaseProducts = await getProducts();
+  const { products: databaseProducts } = await getProducts();
   const products: Product[] = databaseProducts
     .map((databaseProduct) => mapProduct(databaseProduct))
     .slice(0, 5);

@@ -21,6 +21,7 @@ function FilterByBrand({ brands }: FilterByBrandProps) {
 
     setSelectedBrand(value);
     const params = new URLSearchParams(searchParams);
+    params.delete("page");
     params.set("brand", value);
     replace(`${pathname}?${params.toString()}`);
   }

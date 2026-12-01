@@ -19,6 +19,7 @@ function FilterByCategory({ categories }: FilterByCategoryProps) {
   function handleChange(e: React.ChangeEvent<HTMLSelectElement>) {
     setSelectedCategory(e.target.value);
     const params = new URLSearchParams(searchParams);
+    params.delete("page");
     params.set("category", e.target.value);
 
     replace(`${pathname}?${params.toString()}`);

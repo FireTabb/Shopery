@@ -44,10 +44,12 @@ const PRODUCT_SELECT = `
   )
 `;
 
+export const PAGE_SIZE = 12;
+
 type SupabaseClient = Awaited<ReturnType<typeof createClient>>;
 
 const productsQuery = (supabase: SupabaseClient) =>
-  supabase.from("products").select(PRODUCT_SELECT);
+  supabase.from("products").select(PRODUCT_SELECT, { count: "exact" });
 
 type ProductsData = QueryData<ReturnType<typeof productsQuery>>;
 
@@ -58,6 +60,10 @@ export async function getProducts(filters?: ProductSearchParams) {
 
   let query = productsQuery(supabase).eq("is_active", true);
 
+  const page = Math.max(1, filters?.page ?? 1);
+  const from = (page - 1) * PAGE_SIZE;
+  const to = from + PAGE_SIZE - 1;
+
   if (filters?.category) {
     const categoryId = await getCategoryIdBySlug(filters?.category);
     query = query.eq("category_id", categoryId[0].id);
@@ -66,9 +72,8 @@ export async function getProducts(filters?: ProductSearchParams) {
   if (filters?.tags && filters?.tags.length > 0) {
     const tagIds = await getTagIdByNames(filters.tags);
     if (tagIds.length === 0) {
-      return [];
+      return { products: [], totalCount: 0, invalidPage: false };
     }
-    console.log('tag idsssssssssssssss : ' , tagIds)
     query = query.in("matching_tags.tag_id", tagIds);
   }
 
@@ -87,35 +92,52 @@ export async function getProducts(filters?: ProductSearchParams) {
   // }
   switch (filters?.sort) {
     case "price-asc":
-      query = query.order("price", { ascending: true });
+      query = query.order("price", { ascending: true }).order("id", { ascending: true });
       break;
     case "price-desc":
-      query = query.order("price", { ascending: false });
+      query = query.order("price", { ascending: false }).order("id", { ascending: true });
       break;
     case "date-latest":
-      query = query.order("created_at", { ascending: false });
+      query = query.order("created_at", { ascending: false }).order("id", { ascending: true });
       break;
     case "date-oldest":
-      query = query.order("created_at", { ascending: true });
+      query = query.order("created_at", { ascending: true }).order("id", { ascending: true });
       break;
   }
 
   // Default ordering
+  query = query.order("created_at", { ascending: false }).order("id", { ascending: true });
+
+  // Default image ordering
   query = query.order("display_order", {
     referencedTable: "product_images",
     ascending: true,
   });
 
-  const { data, error } = await query;
+  query = query.range(from, to);
+  const { data, error, count } = await query;
+
+  if (error?.code === "PGRST103") {
+    return {
+      products: [],
+      totalCount: 0,
+      invalidPage: true,
+    };
+  }
 
   if (error) {
     console.error("Error fetching products:", error);
     throw new Error("Could not fetch products.");
   }
 
-  return data;
+  return {
+    products: data ?? [],
+    totalCount: count ?? 0,
+    invalidPage: false,
+  };
 }
 
+// featured products
 export async function getFeaturedProducts() {
   const supabase = await createClient();
 
@@ -132,6 +154,7 @@ export async function getFeaturedProducts() {
   return data;
 }
 
+// product id by slug
 export async function getProductBySlug(slug: string) {
   const supabase = await createClient();
 
@@ -148,6 +171,7 @@ export async function getProductBySlug(slug: string) {
   return data;
 }
 
+// single product by id
 export async function getProductById(id: string) {
   const supabase = await createClient();
 
