@@ -4,6 +4,7 @@ import { createClient } from "@/src/lib/supabase/server";
 import type { QueryData } from "@supabase/supabase-js";
 import { ProductSearchParams } from "../types/product-filters";
 import { getCategoryIdBySlug } from "../../categories/servicies/category-service";
+import { getBrandIdByName } from "../../brands/servicies/brand-service";
 
 const PRODUCT_SELECT = `
   id,
@@ -56,6 +57,10 @@ export async function getProducts(filters?: ProductSearchParams) {
   if (filters?.category) {
     const categoryId = await getCategoryIdBySlug(filters?.category);
     query = query.eq("category_id", categoryId[0].id);
+  }
+  if (filters?.brand) {
+    const brandId = await getBrandIdByName(filters?.brand);
+    query = query.eq("brand_id", brandId[0].id);
   }
   if (filters?.maxPrice !== undefined) {
     query = query.lte("price", filters.maxPrice);

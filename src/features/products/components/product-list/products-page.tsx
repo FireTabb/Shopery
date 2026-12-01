@@ -14,6 +14,7 @@ async function ProductsPage({ searchParams }: ProductsPageProps) {
 
   const databaseProducts = await getProducts({
     category: params?.category,
+    brand: params?.brand,
     minPrice: params?.minPrice ? Number(params.minPrice) : undefined,
     maxPrice: params?.maxPrice ? Number(params.maxPrice) : undefined,
     rate: params?.rate ? Number(params.rate) : undefined,

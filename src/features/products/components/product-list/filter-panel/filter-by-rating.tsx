@@ -5,7 +5,7 @@ function FilterByRating() {
   const ratings = [1, 2, 3, 4, 5];
   return (
     <div className="relative w-full sm:w-auto">
-      <select className="appearance-none border border-gray-300 rounded-xs px-4 py-2 pr-10 text-sm text-gray-700 bg-white outline-none focus:border-primary w-full sm:min-w-[160px] cursor-pointer">
+      <select className="appearance-none border border-gray-300 rounded-xs px-4 py-2 pr-10 text-sm text-gray-700 bg-white outline-none focus:border-primary w-full sm:min-w-40 cursor-pointer">
         <option value="" disabled>
           Select Rating
         </option>

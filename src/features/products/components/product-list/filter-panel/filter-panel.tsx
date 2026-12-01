@@ -6,6 +6,7 @@ import SortBy from "./sort-by";
 import { Suspense } from "react";
 import RemoveActiveFilters from "./remove-active-filters";
 import { ProductSearchParams } from "../../../types/product-filters";
+import FilterByBrandLoader from "./filter-by-brand-loader";
 
 type FilterPanelProps = {
   params: ProductSearchParams;
@@ -24,6 +25,10 @@ async function FilterPanel({ params, foundProductsCount }: FilterPanelProps) {
           {/* --- Category Select --- */}
           <Suspense fallback={<p>loading categories...</p>}>
             <FilterByCategoryLoader />
+          </Suspense>
+
+          <Suspense fallback={<p>loading brands...</p>}>
+            <FilterByBrandLoader />
           </Suspense>
 
           {/* --- Price Range Filter (Custom UI for Min/Max) --- */}
