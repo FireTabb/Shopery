@@ -64,6 +64,10 @@ export async function getProducts(filters?: ProductSearchParams) {
   const from = (page - 1) * PAGE_SIZE;
   const to = from + PAGE_SIZE - 1;
 
+  if (filters?.search) {
+    query = query.or(`name.ilike.%${filters.search}%,slug.ilike.%${filters.search}%`);
+  }
+
   if (filters?.category) {
     const categoryId = await getCategoryIdBySlug(filters?.category);
     query = query.eq("category_id", categoryId[0].id);

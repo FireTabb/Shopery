@@ -23,6 +23,7 @@ async function ProductsPage({ searchParams }: ProductsPageProps) {
     totalCount,
     invalidPage,
   } = await getProducts({
+    search: params?.search,
     tags: selectedTags,
     category: params?.category,
     brand: params?.brand,

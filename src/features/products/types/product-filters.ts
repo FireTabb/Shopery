@@ -7,4 +7,5 @@ export type ProductSearchParams = {
   page?: number;
   brand?: string;
   tags?: string[];
+  search?: string;
 };

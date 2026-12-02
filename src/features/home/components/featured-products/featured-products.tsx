@@ -13,7 +13,7 @@ async function FeaturedProducts() {
   return (
     <section className="wrapper mt-35 flex items-center flex-col">
       <SectionHeader header={"Featued Products"} href="/" />
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div className="grid w-full grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
         {products.map((product) => (
           <ProductCard key={product.id} product={product} />
         ))}
