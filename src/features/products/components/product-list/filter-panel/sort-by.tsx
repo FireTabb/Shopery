@@ -29,8 +29,8 @@ function SortBy() {
         >
           <option value="date-latest">Sort by: Latest</option>
           <option value="date-oldest">Sort by: Oldest</option>
-          <option value="price-desc">Price: Low to High</option>
-          <option value="price-asc">Price: High to Low</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
         </select>
         <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-500">
           <ChevronDown className="w-4 h-4" />

@@ -4,6 +4,7 @@ import { mapProduct } from "../../../products/mapper/product.mapper";
 import { getProducts } from "../../../products/services/product-service";
 import { SectionHeader } from "../section-header";
 
+console.log("best selling product is not functional, it can work when order section work");
 async function TopSellingProducts() {
   const { products: databaseProducts } = await getProducts();
   const products: Product[] = databaseProducts

@@ -1,5 +1,5 @@
 import ProductsPage from "@/src/features/products/components/product-list/products-page";
-import { ProductSearchParams } from "@/src/features/products/types/product-filters";
+import { ProductSearchParams } from "@/src/features/products/schemas/product-filters-schema";
 import { Suspense } from "react";
 
 type PageProps = {

@@ -1,10 +1,13 @@
 import FilterPanel from "./filter-panel/filter-panel";
 import ProductsGrid from "./products-grid";
-import { ProductSearchParams } from "../../types/product-filters";
 import { getProducts, PAGE_SIZE } from "../../services/product-service";
 import { Product } from "../../types/product";
 import { mapProduct } from "../../mapper/product.mapper";
 import ProductsPagination from "../products-pagination";
+import {
+  productFiltersSchema,
+  ProductSearchParams,
+} from "@/src/features/products/schemas/product-filters-schema";
 
 type ProductsPageProps = {
   searchParams: Promise<ProductSearchParams>;
@@ -13,25 +16,33 @@ type ProductsPageProps = {
 async function ProductsPage({ searchParams }: ProductsPageProps) {
   const params = await searchParams;
 
-  const selectedTags = Array.isArray(params.tags) ? params.tags : params.tags ? [params.tags] : [];
+  const result = productFiltersSchema.safeParse(params);
+  if (!result.success) {
+    return (
+      <section className="wrapper">
+        <FilterPanel foundProductsCount={0} params={params} />
+        <p>Invalid filters. Please check your search parameters.</p>
+      </section>
+    );
+  }
+  const filter = result.data;
 
-  const requestedPage = Number(params.page);
-  const page = Number.isInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
+  const selectedTags = Array.isArray(filter.tags) ? filter.tags : filter.tags ? [filter.tags] : [];
 
   const {
     products: databaseProducts,
     totalCount,
     invalidPage,
   } = await getProducts({
-    search: params?.search,
+    search: filter.search,
     tags: selectedTags,
-    category: params?.category,
-    brand: params?.brand,
-    minPrice: params?.minPrice ? Number(params.minPrice) : undefined,
-    maxPrice: params?.maxPrice ? Number(params.maxPrice) : undefined,
-    rate: params?.rate ? Number(params.rate) : undefined,
-    sort: params?.sort,
-    page: page,
+    category: filter.category,
+    brand: filter.brand,
+    minPrice: filter.minPrice,
+    maxPrice: filter.maxPrice,
+    rate: filter.rate,
+    sort: filter.sort,
+    page: filter.page ?? 1,
   });
 
   const totalPages = Math.ceil(totalCount / PAGE_SIZE);
@@ -41,11 +52,15 @@ async function ProductsPage({ searchParams }: ProductsPageProps) {
   );
 
   return (
-    <div className="wrapper">
+    <section className="wrapper">
       <FilterPanel foundProductsCount={totalCount} params={params} />
       <ProductsGrid products={products} />
-      <ProductsPagination currentPage={page} invalidPage={invalidPage} totalPages={totalPages} />
-    </div>
+      <ProductsPagination
+        currentPage={filter.page ?? 1}
+        invalidPage={invalidPage}
+        totalPages={totalPages}
+      />
+    </section>
   );
 }
 

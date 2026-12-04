@@ -32,10 +32,17 @@ function RemoveActiveFilters({ filters }: RemoveActiveFiltersProps) {
             key={key}
             className="flex items-center gap-2 bg-gray-100 text-gray-800 px-3 py-1 rounded-xs border border-gray-200 bsm"
           >
-            {key !== "minPrice" && key !== "maxPrice" && key !== "tags" && <span>{value}</span>}
             {key === "minPrice" && <span> min - ${value}</span>}
             {key === "maxPrice" && <span> max - ${value}</span>}
             {key === "tags" && <span>tags - ${value + ""}</span>}
+            {value === "price-asc" && <span>price - Lowest</span>}
+            {value === "price-desc" && <span>price - Highest</span>}
+
+            {key !== "minPrice" &&
+              key !== "maxPrice" &&
+              key !== "tags" &&
+              value !== "price-asc" &&
+              value !== "price-desc" && <span>{value}</span>}
             <button
               onClick={handleRemoveFilter}
               value={key}

@@ -2,10 +2,12 @@ import "server-only";
 
 import { createClient } from "@/src/lib/supabase/server";
 import type { QueryData } from "@supabase/supabase-js";
-import { ProductSearchParams } from "../types/product-filters";
+import { ProductSearchParams } from "../schemas/product-filters-schema";
 import { getCategoryIdBySlug } from "../../categories/servicies/category-service";
 import { getBrandIdByName } from "../../brands/servicies/brand-service";
 import { getTagIdByNames } from "../../tags/servicies/tag-service";
+import { AppError } from "@/src/lib/errors/app-error";
+import { ERROR_CODES } from "@/src/lib/errors/error-codes";
 
 const PRODUCT_SELECT = `
   id,
@@ -130,8 +132,11 @@ export async function getProducts(filters?: ProductSearchParams) {
   }
 
   if (error) {
-    console.error("Error fetching products:", error);
-    throw new Error("Could not fetch products.");
+    throw new AppError({
+      message: "Failed to fetch product.",
+      code: ERROR_CODES.PRODUCT_FETCH_FAILED,
+      cause: error,
+    });
   }
 
   return {
@@ -149,10 +154,12 @@ export async function getFeaturedProducts() {
     .eq("is_active", true)
     .eq("is_featured", true)
     .order("created_at", { ascending: false });
-
   if (error) {
-    console.error("Error fetching featured products:", error);
-    throw new Error("Could not fetch featured products.");
+    throw new AppError({
+      message: "Failed to fetch featured products.",
+      code: ERROR_CODES.FEATUREDN_PRODUCT_FETCH_FAILED,
+      cause: error,
+    });
   }
 
   return data;
@@ -168,8 +175,11 @@ export async function getProductBySlug(slug: string) {
     .maybeSingle();
 
   if (error) {
-    console.error("Error fetching product:", error);
-    throw new Error("Could not fetch product.");
+    throw new AppError({
+      message: "Failed to fetch product.",
+      code: ERROR_CODES.PRODUCT_FETCH_FAILED,
+      cause: error,
+    });
   }
 
   return data;
@@ -185,8 +195,11 @@ export async function getProductById(id: string) {
     .maybeSingle();
 
   if (error) {
-    console.error("Error fetching product:", error);
-    throw new Error("Could not fetch product.");
+    throw new AppError({
+      message: "Failed to fetch product.",
+      code: ERROR_CODES.PRODUCT_FETCH_FAILED,
+      cause: error,
+    });
   }
 
   return data;

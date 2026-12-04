@@ -4,9 +4,9 @@ import FilterByRating from "./filter-by-rating";
 import SortBy from "./sort-by";
 import { Suspense } from "react";
 import RemoveActiveFilters from "./remove-active-filters";
-import { ProductSearchParams } from "../../../types/product-filters";
 import FilterByBrandLoader from "./filter-by-brand/filter-by-brand-loader";
 import FilterByTagLoader from "./filter-by-tag/filter-by-tag-loader";
+import { ProductSearchParams } from "../../../schemas/product-filters-schema";
 
 type FilterPanelProps = {
   params: ProductSearchParams;

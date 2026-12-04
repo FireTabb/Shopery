@@ -3,9 +3,29 @@ import type { Product } from "../../../products/types/product";
 import { mapProduct } from "../../../products/mapper/product.mapper";
 import { getFeaturedProducts } from "../../../products/services/product-service";
 import { SectionHeader } from "./../section-header";
+import { AppError } from "@/src/lib/errors/app-error";
+import { getErrorMessage } from "@/src/lib/errors/get-error-message";
 
 async function FeaturedProducts() {
-  const databaseProducts = await getFeaturedProducts();
+  let databaseProducts;
+  
+  try {
+    databaseProducts = await getFeaturedProducts();
+  } catch (error) {
+    if (error instanceof AppError)
+      return (
+        <section className="wrapper mt-35 flex items-center flex-col">
+          <p className="text-red-500">{getErrorMessage(error.code)}</p>
+        </section>
+      );
+
+    throw error;
+  }
+
+  if (databaseProducts.length === 0) {
+    return null;
+  }
+
   const products: Product[] = databaseProducts
     .map((databaseProduct) => mapProduct(databaseProduct))
     .slice(0, 4);
