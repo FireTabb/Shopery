@@ -19,7 +19,7 @@ function NavigationMenu() {
         </svg>
       </Link>
       <Link
-        href="/shop"
+        href="/products"
         className="flex items-center gap-1 text-gray-6 bss hover:text-primary transition-colors"
       >
         Shop

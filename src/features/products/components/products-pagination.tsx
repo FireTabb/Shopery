@@ -10,8 +10,6 @@ import {
   PaginationPrevious,
 } from "@/components/ui/pagination";
 
-import Link from "next/link";
-
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Fragment, useEffect } from "react";
 

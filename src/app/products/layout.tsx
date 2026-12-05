@@ -7,7 +7,7 @@ function StoreLayout({ children }: LayoutProps<"/products">) {
     <>
       <Header />
       <Image src={"/images/Breadcrumbs.png"} alt="" className="mb-10" width={1920} height={200} />
-      <div>{children}</div>
+      {children}
       <Footer />
     </>
   );

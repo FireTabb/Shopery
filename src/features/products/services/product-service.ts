@@ -14,6 +14,7 @@ const PRODUCT_SELECT = `
   name,
   slug,
   description,
+  full_description,
   price,
   discount_percentage,
   stock_quantity,
@@ -181,6 +182,7 @@ export async function getProductBySlug(slug: string) {
       cause: error,
     });
   }
+  
 
   return data;
 }

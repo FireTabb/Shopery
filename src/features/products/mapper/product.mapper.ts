@@ -22,5 +22,6 @@ export function mapProduct(row: DatabaseProduct): Product {
     stockQuantity: row.stock_quantity,
     createdAt: row.created_at,
     description: row.description,
+    fullDescription: row.full_description,
   };
 }

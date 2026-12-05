@@ -2,12 +2,24 @@
 
 import clsx from "clsx";
 
+// Define the allowed sizes
+type ButtonSize = "sm" | "md" | "lg" | "xl";
+
 type WishlistButtonProps = {
   productId: string;
   isWishlisted?: boolean;
+  size?: ButtonSize;
 };
 
-function WishlistButton({ productId, isWishlisted = false }: WishlistButtonProps) {
+// Map sizes to Tailwind classes for the button and the icon
+const sizeClasses: Record<ButtonSize, { button: string; icon: string }> = {
+  sm: { button: "min-w-8 h-8", icon: "min-w-4 h-4" },
+  md: { button: "min-w-10 h-10", icon: "min-w-5 h-5" }, // Default (matches your original)
+  lg: { button: "min-w-12 h-12", icon: "min-w-6 h-6" },
+  xl: { button: "min-w-14 h-14", icon: "min-w-7 h-7" },
+};
+
+function WishlistButton({ productId, isWishlisted = false, size = "md" }: WishlistButtonProps) {
   const handleClick = () => {
     console.log(
       isWishlisted ? `Removing ${productId} from wishlist` : `Adding ${productId} to wishlist`,
@@ -19,7 +31,8 @@ function WishlistButton({ productId, isWishlisted = false }: WishlistButtonProps
       onClick={handleClick}
       aria-pressed={isWishlisted}
       className={clsx(
-        "group/wishlist w-10 h-10 rounded-full flex items-center justify-center border shadow-sm transition-all duration-200",
+        "group/wishlist rounded-full flex items-center justify-center border shadow-sm transition-all duration-200",
+        sizeClasses[size].button, // Apply dynamic button size
         isWishlisted ? "bg-white border-gray-1 text-primary" : "bg-white border-gray-1 text-gray-8",
         "hover:bg-primary hover:text-white hover:border-primary",
       )}
@@ -31,7 +44,8 @@ function WishlistButton({ productId, isWishlisted = false }: WishlistButtonProps
         fill="none"
         stroke="currentColor"
         className={clsx(
-          "w-5 h-5 transition-all duration-200",
+          "transition-all duration-200",
+          sizeClasses[size].icon, // Apply dynamic icon size
           "group-hover/wishlist:scale-110",
           isWishlisted
             ? "fill-current stroke-0 group-hover/wishlist:fill-transparent group-hover/wishlist:stroke-2"

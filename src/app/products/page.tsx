@@ -5,7 +5,7 @@ import { Suspense } from "react";
 type PageProps = {
   searchParams: Promise<ProductSearchParams>;
 };
-async function page({ searchParams }: PageProps) {
+async function Page({ searchParams }: PageProps) {
   return (
     <div>
       <Suspense fallback={<p className="wrapper">Loading...</p>}>
@@ -15,4 +15,4 @@ async function page({ searchParams }: PageProps) {
   );
 }
 
-export default page;
+export default Page;

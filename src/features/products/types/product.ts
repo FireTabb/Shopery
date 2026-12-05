@@ -29,6 +29,7 @@ export type Product = {
   category: Category;
   createdAt: string;
   description: string | null;
+  fullDescription: string | null;
   discountPercentage: number | null;
   images: ProductImage[];
   isFeatured: boolean;

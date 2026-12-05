@@ -1,7 +1,9 @@
 "use client";
 
-import { Minus, Plus, ShoppingCart, Heart } from "lucide-react";
+import { Minus, Plus, ShoppingCart } from "lucide-react";
 import { useState } from "react";
+import WishlistButton from "../../shared/wishlist-button";
+import AddToCardButton from "../../shared/add-to-cart-button";
 
 function QuickViewPanelActionButtons() {
   const [quantity, setQuantity] = useState(1);
@@ -30,15 +32,10 @@ function QuickViewPanelActionButtons() {
       </div>
 
       {/* Add to Cart Button */}
-      <button className="flex-1 h-12 bg-primary text-white rounded-full bms flex items-center justify-center gap-2 hover:bg-hard-primary transition-colors">
-        Add to Cart
-        <ShoppingCart className="w-5 h-5" />
-      </button>
+      <AddToCardButton />
 
       {/* Wishlist Button */}
-      <button className="w-12 h-12 border border-gray-200 rounded-full flex items-center justify-center text-gray-500 hover:border-primary hover:text-primary transition-colors">
-        <Heart className="w-5 h-5" />
-      </button>
+      <WishlistButton productId="" isWishlisted size="lg" />
     </div>
   );
 }
