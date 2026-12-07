@@ -7,7 +7,7 @@ import { CategorySkeleton } from "@/src/features/categories/components/category-
 import TopSellingProducts from "@/src/features/home/components/top-sell-products/top-selling-products";
 import BlogCard from "@/src/features/blogs/components/blog-card";
 
-function Page() {
+function StorePage() {
   return (
     <div>
       <HomeHero />
@@ -59,4 +59,4 @@ function Page() {
   );
 }
 
-export default Page;
+export default StorePage;

@@ -1,9 +1,12 @@
-import React from 'react'
+import RegisterPageContent from "@/src/features/auth/components/register-page-content";
+import { Suspense } from "react";
 
-function Page() {
+async function RegisterPage() {
   return (
-    <div>Page</div>
-  )
+    <Suspense fallback={<p>Loading ...</p>}>
+      <RegisterPageContent />;
+    </Suspense>
+  );
 }
 
-export default Page
+export default RegisterPage;

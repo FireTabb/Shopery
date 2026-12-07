@@ -2,6 +2,9 @@
 
 import { createClient } from "@/src/lib/supabase/server";
 import { registerSchema } from "@/src/features/auth/schemas/register-schema";
+import { redirect } from "next/navigation";
+import { loginSchema } from "@/src/features/auth/schemas/login-schema";
+import { refresh } from "next/cache";
 
 export async function registerAction(values: {
   firstName: string;
@@ -49,5 +52,44 @@ export async function registerAction(values: {
   return {
     success: true,
     message: "Please check your email to confirm your account.",
+  };
+}
+
+export async function signOutAction() {
+  const supabase = await createClient();
+  const { error } = await supabase.auth.signOut();
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  redirect("/");
+}
+
+export async function signInAction(values: { email: string; password: string }) {
+  const validation = loginSchema.safeParse(values);
+
+  if (!validation.success) {
+    return {
+      success: false,
+      message: "Invalid form data",
+    };
+  }
+
+  const { email, password } = validation.data;
+
+  const supabase = await createClient();
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
+
+  if (error) {
+    return {
+      success: false,
+      message: "Invalid Email or Password",
+    };
+  }
+
+  return {
+    success: true,
+    message: "Login successful",
   };
 }

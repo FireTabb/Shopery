@@ -11,6 +11,8 @@ export const ERROR_CODES = {
 
   TAG_FETCH_FAILED: "TAG_FETCH_FAILED",
   TAG_ID_FETCH_FAILED: "TAG_ID_FETCH_FAILED",
+
+  "AUTH_USER_FETCH_FAILED": "AUTH_USER_FETCH_FAILED",
 } as const;
 
 // the AppErrorCode is used in the AppError to specify code type

@@ -25,6 +25,10 @@ export function getErrorMessage(error: AppErrorCode): string {
     case ERROR_CODES.TAG_FETCH_FAILED:
       return "Failed to load tags. Please try again.";
 
+    //   auth errors
+    case ERROR_CODES.AUTH_USER_FETCH_FAILED:
+      return "Failed to load user.";
+
     default:
       return "Something went wrong. Please try again.";
   }

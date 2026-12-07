@@ -1,4 +1,3 @@
-import Link from "next/link";
 import TopBar from "./top-bar";
 import NavigationMenu from "./navigation-menu";
 import SearchBar from "./search-bar";
@@ -23,7 +22,9 @@ function Header() {
           </Suspense>
 
           {/* Action Icons */}
-          <ActionButtons />
+          <Suspense fallback={<p>Loading ...</p>}>
+            <ActionButtons />
+          </Suspense>
         </div>
       </div>
     </header>

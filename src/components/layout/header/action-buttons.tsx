@@ -1,6 +1,11 @@
-import React from "react";
+import { signOutAction } from "@/src/app/actions/auth-actions";
+import { getCurrentUser } from "@/src/features/auth/services/get-current-user";
+import { SquareArrowLeftExit } from "lucide-react";
+import Link from "next/link";
+import { ProfileDropDown } from "./profile-drop-down";
 
-function ActionButtons() {
+async function ActionButtons() {
+  const user = await getCurrentUser();
   return (
     <div className="flex items-center gap-4 sm:gap-6">
       {/* Icons */}
@@ -41,21 +46,19 @@ function ActionButtons() {
           </span>
         </button>
 
-        <button className="hover:text-primary transition-colors">
-          <svg
-            className="w-6 h-6"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-            strokeWidth={1.5}
+        {/* User Icon */}
+        {user ? (
+          <>
+            <ProfileDropDown userFirstName={user.user_metadata.first_name} />
+          </>
+        ) : (
+          <Link
+            className="hover:text-primary hover:border-soft-primary/50 transition-colors h-full! border rounded-full p-2"
+            href={"/login"}
           >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"
-            />
-          </svg>
-        </button>
+            Log in
+          </Link>
+        )}
       </div>
     </div>
   );

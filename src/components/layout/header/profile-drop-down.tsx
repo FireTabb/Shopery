@@ -1,0 +1,47 @@
+"use client";
+
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuShortcut,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { signOutAction } from "@/src/app/actions/auth-actions";
+import { CircleUser, SquareArrowLeftExit } from "lucide-react";
+import Link from "next/link";
+
+export function ProfileDropDown({ userFirstName }: { userFirstName: string }) {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        render={
+          <Button variant="outline">
+            {userFirstName} <CircleUser className={`${!userFirstName && "w-6! h-6!"}`} />
+          </Button>
+        }
+      />
+      <DropdownMenuContent className="w-40" align="start">
+        <DropdownMenuGroup>
+          <Link href={"/profile"} className="w-full">
+            <DropdownMenuItem className="w-full">Profile</DropdownMenuItem>
+          </Link>
+        </DropdownMenuGroup>
+        <DropdownMenuSeparator />
+        <DropdownMenuGroup>
+          <form action={signOutAction} className="w-full h-full">
+            <button type="submit" className="justify-between w-full flex items-center">
+              <DropdownMenuItem className="w-full">
+                Log out
+                <SquareArrowLeftExit />
+              </DropdownMenuItem>
+            </button>
+          </form>
+        </DropdownMenuGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
