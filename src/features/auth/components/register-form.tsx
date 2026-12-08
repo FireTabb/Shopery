@@ -28,7 +28,7 @@ function RegisterForm() {
       const result = await registerAction(values);
 
       if (!result.success) {
-        setError("root.server", { message: result.message });
+        setError("root.server", { message: result.error.code });
         return;
       }
     });

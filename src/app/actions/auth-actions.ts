@@ -2,10 +2,12 @@
 
 import { createClient } from "@/src/lib/supabase/server";
 import { registerSchema } from "@/src/features/auth/schemas/register-schema";
-import { redirect } from "next/navigation";
 import { loginSchema } from "@/src/features/auth/schemas/login-schema";
 import { forgotPasswordSchema } from "@/src/features/auth/schemas/forgot-password-schema";
 import { resetPasswordSchema } from "@/src/features/auth/schemas/reset-password-schema";
+import type { ActionResult } from "@/src/lib/errors/action-result";
+import { ERROR_CODES } from "@/src/lib/errors/error-codes";
+import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
 
 export async function registerAction(values: {
@@ -13,13 +15,13 @@ export async function registerAction(values: {
   lastName: string;
   email: string;
   password: string;
-}) {
+}): Promise<ActionResult<string>> {
   const validation = registerSchema.safeParse(values);
 
   if (!validation.success) {
     return {
       success: false,
-      message: "Invalid form data",
+      error: { code: ERROR_CODES.VALIDATION_INVALID_INPUT },
     };
   }
 
@@ -42,34 +44,40 @@ export async function registerAction(values: {
   if (error) {
     return {
       success: false,
-      message: error.message,
+      error: { code: ERROR_CODES.AUTH_USER_REGISTER_FAILED },
     };
   }
 
   return {
     success: true,
-    message: "Please check your email to confirm your account.",
+    data: "Please check your email to confirm your account.",
   };
 }
 
-export async function signOutAction() {
+export async function signOutAction(): Promise<ActionResult> {
   const supabase = await createClient();
   const { error } = await supabase.auth.signOut();
 
   if (error) {
-    throw new Error(error.message);
+    return {
+      success: false,
+      error: { code: ERROR_CODES.AUTH_USER_SIGN_OUT_FAILED },
+    };
   }
 
   redirect("/");
 }
 
-export async function signInAction(values: { email: string; password: string }) {
+export async function signInAction(values: {
+  email: string;
+  password: string;
+}): Promise<ActionResult<string>> {
   const validation = loginSchema.safeParse(values);
 
   if (!validation.success) {
     return {
       success: false,
-      message: "Invalid form data",
+      error: { code: ERROR_CODES.VALIDATION_INVALID_INPUT },
     };
   }
 
@@ -81,22 +89,25 @@ export async function signInAction(values: { email: string; password: string }) 
   if (error) {
     return {
       success: false,
-      message: "Invalid Email or Password",
+      error: { code: ERROR_CODES.AUTH_USER_LOGIN_FAILED },
     };
   }
 
   return {
     success: true,
-    message: "Login successful",
+    data: "Login successful",
   };
 }
 
-export async function forgotPasswordAction(values: { email: string }) {
+export async function forgotPasswordAction(values: {
+  email: string;
+}): Promise<ActionResult<string>> {
   const validation = forgotPasswordSchema.safeParse(values);
+
   if (!validation.success) {
     return {
       success: false,
-      message: "Invalid email",
+      error: { code: ERROR_CODES.VALIDATION_INVALID_INPUT },
     };
   }
 
@@ -109,40 +120,46 @@ export async function forgotPasswordAction(values: { email: string }) {
   if (error) {
     return {
       success: false,
-      message: error.message,
+      error: { code: ERROR_CODES.AUTH_PASSWORD_RESET_EMAIL_FAILED },
     };
   }
 
   return {
     success: true,
-    message: "If an account exists with this email, you will receive a password reset link.",
+    data: "If an account exists with this email, you will receive a password reset link.",
   };
 }
 
-export async function resetPasswordAction(values: { password: string }) {
+export async function resetPasswordAction(values: {
+  password: string;
+}): Promise<ActionResult<string>> {
   const validation = resetPasswordSchema.safeParse(values);
+
   if (!validation.success) {
     return {
       success: false,
-      message: "Invalid form data",
+      error: { code: ERROR_CODES.VALIDATION_INVALID_INPUT },
     };
   }
 
   const supabase = await createClient();
 
-  const { error } = await supabase.auth.updateUser({ password: validation.data.password });
+  const { error } = await supabase.auth.updateUser({
+    password: validation.data.password,
+  });
 
   if (error) {
     return {
       success: false,
-      message: error.message,
+      error: { code: ERROR_CODES.AUTH_PASSWORD_UPDATE_FAILED },
     };
   }
 
   const cookieStore = await cookies();
   cookieStore.delete("password_recovery");
+
   return {
     success: true,
-    message: "Password updated successfully",
+    data: "Password updated successfully",
   };
 }

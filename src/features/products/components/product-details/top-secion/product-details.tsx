@@ -1,5 +1,4 @@
 import type { Product } from "../../../types/product";
-import { X } from "lucide-react";
 import ProductDetailsGallery from "./product-details-gallery";
 import ProductDetailsHead from "./product-details-head";
 import ProductDetailsActionButtons from "./product-details-action-buttons";
@@ -29,7 +28,7 @@ function ProductDetails({ product }: ProductQuickViewProps) {
           <p className="bmr text-gray-500 mb-8 leading-relaxed">{product.description}</p>
 
           {/* Action Buttons: Add to Cart & Wishlist */}
-          <ProductDetailsActionButtons />
+          <ProductDetailsActionButtons productId={product.id} />
 
           <hr className="border-gray-100 mb-6" />
 

@@ -32,7 +32,7 @@ async function ProductCard({ product }: ProductCardProps) {
 
         {/* Hover Action Buttons */}
         <div className="absolute top-0 z-10 right-0 flex flex-col gap-2 opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
-          <WishlistButton productId={product.id} isWishlisted={product.isWishlisted || true} />
+          <WishlistButton productId={product.id} />
           <QuickViewButton productId={product.id} />
         </div>
       </div>

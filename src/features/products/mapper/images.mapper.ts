@@ -1,10 +1,10 @@
 import type { DatabaseProduct } from "../services/product-service";
-import type { Image } from "../types/product";
+import type { ProductImage } from "../types/product";
 
 type DatabaseImage = DatabaseProduct["images"][number];
 type DatabaseImages = DatabaseProduct["images"];
 
-export function mapImage(image: DatabaseImage): Image {
+export function mapImage(image: DatabaseImage): ProductImage {
   return {
     id: image.id,
     altText: image.alt_text ?? "",
@@ -14,6 +14,6 @@ export function mapImage(image: DatabaseImage): Image {
   };
 }
 
-export function mapImages(images: DatabaseImages): Image[] {
+export function mapImages(images: DatabaseImages): ProductImage[] {
   return images.map(mapImage);
 }

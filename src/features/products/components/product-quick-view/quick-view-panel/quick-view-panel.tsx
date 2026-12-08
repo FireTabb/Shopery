@@ -64,7 +64,7 @@ function QuickViewPanel({ product }: ProductQuickViewProps) {
           <p className="bmr text-gray-500 mb-8 leading-relaxed">{product.description}</p>
 
           {/* Action Buttons: Add to Cart & Wishlist */}
-          <QuickViewPanelActionButtons />
+          <QuickViewPanelActionButtons productId={product.id} />
 
           <hr className="border-gray-100 mb-6" />
 

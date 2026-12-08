@@ -1,11 +1,11 @@
 "use client";
 
-import { Minus, Plus, ShoppingCart, Heart } from "lucide-react";
+import { Minus, Plus } from "lucide-react";
 import { useState } from "react";
 import WishlistButton from "../../shared/wishlist-button";
 import AddToCartButton from "../../shared/add-to-cart-button";
 
-function ProductDetailsActionButtons() {
+function ProductDetailsActionButtons({ productId }: { productId: string }) {
   const [quantity, setQuantity] = useState(1);
   return (
     <div className="flex items-center gap-4 mb-8">
@@ -35,7 +35,7 @@ function ProductDetailsActionButtons() {
       <AddToCartButton />
 
       {/* Wishlist Button */}
-      <WishlistButton productId="" isWishlisted size="lg" />
+      <WishlistButton productId={productId} size="lg" />
     </div>
   );
 }
