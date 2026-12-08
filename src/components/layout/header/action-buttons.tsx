@@ -53,7 +53,7 @@ async function ActionButtons() {
           </>
         ) : (
           <Link
-            className="hover:text-primary hover:border-soft-primary/50 transition-colors h-full! border rounded-full p-2"
+            className="hover:text-primary px-3! hover:border-soft-primary/50 transition-colors h-full! border rounded-full p-2"
             href={"/login"}
           >
             Log in

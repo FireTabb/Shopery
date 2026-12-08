@@ -43,7 +43,7 @@ function LoginForm() {
           ========================================= */}
       <div className="w-full max-w-130 bg-white rounded-2xl shadow-sm border border-gray-100 p-8 sm:p-10">
         {/* Header */}
-        <h2 className="h4s text-center text-gray-900 mb-8">Create Account</h2>
+        <h2 className="h4s text-center text-gray-900 mb-8">Login</h2>
 
         <form className="flex flex-col gap-5" onSubmit={handleSubmit(onSubmit)}>
           {/* =========================================
@@ -84,8 +84,11 @@ function LoginForm() {
               Submit Button
               ========================================= */}
 
-          <Link className="bsr mt text-gray-900 hover:text-primary transition-colors" href={"/"}>
-            Forget Password
+          <Link
+            href={"/forgot-password"}
+            className="bsr mt text-gray-900 hover:text-primary transition-colors"
+          >
+            Forget Your Password ?
           </Link>
           <button
             type="submit"
@@ -104,7 +107,7 @@ function LoginForm() {
             ========================================= */}
         <div className="mt-8 text-center">
           <p className="bsr text-gray-500">
-            Have not an Account? {"  "}
+            Have no Account ? {"  "}
             <Link
               href={"register"}
               className="bss text-gray-900 hover:text-primary transition-colors"

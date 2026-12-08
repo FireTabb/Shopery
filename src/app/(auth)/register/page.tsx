@@ -3,7 +3,7 @@ import { Suspense } from "react";
 
 async function RegisterPage() {
   return (
-    <Suspense fallback={<p>Loading ...</p>}>
+    <Suspense fallback={<p className="wrapper">Loading ...</p>}>
       <RegisterPageContent />;
     </Suspense>
   );
