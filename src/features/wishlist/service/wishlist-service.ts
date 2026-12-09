@@ -69,3 +69,21 @@ export async function isProductInWishlist(productId: string) {
 
   return data !== null;
 }
+
+export async function getWishlistProductCount() {
+  const supabase = await createClient();
+
+  const { count, error } = await supabase
+    .from("wishlist_items")
+    .select("id", { count: "exact", head: true });
+
+  if (error) {
+    throw new AppError({
+      message: "Failed to get wishlist products count.",
+      code: ERROR_CODES.WISHLIST_FETCH_FAILED,
+      cause: error,
+    });
+  }
+
+  return count ?? 0;
+}

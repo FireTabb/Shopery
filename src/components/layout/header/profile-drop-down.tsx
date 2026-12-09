@@ -7,7 +7,6 @@ import {
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuSeparator,
-  DropdownMenuShortcut,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { signOutAction } from "@/src/app/actions/auth-actions";
@@ -15,6 +14,9 @@ import { CircleUser, SquareArrowLeftExit } from "lucide-react";
 import Link from "next/link";
 
 export function ProfileDropDown({ userFirstName }: { userFirstName: string }) {
+  const handleSubmit = async () => {
+    await signOutAction();
+  };
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
@@ -32,7 +34,7 @@ export function ProfileDropDown({ userFirstName }: { userFirstName: string }) {
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
-          <form action={signOutAction} className="w-full h-full">
+          <form action={handleSubmit} className="w-full h-full">
             <button type="submit" className="justify-between w-full flex items-center">
               <DropdownMenuItem className="w-full">
                 Log out

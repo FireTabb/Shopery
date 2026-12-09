@@ -7,6 +7,7 @@ import { loginSchema, type LoginFormValues } from "../schemas/login-schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { signInAction } from "@/src/app/actions/auth-actions";
 import Link from "next/link";
+import { getErrorMessage } from "@/src/lib/errors/get-error-message";
 
 function LoginForm() {
   // =========================================
@@ -28,7 +29,7 @@ function LoginForm() {
       const result = await signInAction(values);
 
       if (!result.success) {
-        setError("root.server", { message: result.message });
+        setError("root.server", { message: getErrorMessage(result.error.code) });
         return;
       }
     });

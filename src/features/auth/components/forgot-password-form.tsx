@@ -6,6 +6,7 @@ import { ForgotPasswordFormValues, forgotPasswordSchema } from "../schemas/forgo
 import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
 import { forgotPasswordAction } from "@/src/app/actions/auth-actions";
+import { getErrorMessage } from "@/src/lib/errors/get-error-message";
 
 function ForgotPasswordForm() {
   const [isPending, startTransition] = useTransition();
@@ -24,7 +25,7 @@ function ForgotPasswordForm() {
       const result = await forgotPasswordAction(values);
 
       if (!result.success) {
-        setError("root.server", { message: result.message });
+        setError("root.server", { message: getErrorMessage(result.error.code) });
         return;
       }
     });

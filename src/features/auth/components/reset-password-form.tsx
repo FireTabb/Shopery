@@ -7,6 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
 import { resetPasswordAction } from "@/src/app/actions/auth-actions";
 import { Eye, EyeOff } from "lucide-react";
+import { getErrorMessage } from "@/src/lib/errors/get-error-message";
 
 function ResetPasswordForm() {
   const [isPending, startTransition] = useTransition();
@@ -28,7 +29,7 @@ function ResetPasswordForm() {
       const result = await resetPasswordAction(values);
 
       if (!result.success) {
-        setError("root.server", { message: result.message });
+        setError("root.server", { message: getErrorMessage(result.error.code) });
         return;
       }
     });

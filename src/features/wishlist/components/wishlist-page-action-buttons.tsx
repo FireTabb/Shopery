@@ -4,8 +4,9 @@ import { X } from "lucide-react";
 import { removeFromWishlistAction } from "../actions/wishlist-actions";
 import { toast } from "@/components/ui/toast";
 import { getErrorMessage } from "@/src/lib/errors/get-error-message";
-import { useState } from "react";
+import { useTransition } from "react";
 import { useRouter } from "next/navigation";
+import { Spinner } from "@/src/components/ui/Spinner";
 
 type WishlistPageActionButtonsProps = {
   productId: string;
@@ -13,14 +14,12 @@ type WishlistPageActionButtonsProps = {
 };
 
 function WishlistPageActionButtons({ isInStock, productId }: WishlistPageActionButtonsProps) {
-  const [isPending, setIsPending] = useState(false);
+  const [isPending, startTransition] = useTransition();
 
   const { refresh } = useRouter();
 
   async function handleRemoveFromWishlist() {
-    setIsPending(true);
-
-    try {
+    startTransition(async () => {
       const result = await removeFromWishlistAction({ productId });
 
       if (!result.success) {
@@ -29,10 +28,7 @@ function WishlistPageActionButtons({ isInStock, productId }: WishlistPageActionB
           description: getErrorMessage(result.error.code),
         });
       }
-    } finally {
-      setIsPending(false);
-      refresh();
-    }
+    });
   }
 
   return (
@@ -52,16 +48,19 @@ function WishlistPageActionButtons({ isInStock, productId }: WishlistPageActionB
       </button>
 
       {/* Remove Button */}
-      <button
-        type="button"
-        // TODO: Add onClick handler for removing item from wishlist
-        className="w-8 h-8 rounded-full border border-gray-200 flex items-center justify-center text-gray-400 hover:text-red-500 hover:border-red-500 hover:bg-red-50 transition-all"
-        aria-label="Remove item"
-        disabled={isPending}
-        onClick={handleRemoveFromWishlist}
-      >
-        <X className="w-4 h-4" />
-      </button>
+      {isPending ? (
+        <Spinner color="black" />
+      ) : (
+        <button
+          type="button"
+          className="w-8 h-8 rounded-full border border-gray-200 flex items-center justify-center text-gray-400 hover:text-red-500 hover:border-red-500 hover:bg-red-50 transition-all"
+          aria-label="Remove item"
+          disabled={isPending}
+          onClick={handleRemoveFromWishlist}
+        >
+          <X className="w-4 h-4" />
+        </button>
+      )}
     </div>
   );
 }

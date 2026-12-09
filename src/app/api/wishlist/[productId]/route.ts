@@ -11,3 +11,4 @@ export async function GET(_: Request, { params }: RouteContext) {
   const isInWishlist = await isProductInWishlist(productId);
   return NextResponse.json({ isInWishlist });
 }
+

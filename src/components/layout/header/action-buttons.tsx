@@ -2,15 +2,25 @@ import { getCurrentUser } from "@/src/features/auth/services/get-current-user";
 import Link from "next/link";
 import { ProfileDropDown } from "./profile-drop-down";
 import { Heart } from "lucide-react";
+import { getWishlistProductCount } from "@/src/features/wishlist/service/wishlist-service";
 
 async function ActionButtons() {
   const user = await getCurrentUser();
+  const wishlistCount = await getWishlistProductCount();
   return (
     <div className="flex items-center gap-4 sm:gap-6">
       {/* Icons */}
       <div className="flex items-center gap-4 sm:gap-5 text-gray-9">
-        <Link href={"/wishlist"} className="hover:text-primary transition-colors cursor-default">
+        <Link
+          href={"/wishlist"}
+          className="hover:text-primary relative transition-colors cursor-default"
+        >
           <Heart />
+          {wishlistCount ? (
+            <span className="absolute -top-1.5 -right-1.5 bg-primary text-white text-[10px] font-medium w-4 h-4 rounded-full flex items-center justify-center border-2 border-white">
+              {wishlistCount}
+            </span>
+          ) : null}
         </Link>
 
         {/* Cart with Badge */}
