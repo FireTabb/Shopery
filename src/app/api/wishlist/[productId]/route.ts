@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { isProductInWishlist } from "@/src/features/wishlist/service/wishlist-service";
+import { isProductInWishlist } from "@/src/features/wishlist/services/wishlist-service";
 
 type RouteContext = {
   params: Promise<{ productId: string }>;

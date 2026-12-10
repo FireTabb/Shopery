@@ -1,4 +1,4 @@
-import type { DatabaseWishlistItem } from "../service/wishlist-service";
+import type { DatabaseWishlistItem } from "../services/wishlist-service";
 import type { WishlistImage } from "../types/wishlist";
 
 type DatabaseWishlistImage = DatabaseWishlistItem["product"]["images"][number];

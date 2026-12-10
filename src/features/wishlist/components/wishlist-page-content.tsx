@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { mapWishlist } from "../mapper/wishlist-mapper";
-import { getWishlist } from "../service/wishlist-service";
+import { getWishlist } from "../services/wishlist-service";
 import WishlistPage from "./wishlist-page";
 import { getCurrentUser } from "../../auth/services/get-current-user";
 

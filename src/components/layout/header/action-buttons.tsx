@@ -2,7 +2,7 @@ import { getCurrentUser } from "@/src/features/auth/services/get-current-user";
 import Link from "next/link";
 import { ProfileDropDown } from "./profile-drop-down";
 import { Heart } from "lucide-react";
-import { getWishlistProductCount } from "@/src/features/wishlist/service/wishlist-service";
+import { getWishlistProductCount } from "@/src/features/wishlist/services/wishlist-service";
 
 async function ActionButtons() {
   const user = await getCurrentUser();

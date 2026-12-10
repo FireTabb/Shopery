@@ -1,4 +1,4 @@
-import type { DatabaseWishlistItem } from "@/src/features/wishlist/service/wishlist-service";
+import type { DatabaseWishlistItem } from "@/src/features/wishlist/services/wishlist-service";
 import type { Wishlist } from "../types/wishlist";
 import { calculateDiscountedPrice } from "@/src/features/products/product.util";
 import { mapImages } from "./images.mapper";
