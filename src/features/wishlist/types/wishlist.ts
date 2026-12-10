@@ -5,7 +5,7 @@ export type WishlistImage = {
   isPrimary: boolean;
 };
 
-export type Wishlist = {
+export type WishlistItem = {
   id: string;
   createdAt: string;
   slug: string;

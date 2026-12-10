@@ -1,9 +1,9 @@
 import type { DatabaseWishlistItem } from "@/src/features/wishlist/services/wishlist-service";
-import type { Wishlist } from "../types/wishlist";
+import type { WishlistItem } from "../types/wishlist";
 import { calculateDiscountedPrice } from "@/src/features/products/product.util";
 import { mapImages } from "./images.mapper";
 
-export function mapWishlist(row: DatabaseWishlistItem): Wishlist {
+export function mapWishlist(row: DatabaseWishlistItem): WishlistItem {
   return {
     id: row.product.id,
     slug: row.product.slug,

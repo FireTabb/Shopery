@@ -1,3 +1,4 @@
+import { ERROR_CODES } from "@/src/lib/errors/error-codes";
 import { createClient } from "@/src/lib/supabase/server";
 
 export async function getCurrentUser() {
@@ -13,4 +14,22 @@ export async function getCurrentUser() {
   }
 
   return user;
+}
+
+export async function getCurrentUserResult() {
+  const user = await getCurrentUser();
+
+  if (!user) {
+    return {
+      success: false as const,
+      error: {
+        code: ERROR_CODES.AUTH_USER_NOT_AUTHENTICATED,
+      },
+    };
+  }
+
+  return {
+    success: true as const,
+    data: user,
+  };
 }

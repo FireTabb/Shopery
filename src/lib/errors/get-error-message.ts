@@ -10,6 +10,10 @@ export function getErrorMessage(error: AppErrorCode): string {
       return "Failed to load featured products. Please try again.";
     case ERROR_CODES.PRODUCT_NOT_FOUND:
       return "This product could not be found or is no longer available.";
+    case ERROR_CODES.PRODUCT_OUT_OF_STOCK:
+      return "This product is out of stock! Check later.";
+    case ERROR_CODES.PRODUCT_UNAVALABLE:
+      return "This product is out of stock or not accessible. try later.";
 
     // category errors
     case ERROR_CODES.CATEGORY_FETCH_FAILED:
@@ -57,8 +61,12 @@ export function getErrorMessage(error: AppErrorCode): string {
       return "Failed to load your cart. Please try again.";
     case ERROR_CODES.CART_ADD_FAILED:
       return "Failed to add product to your cart. Please try again.";
+    case ERROR_CODES.CART_UPDATE_FAILED:
+      return "Failed to update product in your cart. Please try again.";
     case ERROR_CODES.CART_REMOVE_FAILED:
       return "Failed to remove product from your cart. Please try again.";
+    case ERROR_CODES.CART_PRODUCT_NOT_FOUND:
+      return "Failed to find product in the cart.";
 
     default:
       return "Something went wrong. Please try again.";

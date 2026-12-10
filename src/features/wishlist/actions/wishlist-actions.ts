@@ -23,7 +23,6 @@ export async function addToWishlistAction(values: unknown): Promise<ActionResult
     data: { user },
     error: authError,
   } = await supabase.auth.getUser();
-
   if (authError) {
     throw new AppError({
       code: ERROR_CODES.AUTH_USER_FETCH_FAILED,
@@ -73,7 +72,7 @@ export async function removeFromWishlistAction(values: unknown): Promise<ActionR
 
   if (!validation.success) {
     return {
-      success: false, 
+      success: false,
       error: { code: ERROR_CODES.VALIDATION_INVALID_INPUT },
     };
   }

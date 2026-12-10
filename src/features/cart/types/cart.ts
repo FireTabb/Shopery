@@ -5,7 +5,7 @@ export type CartImage = {
   isPrimary: boolean;
 };
 
-export type Cart = {
+export type CartItem = {
   id: string;
   quantity: number;
   createdAt: string;
