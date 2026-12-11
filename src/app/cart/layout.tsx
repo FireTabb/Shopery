@@ -1,0 +1,16 @@
+import Header from "@/src/components/layout/header/header";
+import Footer from "@/src/components/layout/footer";
+import Image from "next/image";
+
+function AuthLayout({ children }: LayoutProps<"/">) {
+  return (
+    <>
+      <Header />
+      <Image src={"/images/Breadcrumbs.png"} alt="" className="mb-10" width={1920} height={200} />
+      {children}
+      <Footer />
+    </>
+  );
+}
+
+export default AuthLayout;

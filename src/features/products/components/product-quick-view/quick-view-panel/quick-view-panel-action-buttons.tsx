@@ -1,30 +1,34 @@
 "use client";
-import { Minus, Plus } from "lucide-react";
-import AddToCardButton from "../../shared/add-to-cart-button";
-import WishlistButton from "../../shared/wishlist-button";
+import WishlistButton from "../../../../wishlist/components/shared/wishlist-button";
+import { useQuery } from "@tanstack/react-query";
+import { getCartItem } from "@/src/features/cart/api/cart-api";
+import CartItemQuantityControl from "@/src/features/cart/components/shared/cart-item-quantity-control";
+import AddToCartButton from "../../../../cart/components/shared/add-to-cart-button";
 
 function QuickViewPanelActionButtons({ productId }: { productId: string }) {
+  const {
+    data: cartItem,
+    isLoading,
+    isError,
+  } = useQuery({
+    queryKey: ["cart", productId],
+    queryFn: () => getCartItem(productId),
+  });
+
   return (
     <div className="flex items-center gap-4 mb-8">
-      {/* Quantity Selector */}
-      <div className="flex items-center border border-gray-200 rounded-full h-12 px-2">
-        <button className="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-primary transition-colors">
-          <Minus className="w-4 h-4" />
-        </button>
-        <input
-          type="text"
-          readOnly
-          className="w-10 text-center bmr text-gray-900 bg-transparent outline-none"
-        />
-        <button className="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-primary transition-colors">
-          <Plus className="w-4 h-4" />
-        </button>
-      </div>
+      {isLoading ? (
+        <div className="h-12 w-full rounded-full bg-gray-100 animate-pulse" />
+      ) : isError ? (
+        <div className="flex items-center justify-center h-12 w-full px-4 text-sm text-red-500 border border-red-200 rounded-full">
+          Failed to get Product status in Cart
+        </div>
+      ) : cartItem !== null ? (
+        <CartItemQuantityControl productId={productId} quantity={cartItem?.quantity ?? 0} />
+      ) : (
+        <AddToCartButton productId={productId} />
+      )}
 
-      {/* Add to Cart Button */}
-      <AddToCardButton />
-
-      {/* Wishlist Button */}
       <WishlistButton productId={productId} size="lg" />
     </div>
   );

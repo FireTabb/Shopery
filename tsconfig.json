@@ -29,6 +29,6 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     "**/*.mts"
-, "src/features/home/components/top-sell-products"  ],
+, "src/features/home/components/top-sell-products", "src/features/cart/components/cart-page-content.tss"  ],
   "exclude": ["node_modules"]
 }

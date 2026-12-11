@@ -1,7 +1,7 @@
 import type { DatabaseCartItem } from "@/src/features/cart/services/cart-services";
 import type { CartItem } from "../types/cart";
 import { calculateDiscountedPrice } from "@/src/features/products/product.util";
-import { mapImages } from "./images.mapper";
+import { mapImages } from "./images-mapper";
 
 export function mapCart(row: DatabaseCartItem): CartItem {
   return {

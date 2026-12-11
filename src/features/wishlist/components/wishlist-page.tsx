@@ -1,10 +1,10 @@
-import type { Wishlist } from "../types/wishlist";
+import type { WishlistItem } from "../types/wishlist";
 import Image from "next/image";
 import WishlistPageActionButtons from "./wishlist-page-action-buttons";
 import Link from "next/link";
 
 type WishlistPageProps = {
-  wishlist: Wishlist[];
+  wishlist: WishlistItem[];
 };
 
 function WishListPage({ wishlist }: WishlistPageProps) {
@@ -19,11 +19,11 @@ function WishListPage({ wishlist }: WishlistPageProps) {
           {/* =========================================
           Table Header (Hidden on mobile)
           ========================================= */}
-          <div className="hidden md:grid grid-cols-[2fr_1fr_1fr_1fr] gap-4 px-8 py-5 border-b border-gray-100 bg-gray-50/50">
+          <div className="hidden md:grid grid-cols-4 gap-4 px-8 py-5 border-b border-gray-100 bg-gray-50/50">
             <span className="bts text-gray-500 uppercase tracking-wider">Product</span>
             <span className="bts text-gray-500 uppercase tracking-wider">Price</span>
             <span className="bts text-gray-500 uppercase tracking-wider">Stock Status</span>
-            <span className="w-24"></span> {/* Empty column for actions */}
+            <span className="w-24"></span>
           </div>
 
           {/* =========================================
@@ -34,7 +34,7 @@ function WishListPage({ wishlist }: WishlistPageProps) {
             {wishlist.map((item) => (
               <div
                 key={item.id}
-                className="grid grid-cols-1 md:grid-cols-[2fr_1fr_1fr_1fr] gap-4 items-center px-6 md:px-8 py-6 border-b border-gray-100 last:border-0 hover:bg-gray-50/30 transition-colors"
+                className="grid grid-cols-1 md:grid-cols-4 gap-4 items-center px-6 md:px-8 py-6 border-b border-gray-100 last:border-0 hover:bg-gray-50/30 transition-colors"
               >
                 {/* Product Info */}
                 <div className="flex items-center gap-5">
@@ -85,7 +85,7 @@ function WishListPage({ wishlist }: WishlistPageProps) {
           </div>
         </div>
       ) : (
-        <div className="d1r w-full text-center">No Item Wishlisted yet!</div>
+        <div className="d1r w-full text-center">No Product Wishlisted</div>
       )}
     </div>
   );

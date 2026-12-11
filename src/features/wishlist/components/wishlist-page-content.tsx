@@ -5,14 +5,14 @@ import WishlistPage from "./wishlist-page";
 import { getCurrentUser } from "../../auth/services/get-current-user";
 
 async function WishlistPageContent() {
-  const databaseWishlist = await getWishlist();
-  const wishlist = databaseWishlist.map((item) => mapWishlist(item));
-
   const user = await getCurrentUser();
 
   if (!user) {
     redirect("/login");
   }
+
+  const databaseWishlist = await getWishlist();
+  const wishlist = databaseWishlist.map((item) => mapWishlist(item));
 
   return (
     <div className="wrapper">

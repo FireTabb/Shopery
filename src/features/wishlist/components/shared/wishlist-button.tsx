@@ -10,7 +10,7 @@ import { getProductWishlistStatus } from "@/src/features/wishlist/api/wishlist-a
 import { getErrorMessage } from "@/src/lib/errors/get-error-message";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import clsx from "clsx";
-import { useState } from "react";
+import { useTransition } from "react";
 
 // Define the allowed sizes
 type ButtonSize = "sm" | "md" | "lg" | "xl";
@@ -28,7 +28,7 @@ const sizeClasses: Record<ButtonSize, { button: string; icon: string }> = {
 };
 
 function WishlistButton({ productId, size = "md" }: WishlistButtonProps) {
-  const [isPending, setIsPending] = useState(false);
+  const [isPending, startTransition] = useTransition();
   const queryClient = useQueryClient();
 
   const { data: isInWishlist } = useQuery({
@@ -36,10 +36,8 @@ function WishlistButton({ productId, size = "md" }: WishlistButtonProps) {
     queryFn: () => getProductWishlistStatus(productId),
   });
 
-  async function handleClick() {
-    setIsPending(true);
-
-    try {
+  function handleClick() {
+    startTransition(async () => {
       if (isInWishlist) {
         const result = await removeFromWishlistAction({ productId });
 
@@ -75,9 +73,7 @@ function WishlistButton({ productId, size = "md" }: WishlistButtonProps) {
           });
         }
       }
-    } finally {
-      setIsPending(false);
-    }
+    });
   }
 
   return (

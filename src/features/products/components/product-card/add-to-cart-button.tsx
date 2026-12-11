@@ -1,6 +1,14 @@
 "use client";
 
+import { toast } from "@/components/ui/toast";
+import { Spinner } from "@/src/components/ui/Spinner";
+import { addToCartAction } from "@/src/features/cart/actions/add-to-cart-action";
+import { removeFromCartAction } from "@/src/features/cart/actions/remove-from-cart-action";
+import { getErrorMessage } from "@/src/lib/errors/get-error-message";
 import clsx from "clsx";
+import { ShoppingCart } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useOptimistic, useTransition } from "react";
 
 type AddToCartButtonProps = {
   productId: string;
@@ -8,36 +16,53 @@ type AddToCartButtonProps = {
 };
 
 function AddToCartButton({ productId, isInCart = false }: AddToCartButtonProps) {
-  const handleClick = () => {
-    // The AddToCart logic will be implemented here using the productId
-    console.log(`Adding product ${productId} to cart`);
-  };
+  const [isPending, startTransition] = useTransition();
+  const [optimisticIsInCart, setOptimisticIsInCart] = useOptimistic(isInCart);
+  const router = useRouter();
 
-  return (
+  function handleClick(e: React.MouseEvent) {
+    e.preventDefault();
+    e.stopPropagation();
+
+    startTransition(async () => {
+      setOptimisticIsInCart(!isInCart);
+
+      const result = isInCart
+        ? await removeFromCartAction({ productId })
+        : await addToCartAction({ productId });
+
+      if (!result.success) {
+        toast.add({
+          title: "failed",
+          description: getErrorMessage(result.error.code),
+        });
+        return;
+      }
+
+      router.refresh();
+
+      toast.add({
+        title: "Success",
+        description: isInCart ? "Product Removed from cart" : "Product added to cart",
+      });
+    });
+  }
+
+  return isPending ? (
+    <Spinner />
+  ) : (
     <button
       onClick={handleClick}
+      disabled={isPending}
       className={clsx(
         "w-10 h-10 rounded-full flex items-center justify-center border shadow-sm transition-all duration-200 group",
-        isInCart
+        optimisticIsInCart
           ? "bg-primary text-white border-primary hover:bg-hard-primary hover:border-hard-primary"
           : "bg-white text-gray-8 border-gray-1 hover:bg-primary hover:text-white hover:border-primary",
       )}
-      aria-label={isInCart ? "Already in Cart" : "Add to Cart"}
+      aria-label={optimisticIsInCart ? "Already in Cart" : "Add to Cart"}
     >
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        fill="none"
-        viewBox="0 0 24 24"
-        strokeWidth={2}
-        stroke="currentColor"
-        className="w-5 h-5 transition-transform duration-200 group-hover:scale-110"
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"
-        />
-      </svg>
+      <ShoppingCart className="w-5 h-5 transition-transform duration-200 group-hover:scale-110" />
     </button>
   );
 }

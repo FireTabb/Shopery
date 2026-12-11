@@ -22,7 +22,7 @@ const sizeMap: Record<SpinnerSize, number> = {
 
 export function Spinner({
   size = "md",
-  color = "text-violet-500",
+  color = "text-primary",
   thickness,
   label = "Loading...",
   className = "",
