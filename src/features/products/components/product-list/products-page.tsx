@@ -43,6 +43,7 @@ async function ProductsPage({ searchParams }: ProductsPageProps) {
     rate: filter.rate,
     sort: filter.sort,
     page: filter.page ?? 1,
+    featured: filter.featured,
   });
 
   const totalPages = Math.ceil(totalCount / PAGE_SIZE);

@@ -6,6 +6,7 @@ import WishlistButton from "@/src/features/wishlist/components/shared/wishlist-b
 import { getCartItem } from "@/src/features/cart/services/cart-services";
 
 import type { Product } from "../../types/product";
+import { isNewProduct } from "../../product-age.util";
 
 type ProductCardProps = {
   product: Product;
@@ -23,6 +24,23 @@ async function ProductCard({ product }: ProductCardProps) {
         className="absolute inset-0 z-10 rounded-lg"
         aria-label={product.name}
       />
+
+      {/* badg */}
+      <div className="absolute top-4 left-4 z-1">
+        {product.discountPercentage && (
+          <span className="bsr py-1 px-2 rounded-lg bg-red-500/80 text-white">
+            Sale {product.discountPercentage}%
+          </span>
+        )}
+        {product.stockQuantity === 0 && (
+          <span className="bsr py-1 px-2 rounded-lg bg-gray-9 text-white">Out of Stock</span>
+        )}
+        {isNewProduct(product.createdAt) && (
+          <span className="bsr py-1 px-2 rounded-lg bg-warning text-white">
+            Sale {product.discountPercentage}%
+          </span>
+        )}
+      </div>
 
       {/* Image Container */}
       <div className="relative w-full aspect-square mb-4 flex items-center justify-center p-4">

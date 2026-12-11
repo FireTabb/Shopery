@@ -7,6 +7,7 @@ export const productFiltersSchema = z.object({
   rate: z.coerce.number().min(0).max(5).optional(),
   sort: z.enum(["date-oldest", "date-latest", "price-desc", "price-asc"]).optional(),
   page: z.coerce.number().int().positive().optional(),
+  featured: z.coerce.boolean().optional(),
   brand: z.string().optional(),
   tags: z.preprocess((value) => {
     if (typeof value === "string") return [value];

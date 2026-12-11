@@ -19,39 +19,40 @@ function TopCategoriesSlider({ topTenCategories }: TopCategoriesSliderProps) {
   if (!topTenCategories) return null;
 
   return (
-      <div className="embla relative">
-        <div className="embla__viewport" ref={emblaRef}>
-          <div className="embla__container flex">
-            {topTenCategories.map((category) => {
-              return (
-                <div
-                  key={category.id}
-                  className="flex flex-[0_0_50%] md:flex-[0_0_25%] lg:flex-[0_0_calc(100%/6)] min-w-0 px-2"
-                >
-                  <CategoryCard
-                    productCount={category.productCount}
-                    title={category.name}
-                    imageSrc={category.image_url}
-                  />
-                </div>
-              );
-            })}
-          </div>
+    <div className="embla relative">
+      <div className="embla__viewport" ref={emblaRef}>
+        <div className="embla__container flex">
+          {topTenCategories.map((category) => {
+            return (
+              <div
+                key={category.id}
+                className="flex flex-[0_0_50%] md:flex-[0_0_25%] lg:flex-[0_0_calc(100%/6)] min-w-0 px-2"
+              >
+                <CategoryCard
+                  productCount={category.productCount}
+                  title={category.name}
+                  imageSrc={category.image_url}
+                  href={`products?category=${category.slug}`}
+                />
+              </div>
+            );
+          })}
         </div>
-
-        <button
-          className="embla__prev absolute top-1/2 -translate-y-1/2 -left-15 bg-white rounded-full w-10 h-10 shadow-md flex items-center justify-center cursor-pointer z-10"
-          onClick={goToPrev}
-        >
-          ←
-        </button>
-        <button
-          className="embla__next absolute top-1/2 -translate-y-1/2 -right-15 bg-white rounded-full w-10 h-10 shadow-md flex items-center justify-center cursor-pointer z-10"
-          onClick={goToNext}
-        >
-          →
-        </button>
       </div>
+
+      <button
+        className="embla__prev absolute top-1/2 -translate-y-1/2 -left-15 bg-white rounded-full w-10 h-10 shadow-md flex items-center justify-center cursor-pointer z-10"
+        onClick={goToPrev}
+      >
+        ←
+      </button>
+      <button
+        className="embla__next absolute top-1/2 -translate-y-1/2 -right-15 bg-white rounded-full w-10 h-10 shadow-md flex items-center justify-center cursor-pointer z-10"
+        onClick={goToNext}
+      >
+        →
+      </button>
+    </div>
   );
 }
 

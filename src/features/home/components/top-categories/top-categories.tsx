@@ -23,7 +23,7 @@ async function TopCategory() {
     <section>
       <div className="bg-[#F2F5F3]">
         <div className="py-20 wrapper">
-          <SectionHeader header="Shop by Top Categories" href="/" />
+          <SectionHeader header="Shop by Top Categories" href="/products" />
           <TopCategoriesSlider topTenCategories={categories.slice(0, 10)} />
         </div>
       </div>

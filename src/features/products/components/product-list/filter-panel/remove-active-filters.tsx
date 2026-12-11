@@ -26,7 +26,7 @@ function RemoveActiveFilters({ filters }: RemoveActiveFiltersProps) {
     <div className="flex flex-wrap items-center gap-3 text-sm">
       <span className="text-gray-500">Active Filters:</span>
       {filters.map(([key, value]) => {
-        if (key === "page") return;
+        if (key === "page" || key === "featured") return;
         return (
           <div
             key={key}

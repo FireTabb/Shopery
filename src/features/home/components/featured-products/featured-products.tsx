@@ -8,7 +8,7 @@ import { getErrorMessage } from "@/src/lib/errors/get-error-message";
 
 async function FeaturedProducts() {
   let databaseProducts;
-  
+
   try {
     databaseProducts = await getFeaturedProducts();
   } catch (error) {
@@ -27,12 +27,12 @@ async function FeaturedProducts() {
   }
 
   const products: Product[] = databaseProducts
-    .map((databaseProduct) => mapProduct(databaseProduct))
-    .slice(0, 4);
+    .slice(0, 4)
+    .map((databaseProduct) => mapProduct(databaseProduct));
 
   return (
     <section className="wrapper mt-35 flex items-center flex-col">
-      <SectionHeader header={"Featued Products"} href="/" />
+      <SectionHeader header={"Featued Products"} href="/products?featured=true" />
       <div className="grid w-full grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
         {products.map((product) => (
           <ProductCard key={product.id} product={product} />

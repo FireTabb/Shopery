@@ -71,6 +71,10 @@ export async function getProducts(filters?: ProductSearchParams) {
     query = query.or(`name.ilike.%${filters.search}%,slug.ilike.%${filters.search}%`);
   }
 
+  if(filters?.featured){
+    query = query.eq("is_featured", true)
+  }
+
   if (filters?.category) {
     const categoryId = await getCategoryIdBySlug(filters?.category);
     query = query.eq("category_id", categoryId[0].id);
