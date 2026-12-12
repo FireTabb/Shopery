@@ -1,6 +1,13 @@
-function CartPageSummary() {
+import { calculateCartSummary } from "../../services/calculate-cart-summary";
+import { getCartSummary } from "../../services/get-cart-summary";
+
+async function CartPageSummary() {
+  const cartItems = await getCartSummary();
+
+  const summary = calculateCartSummary(cartItems);
+
   return (
-    <div className="w-full lg:w-[380px] shrink-0 bg-white rounded-2xl border border-gray-200 p-6 md:p-8 sticky top-24">
+    <div className="w-full lg:w-95 shrink-0 bg-white rounded-2xl border border-gray-200 p-6 md:p-8 sticky top-24">
       <h3 className="bxm text-gray-900 mb-6">Cart Total</h3>
 
       {/* Price Breakdown */}
@@ -8,14 +15,14 @@ function CartPageSummary() {
         <div className="flex justify-between items-center">
           <span className="bmr text-gray-500">Subtotal:</span>
           {/* TODO: Replace with calculated subtotal */}
-          <span className="bms text-gray-900">${subtotal.toFixed(2)}</span>
+          <span className="bms text-gray-900">${summary.subtotal.toFixed(2)}</span>
         </div>
 
         <div className="flex justify-between items-center">
           <span className="bmr text-gray-500">Shipping:</span>
           {/* TODO: Replace with calculated shipping cost */}
           <span className="bms text-gray-900">
-            {shipping === 0 ? "Free" : `$${shipping.toFixed(2)}`}
+            {summary.shipping === 0 ? "Free" : `$${summary.shipping.toFixed(2)}`}
           </span>
         </div>
 
@@ -23,7 +30,7 @@ function CartPageSummary() {
         <div className="flex justify-between items-center">
           <span className="bmr text-gray-500">Discount:</span>
           {/* TODO: Replace with calculated discount amount */}
-          <span className="bms text-red-500">-${discount.toFixed(2)}</span>
+          <span className="bms text-red-500">-${summary.discount.toFixed(2)}</span>
         </div>
       </div>
 
@@ -33,13 +40,15 @@ function CartPageSummary() {
         <div className="flex justify-between items-center">
           <span className="bmr text-gray-500">Original Price:</span>
           {/* TODO: Replace with original subtotal before discount */}
-          <span className="bsr text-gray-400 line-through">${originalTotal.toFixed(2)}</span>
+          <span className="bsr text-gray-400 line-through">
+            ${summary.originalTotal.toFixed(2)}
+          </span>
         </div>
 
         <div className="flex justify-between items-center">
           <span className="bms text-gray-900">Total:</span>
           {/* TODO: Replace with final calculated total */}
-          <span className="bxm text-primary">${finalTotal.toFixed(2)}</span>
+          <span className="bxm text-primary">${summary.finalTotal.toFixed(2)}</span>
         </div>
       </div>
 

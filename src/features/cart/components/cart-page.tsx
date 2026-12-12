@@ -21,7 +21,7 @@ function CartPage({ cart }: CartPageProps) {
         {/* =========================================
           Right Section: Cart summary
           ========================================= */}
-        {/* <CartPageSummary /> */}
+        <CartPageSummary />
       </div>
     </div>
   );
