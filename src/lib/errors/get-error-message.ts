@@ -71,7 +71,9 @@ export function getErrorMessage(error: AppErrorCode): string {
 
     // order errors
     case ERROR_CODES.ORDER_CREATE_FAILED:
-      return "Failed to create order."
+      return "Failed to create order.";
+    case ERROR_CODES.PAYMENT_PROCESS_FAILED:
+      return "Failed to process paymeny.";
 
     default:
       return "Something went wrong. Please try again.";

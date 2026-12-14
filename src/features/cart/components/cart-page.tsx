@@ -13,7 +13,7 @@ function CartPage({ cart }: CartPageProps) {
       <h2 className="h5s text-center text-gray-900 mb-10">My Shopping Cart</h2>
 
       {cart.length !== 0 ? (
-        <div className="flex flex-col lg:flex-row gap-8 items-start">
+        <div className="flex flex-col 2xl:flex-row gap-8 items-start">
           {/* =========================================
           Left Section: Cart Items List
           ========================================= */}

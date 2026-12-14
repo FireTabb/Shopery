@@ -1,14 +1,17 @@
 "use server";
 
-import { ActionResult } from "next/dist/shared/lib/app-router-types";
+import { ActionResult } from "@/src/lib/errors/action-result";
 import { checkoutSchema } from "../schema/checkout-schema";
 import { ERROR_CODES } from "@/src/lib/errors/error-codes";
 import { getCurrentUserResult } from "../../auth/services/get-current-user";
 import { createOrder } from "../services/create-order-service";
+import { processPayment } from "../services/process-payment-service";
 import { revalidatePath } from "next/cache";
 import { AppError } from "@/src/lib/errors/app-error";
 
-export async function createOrderAction(values: unknown): Promise<ActionResult> {
+type CreateOrderResult = Awaited<ReturnType<typeof createOrder>>;
+
+export async function createOrderAction(values: unknown): Promise<ActionResult<CreateOrderResult>> {
   const validation = checkoutSchema.safeParse(values);
 
   if (!validation.success) {
@@ -19,6 +22,7 @@ export async function createOrderAction(values: unknown): Promise<ActionResult> 
   }
 
   const auth = await getCurrentUserResult();
+
   if (!auth.success) {
     return {
       success: false,
@@ -28,10 +32,24 @@ export async function createOrderAction(values: unknown): Promise<ActionResult> 
 
   try {
     const order = await createOrder(validation.data);
+
+    let result = order;
+
+    if (validation.data.paymentMethod === "online") {
+      const payment = await processPayment(order.order_id);
+
+      result = {
+        ...order,
+        status: payment.status,
+        payment_status: payment.payment_status,
+      };
+    }
+
     revalidatePath("/cart");
+
     return {
       success: true,
-      data: order,
+      data: result,
     };
   } catch (error) {
     if (error instanceof AppError) {
@@ -39,17 +57,16 @@ export async function createOrderAction(values: unknown): Promise<ActionResult> 
         success: false,
         error: {
           code: error.code,
-          message: error.message,
         },
       };
     }
 
     console.error("Unexpected error in createOrderAction:", error);
+
     return {
       success: false,
       error: {
         code: ERROR_CODES.INTERNAL_SERVER_ERROR,
-        message: "An unexpected error occurred.",
       },
     };
   }

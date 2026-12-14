@@ -8,7 +8,7 @@ async function CartPageSummary() {
   const summary = calculateCartSummary(cartItems);
 
   return (
-    <div className="w-full lg:w-95 shrink-0 bg-white rounded-2xl border border-gray-200 p-6 md:p-8 sticky top-24">
+    <div className="w-full 2xl:w-95 shrink-0 bg-white rounded-2xl border border-gray-200 p-6 md:p-8 sticky top-24">
       <h3 className="bxm text-gray-900 mb-6">Cart Total</h3>
 
       {/* Price Breakdown */}
