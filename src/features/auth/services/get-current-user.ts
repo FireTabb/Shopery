@@ -20,6 +20,7 @@ export async function getCurrentUserResult() {
   const user = await getCurrentUser();
 
   if (!user) {
+    console.error("user not found");
     return {
       success: false as const,
       error: {

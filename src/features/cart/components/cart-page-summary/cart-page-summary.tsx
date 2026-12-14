@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { calculateCartSummary } from "../../services/calculate-cart-summary";
 import { getCartSummary } from "../../services/get-cart-summary";
 
@@ -53,13 +54,12 @@ async function CartPageSummary() {
       </div>
 
       {/* Checkout Button */}
-      <button
-        type="button"
-        // TODO: Add handler to proceed to checkout
+      <Link
+        href={"/checkout"}
         className="w-full h-14 bg-primary text-white rounded-full bms flex items-center justify-center hover:bg-hard-primary transition-all shadow-lg shadow-primary/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
       >
         Proceed to checkout
-      </button>
+      </Link>
     </div>
   );
 }

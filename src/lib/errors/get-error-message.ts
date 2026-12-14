@@ -57,6 +57,7 @@ export function getErrorMessage(error: AppErrorCode): string {
     case ERROR_CODES.WISHLIST_REMOVE_FAILED:
       return "Failed to remove product from your wishlist. Please try again.";
 
+    // cart errors
     case ERROR_CODES.CART_FETCH_FAILED:
       return "Failed to load your cart. Please try again.";
     case ERROR_CODES.CART_ADD_FAILED:
@@ -67,6 +68,10 @@ export function getErrorMessage(error: AppErrorCode): string {
       return "Failed to remove product from your cart. Please try again.";
     case ERROR_CODES.CART_PRODUCT_NOT_FOUND:
       return "Failed to find product in the cart.";
+
+    // order errors
+    case ERROR_CODES.ORDER_CREATE_FAILED:
+      return "Failed to create order."
 
     default:
       return "Something went wrong. Please try again.";

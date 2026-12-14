@@ -12,17 +12,21 @@ function CartPage({ cart }: CartPageProps) {
       {/* Page Title */}
       <h2 className="h5s text-center text-gray-900 mb-10">My Shopping Cart</h2>
 
-      <div className="flex flex-col lg:flex-row gap-8 items-start">
-        {/* =========================================
+      {cart.length !== 0 ? (
+        <div className="flex flex-col lg:flex-row gap-8 items-start">
+          {/* =========================================
           Left Section: Cart Items List
           ========================================= */}
-        <CartPageItemList cart={cart} />
+          <CartPageItemList cart={cart} />
 
-        {/* =========================================
+          {/* =========================================
           Right Section: Cart summary
           ========================================= */}
-        <CartPageSummary />
-      </div>
+          <CartPageSummary />
+        </div>
+      ) : (
+        <div className="d1r w-full text-center">No Product In cart</div>
+      )}
     </div>
   );
 }
