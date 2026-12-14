@@ -6,6 +6,7 @@ import { ERROR_CODES } from "@/src/lib/errors/error-codes";
 import { getCurrentUserResult } from "../../auth/services/get-current-user";
 import { createOrder } from "../services/create-order-service";
 import { revalidatePath } from "next/cache";
+import { AppError } from "@/src/lib/errors/app-error";
 
 export async function createOrderAction(values: unknown): Promise<ActionResult> {
   const validation = checkoutSchema.safeParse(values);
@@ -18,7 +19,6 @@ export async function createOrderAction(values: unknown): Promise<ActionResult> 
   }
 
   const auth = await getCurrentUserResult();
-
   if (!auth.success) {
     return {
       success: false,
@@ -26,12 +26,31 @@ export async function createOrderAction(values: unknown): Promise<ActionResult> 
     };
   }
 
-  const order = await createOrder(validation.data);
+  try {
+    const order = await createOrder(validation.data);
+    revalidatePath("/cart");
+    return {
+      success: true,
+      data: order,
+    };
+  } catch (error) {
+    if (error instanceof AppError) {
+      return {
+        success: false,
+        error: {
+          code: error.code,
+          message: error.message,
+        },
+      };
+    }
 
-  revalidatePath("/cart");
-
-  return {
-    sucess: true,
-    data: order,
-  };
+    console.error("Unexpected error in createOrderAction:", error);
+    return {
+      success: false,
+      error: {
+        code: ERROR_CODES.INTERNAL_SERVER_ERROR,
+        message: "An unexpected error occurred.",
+      },
+    };
+  }
 }

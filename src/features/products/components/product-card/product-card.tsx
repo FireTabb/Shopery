@@ -7,6 +7,7 @@ import { getCartItem } from "@/src/features/cart/services/cart-services";
 
 import type { Product } from "../../types/product";
 import { isNewProduct } from "../../product-age.util";
+import { isProductInWishlist } from "@/src/features/wishlist/services/wishlist-service";
 
 type ProductCardProps = {
   product: Product;
@@ -15,6 +16,7 @@ type ProductCardProps = {
 async function ProductCard({ product }: ProductCardProps) {
   if (!product) return;
   const primaryImage = product.images.find((image) => image.isPrimary === true);
+  const isInWishlist = await isProductInWishlist(product.id);
   const isInCart = await getCartItem(product.id);
 
   return (
@@ -58,7 +60,7 @@ async function ProductCard({ product }: ProductCardProps) {
       </div>
 
       <div className="absolute top-4 right-4 z-20 flex flex-col gap-2 opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
-        <WishlistButton productId={product.id} />
+        <WishlistButton productId={product.id} isInWishlist={isInWishlist} />
         <QuickViewButton productId={product.id} />
       </div>
 

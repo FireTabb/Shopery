@@ -29,7 +29,6 @@ export async function createOrder(values: CheckoutFormValues) {
       message: "Failed to create order",
       cause: error,
     });
-    console.error(error);
   }
 
   const order = data?.[0];

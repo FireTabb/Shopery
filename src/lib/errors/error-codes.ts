@@ -46,6 +46,9 @@ export const ERROR_CODES = {
 
   // validation
   VALIDATION_INVALID_INPUT: "VALIDATION_INVALID_INPUT",
+  
+  // default error
+  INTERNAL_SERVER_ERROR: "INTERNAL_SERVER_ERROR",
 } as const;
 
 export type AppErrorCode = (typeof ERROR_CODES)[keyof typeof ERROR_CODES];

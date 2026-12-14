@@ -18,6 +18,7 @@ type ButtonSize = "sm" | "md" | "lg" | "xl";
 type WishlistButtonProps = {
   productId: string;
   size?: ButtonSize;
+  isInWishlist: boolean;
 };
 
 const sizeClasses: Record<ButtonSize, { button: string; icon: string }> = {
@@ -27,14 +28,9 @@ const sizeClasses: Record<ButtonSize, { button: string; icon: string }> = {
   xl: { button: "min-w-14 h-14", icon: "min-w-7 h-7" },
 };
 
-function WishlistButton({ productId, size = "md" }: WishlistButtonProps) {
+function WishlistButton({ productId, size = "md", isInWishlist }: WishlistButtonProps) {
   const [isPending, startTransition] = useTransition();
   const queryClient = useQueryClient();
-
-  const { data: isInWishlist } = useQuery({
-    queryKey: ["wishlist", productId],
-    queryFn: () => getProductWishlistStatus(productId),
-  });
 
   function handleClick() {
     startTransition(async () => {
