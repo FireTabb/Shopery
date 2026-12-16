@@ -28,8 +28,23 @@ export function ProfileDropDown({ userFirstName }: { userFirstName: string }) {
       />
       <DropdownMenuContent className="w-40" align="start">
         <DropdownMenuGroup>
-          <Link href={"/profile"} className="w-full">
+          <Link href={"/profile/dashboard"} className="w-full">
             <DropdownMenuItem className="w-full">Profile</DropdownMenuItem>
+          </Link>
+        </DropdownMenuGroup>
+        <DropdownMenuGroup>
+          <Link href={"/profile/orders"} className="w-full">
+            <DropdownMenuItem className="w-full">Orders</DropdownMenuItem>
+          </Link>
+        </DropdownMenuGroup>
+        <DropdownMenuGroup>
+          <Link href={"/wishlist"} className="w-full">
+            <DropdownMenuItem className="w-full">Wishlist</DropdownMenuItem>
+          </Link>
+        </DropdownMenuGroup>
+        <DropdownMenuGroup>
+          <Link href={"/cart"} className="w-full">
+            <DropdownMenuItem className="w-full">Shopping cart</DropdownMenuItem>
           </Link>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />

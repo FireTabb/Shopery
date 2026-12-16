@@ -6,7 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const tabs = [
-  { title: "Dashboard", href: "/profile", icon: LayoutGrid },
+  { title: "Dashboard", href: "/profile/dashboard", icon: LayoutGrid },
   { title: "Order History", href: "/profile/orders", icon: RefreshCw },
   { title: "Wishlist", href: "/wishlist", icon: Heart },
   { title: "Shopping Cart", href: "/cart", icon: ShoppingBag },
@@ -21,7 +21,7 @@ export default function ProfileNavigation() {
   };
 
   return (
-    <aside className="w-full max-w-78 bg-white rounded-xl border border-gray-100 shadow-sm py-7 select-none">
+    <aside className="w-full max-h-fit max-w-78 bg-white rounded-xl border border-gray-100 shadow-sm py-7 select-none">
       {/* =========================================
         Header
         ========================================= */}
@@ -35,7 +35,7 @@ export default function ProfileNavigation() {
       <nav className="flex flex-col">
         {/* TODO: Map through your navigation tabs or replace activetab with usePathname() */}
         {tabs.map((tab) => {
-          const isActive = pathname === tab.href;
+          const isActive = pathname === tab.href || pathname.startsWith(`${tab.href}/`);
           const Icon = tab.icon;
 
           return (

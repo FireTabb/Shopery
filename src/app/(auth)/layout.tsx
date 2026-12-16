@@ -6,7 +6,6 @@ function AuthLayout({ children }: LayoutProps<"/">) {
   return (
     <>
       <Header />
-      <Image src={"/images/Breadcrumbs.png"} alt="" className="mb-10" width={1920} height={200} />
       {children}
       <Footer />
     </>

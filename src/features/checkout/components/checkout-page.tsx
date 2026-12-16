@@ -21,7 +21,7 @@ export default function CheckoutClientForm({ orderSummary }: Props) {
       form.setError("root.server", { message: getErrorMessage(result.error?.code) });
     }
     if (result.success) {
-      redirect("/");
+      redirect("/profile/orders");
     }
   };
 
