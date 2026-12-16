@@ -5,7 +5,7 @@ function Footer() {
     <footer className="w-full font-poppins mt-10">
       {/* --- Newsletter Section --- */}
       <div className="bg-gray-05 py-10 border-b border-gray-1">
-        <div className="container mx-auto px-4 max-w-[1320px] flex flex-col lg:flex-row items-center justify-between gap-6">
+        <div className="container mx-auto px-4 max-w-330 flex flex-col lg:flex-row items-center justify-between gap-6">
           <div className="lg:w-1/2">
             <h3 className="bms font-semibold text-gray-9 mb-2">Subscribe our Newsletter</h3>
             <p className="bss text-gray-4">
@@ -15,7 +15,7 @@ function Footer() {
           </div>
 
           <div className="lg:w-1/2 flex flex-col sm:flex-row items-center justify-end gap-6 w-full">
-            <div className="relative w-full max-w-[400px]">
+            <div className="relative w-full max-w-100">
               <input
                 type="email"
                 placeholder="Your email address"
@@ -67,7 +67,7 @@ function Footer() {
 
       {/* --- Main Footer Section --- */}
       <div className="bg-gray-9 text-white py-16">
-        <div className="container mx-auto px-4 max-w-[1320px] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-4">
+        <div className="container mx-auto px-4 max-w-330 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-4">
           {/* Logo & Contact */}
           <div className="lg:col-span-4 pr-4">
             <Link href="/" className="flex items-center gap-2 mb-4">
@@ -199,7 +199,7 @@ function Footer() {
 
       {/* --- Bottom Bar (Copyright & Payment) --- */}
       <div className="bg-gray-9 border-t border-gray-8 py-6">
-        <div className="container mx-auto px-4 max-w-[1320px] flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="container mx-auto px-4 max-w-330 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="bss text-gray-4">Ecobazar eCommerce © 2021. All Rights Reserved</p>
 
           {/* Payment Methods (Placeholders using div/text for simplicity) */}
