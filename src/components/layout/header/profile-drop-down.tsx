@@ -47,6 +47,11 @@ export function ProfileDropDown({ userFirstName }: { userFirstName: string }) {
             <DropdownMenuItem className="w-full">Shopping cart</DropdownMenuItem>
           </Link>
         </DropdownMenuGroup>
+        <DropdownMenuGroup>
+          <Link href={"/profile/edit-account"} className="w-full">
+            <DropdownMenuItem className="w-full">Setting</DropdownMenuItem>
+          </Link>
+        </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
           <form action={handleSubmit} className="w-full h-full">

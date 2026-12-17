@@ -10,7 +10,7 @@ const tabs = [
   { title: "Order History", href: "/profile/orders", icon: RefreshCw },
   { title: "Wishlist", href: "/wishlist", icon: Heart },
   { title: "Shopping Cart", href: "/cart", icon: ShoppingBag },
-  { title: "Settings", href: "/profile/settings", icon: Settings },
+  { title: "Settings", href: "/profile/edit-account", icon: Settings },
 ];
 
 export default function ProfileNavigation() {
