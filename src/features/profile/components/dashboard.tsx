@@ -8,15 +8,7 @@ async function Dashboard() {
   const user = await getCurrentUser();
 
   return (
-    <div className="w-full max-w-246 mx-auto">refactor(profile): centralize user profile data management
-
-- Store first name and last name exclusively in the profiles table instead of auth metadata.
-- Update the `handle_new_user` trigger to create an empty profile on user registration.
-- Update `registerAction` to save profile information directly into the profiles table using the Supabase Admin Client.
-- Add a server-side Supabase Admin Client using the secret key.
-- Remove `edit-account.services` and reuse `profile-service` for fetching profile information.
-- Update the site header to fetch user profile data separately instead of relying on auth metadata.
-- Centralize profile data retrieval across the application.
+    <div className="w-full max-w-246 mx-auto">
       {/* =========================================
         Profile & Billing Grid
         ========================================= */}
