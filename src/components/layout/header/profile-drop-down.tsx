@@ -13,7 +13,7 @@ import { signOutAction } from "@/src/app/actions/auth-actions";
 import { CircleUser, SquareArrowLeftExit } from "lucide-react";
 import Link from "next/link";
 
-export function ProfileDropDown({ userFirstName }: { userFirstName: string }) {
+export function ProfileDropDown({ userFullName }: { userFullName: string | null }) {
   const handleSubmit = async () => {
     await signOutAction();
   };
@@ -22,7 +22,7 @@ export function ProfileDropDown({ userFirstName }: { userFirstName: string }) {
       <DropdownMenuTrigger
         render={
           <Button variant="outline">
-            {userFirstName} <CircleUser className={`${!userFirstName && "w-6! h-6!"}`} />
+            {userFullName} <CircleUser className={`${!userFullName && "w-6! h-6!"}`} />
           </Button>
         }
       />

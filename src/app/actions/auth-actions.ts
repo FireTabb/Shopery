@@ -10,6 +10,8 @@ import { ERROR_CODES } from "@/src/lib/errors/error-codes";
 import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
 
+import { createAdminClient } from "@/src/lib/supabase/admin";
+
 export async function registerAction(values: {
   firstName: string;
   lastName: string;
@@ -29,22 +31,37 @@ export async function registerAction(values: {
 
   const supabase = await createClient();
 
-  const { error } = await supabase.auth.signUp({
+  const { data, error } = await supabase.auth.signUp({
     email,
     password,
     options: {
-      data: {
-        first_name: firstName,
-        last_name: lastName,
-      },
       emailRedirectTo: `${process.env.NEXT_PUBLIC_SITE_URL}/auth/confirm`,
     },
   });
 
-  if (error) {
+  if (error || !data.user) {
     return {
       success: false,
       error: { code: ERROR_CODES.AUTH_USER_REGISTER_FAILED },
+    };
+  }
+
+  const admin = createAdminClient();
+
+  const { error: profileError } = await admin
+    .from("profiles")
+    .update({
+      first_name: firstName,
+      last_name: lastName,
+    })
+    .eq("id", data.user.id)
+    .select("id")
+    .single();
+
+  if (profileError) {
+    return {
+      success: false,
+      error: { code: ERROR_CODES.PROFILE_CREATE_FAILED },
     };
   }
 

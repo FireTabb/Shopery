@@ -1,11 +1,22 @@
+import Link from "next/link";
+import { getCurrentUser } from "../../auth/services/get-current-user";
 import { getProfile } from "../services/profile-services";
 import Image from "next/image";
 
 async function Dashboard() {
   const profile = await getProfile();
+  const user = await getCurrentUser();
 
   return (
-    <div className="w-full max-w-246 mx-auto">
+    <div className="w-full max-w-246 mx-auto">refactor(profile): centralize user profile data management
+
+- Store first name and last name exclusively in the profiles table instead of auth metadata.
+- Update the `handle_new_user` trigger to create an empty profile on user registration.
+- Update `registerAction` to save profile information directly into the profiles table using the Supabase Admin Client.
+- Add a server-side Supabase Admin Client using the secret key.
+- Remove `edit-account.services` and reuse `profile-service` for fetching profile information.
+- Update the site header to fetch user profile data separately instead of relying on auth metadata.
+- Centralize profile data retrieval across the application.
       {/* =========================================
         Profile & Billing Grid
         ========================================= */}
@@ -28,12 +39,12 @@ async function Dashboard() {
 
           {/* Edit Profile Action */}
           {/* TODO: Connect to profile edit route or modal handler */}
-          <button
-            type="button"
+          <Link
+            href={"/profile/edit-account"}
             className="bgm text-primary hover:text-hard-primary transition-colors"
           >
             Edit Profile
-          </button>
+          </Link>
         </div>
 
         {/* =========================================
@@ -56,18 +67,9 @@ async function Dashboard() {
 
           {/* Contact Info */}
           <div className="flex flex-col gap-1 mb-5">
-            {/* <span className="bgr text-gray-900">{profile.email}</span> */}
+            <span className="bgr text-gray-900">{user?.email}</span>
             <span className="bgr text-gray-900">{profile.phone}</span>
           </div>
-
-          {/* Edit Address Action */}
-          {/* TODO: Connect to address edit route or modal handler */}
-          <button
-            type="button"
-            className="bgm text-primary hover:text-hard-primary transition-colors text-left w-fit"
-          >
-            Edit Address
-          </button>
         </div>
       </div>
     </div>

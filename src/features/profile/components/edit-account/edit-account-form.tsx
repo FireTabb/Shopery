@@ -6,7 +6,7 @@ import { EditAccountFormValues, editAccountSchema } from "../../schema/edit-acco
 import { useTransition } from "react";
 import { getErrorMessage } from "@/src/lib/errors/get-error-message";
 import { updateProfileAction } from "../../actions/edit-account-actions";
-import { DatabaseProfile } from "../../services/edit-account.services";
+import { DatabaseProfile } from "../../services/profile-services";
 import { toast } from "@/components/ui/toast";
 import { Spinner } from "@/src/components/ui/Spinner";
 
@@ -87,7 +87,6 @@ function EtitAccountForm({ profile }: EtitAccountFormProps) {
           id="phone"
           {...register("phone")}
           type="tel"
-          defaultValue="(603) 555-0123"
           placeholder="Your phone number"
           className="w-full bmr px-4 py-3 bg-white border border-gray-200 rounded-lg text-gray-700 placeholder:text-gray-400 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all"
         />

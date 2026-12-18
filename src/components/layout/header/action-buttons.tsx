@@ -4,11 +4,14 @@ import { ProfileDropDown } from "./profile-drop-down";
 import { Heart, ShoppingCart } from "lucide-react";
 import { getWishlistProductCount } from "@/src/features/wishlist/services/wishlist-service";
 import { getCartItemsCount } from "@/src/features/cart/services/cart-services";
+import { getProfile } from "@/src/features/profile/services/profile-services";
 
 async function ActionButtons() {
   const user = await getCurrentUser();
   const wishlistCount = await getWishlistProductCount();
   const cartItemsCount = await getCartItemsCount();
+  const profile = await getProfile();
+
   return (
     <div className="flex items-center gap-4 sm:gap-6">
       {/* Icons */}
@@ -41,7 +44,7 @@ async function ActionButtons() {
         {/* User Icon */}
         {user ? (
           <>
-            <ProfileDropDown userFirstName={user.user_metadata.first_name} />
+            <ProfileDropDown userFullName={`${profile.first_name} ${profile.last_name}`} />
           </>
         ) : (
           <Link

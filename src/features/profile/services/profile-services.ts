@@ -17,20 +17,34 @@ type SupabaseClient = Awaited<ReturnType<typeof createClient>>;
 const getProfileQuery = (supabase: SupabaseClient) =>
   supabase.from("profiles").select(PROFILE_SELECT);
 
-export type DatabaseTag = QueryData<ReturnType<typeof getProfileQuery>>;
+export type DatabaseProfile = QueryData<ReturnType<typeof getProfileQuery>>[number];
 
 // Fetch profile
 export async function getProfile() {
   const supabase = await createClient();
-  const { data, error } = await getProfileQuery(supabase);
+
+  const {
+    data: { user },
+    error: userError,
+  } = await supabase.auth.getUser();
+
+  if (userError || !user) {
+    throw new AppError({
+      message: "Failed to fetch user profile.",
+      code: ERROR_CODES.AUTH_USER_NOT_AUTHENTICATED,
+      cause: userError,
+    });
+  }
+
+  const { data, error } = await getProfileQuery(supabase).eq("id", user.id).single();
 
   if (error) {
     throw new AppError({
-      message: "Failed to fetch user profile",
-      code: ERROR_CODES.PROFILE_FETCH_FAILED,
+      message: "Failed to fetch user profile.",
+      code: ERROR_CODES.AUTH_PROFILE_FETCH_FAILE,
       cause: error,
     });
   }
 
-  return data[0];
+  return data;
 }
