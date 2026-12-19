@@ -1,6 +1,8 @@
 "use client";
 
 import { signOutAction } from "@/src/app/actions/auth-actions";
+import { toast } from "@/components/ui/toast";
+import { getErrorMessage } from "@/src/lib/errors/get-error-message";
 import { LayoutGrid, RefreshCw, Heart, ShoppingBag, Settings, LogOut } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -17,7 +19,22 @@ export default function ProfileNavigation() {
   const pathname = usePathname();
 
   const handleSubmit = async () => {
-    await signOutAction();
+    try {
+      const result = await signOutAction();
+
+      if (!result.success) {
+        toast.add({
+          title: "failed",
+          description: getErrorMessage(result.error.code),
+        });
+      }
+    } catch (error) {
+      console.error(error);
+      toast.add({
+        title: "failed",
+        description: "Something went wrong. Please try again.",
+      });
+    }
   };
 
   return (

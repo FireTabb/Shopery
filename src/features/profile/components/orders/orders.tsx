@@ -1,9 +1,24 @@
 import Link from "next/link";
 import { getOrdersBaseInfo } from "../../services/orders-services";
 import { mapOrderBaseInfo } from "../../mappers/orders-base-info.mapper";
+import { AppError } from "@/src/lib/errors/app-error";
+import { getErrorMessage } from "@/src/lib/errors/get-error-message";
 
 async function Orders() {
-  const databaseOrders = await getOrdersBaseInfo();
+  let databaseOrders;
+  try {
+    databaseOrders = await getOrdersBaseInfo();
+  } catch (error) {
+    if (error instanceof AppError)
+      return (
+        <section className="wrapper mt-35 flex items-center flex-col">
+          <p className="text-red-500">{getErrorMessage(error.code)}</p>
+        </section>
+      );
+
+    throw error;
+  }
+
   const orders = databaseOrders.map((order) => mapOrderBaseInfo(order));
   return (
     <div className="w-full max-w-246 mx-auto bg-white rounded-2xl border border-gray-200 p-6 sm:p-8">

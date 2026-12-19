@@ -1,5 +1,4 @@
 import React from "react";
-import { Product } from "../../../types/product";
 import TabContentDescription from "./tab-content-description";
 
 type TabContentProps = {

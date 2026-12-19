@@ -3,11 +3,27 @@ import { calculateCartSummary } from "@/src/features/cart/services/calculate-car
 import { getCartItems } from "@/src/features/cart/services/cart-services";
 import { getCartSummary } from "@/src/features/cart/services/get-cart-summary";
 import Image from "next/image";
+import { AppError } from "@/src/lib/errors/app-error";
+import { getErrorMessage } from "@/src/lib/errors/get-error-message";
 
 async function CheckoutPageSummary() {
-  const databaseCart = await getCartItems();
+  let databaseCart;
+  let cartItems;
+  try {
+    databaseCart = await getCartItems();
+    cartItems = await getCartSummary();
+  } catch (error) {
+    if (error instanceof AppError)
+      return (
+        <section className="wrapper mt-35 flex items-center flex-col">
+          <p className="text-red-500">{getErrorMessage(error.code)}</p>
+        </section>
+      );
+
+    throw error;
+  }
+
   const cart = databaseCart.map((item) => mapCart(item));
-  const cartItems = await getCartSummary();
   const summary = calculateCartSummary(cartItems);
 
   return (

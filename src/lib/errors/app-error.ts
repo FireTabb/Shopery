@@ -9,13 +9,13 @@ type AppErrorOptions = {
 
 export class AppError extends Error {
   code: AppErrorCode;
-  statuseCode?: number;
+  statusCode?: number;
 
   constructor({ message, code, statusCode, cause }: AppErrorOptions) {
     super(message, { cause });
 
     this.code = code;
-    this.statuseCode = statusCode;
+    this.statusCode = statusCode;
 
     Object.setPrototypeOf(this, new.target.prototype);
   }

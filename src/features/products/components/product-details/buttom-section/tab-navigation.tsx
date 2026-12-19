@@ -1,5 +1,3 @@
-import React from "react";
-
 type tab = "descriptions" | "feedback";
 
 type TabNavigationProps = {

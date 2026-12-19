@@ -6,9 +6,8 @@ import {
   addToWishlistAction,
   removeFromWishlistAction,
 } from "@/src/features/wishlist/actions/wishlist-actions";
-import { getProductWishlistStatus } from "@/src/features/wishlist/api/wishlist-api";
 import { getErrorMessage } from "@/src/lib/errors/get-error-message";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQueryClient } from "@tanstack/react-query";
 import clsx from "clsx";
 import { useTransition } from "react";
 

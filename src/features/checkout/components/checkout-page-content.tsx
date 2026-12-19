@@ -3,6 +3,8 @@ import { getCurrentUser } from "../../auth/services/get-current-user";
 import CheckoutPage from "./checkout-page";
 import CheckoutPageOrderSummary from "./checkout-page-order-summary/checkout-page-order-summary";
 import { getCartItems } from "../../cart/services/cart-services";
+import { AppError } from "@/src/lib/errors/app-error";
+import { getErrorMessage } from "@/src/lib/errors/get-error-message";
 
 async function CheckoutPageContent() {
   const user = await getCurrentUser();
@@ -10,7 +12,20 @@ async function CheckoutPageContent() {
     redirect("/login");
   }
 
-  const databaseCart = await getCartItems();
+  let databaseCart;
+  try {
+    databaseCart = await getCartItems();
+  } catch (error) {
+    if (error instanceof AppError)
+      return (
+        <section className="wrapper mt-35 flex items-center flex-col">
+          <p className="text-red-500">{getErrorMessage(error.code)}</p>
+        </section>
+      );
+
+    throw error;
+  }
+
   if (!databaseCart || databaseCart?.length === 0) {
     redirect("/cart");
   }

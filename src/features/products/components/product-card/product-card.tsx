@@ -8,6 +8,8 @@ import { getCartItem } from "@/src/features/cart/services/cart-services";
 import type { Product } from "../../types/product";
 import { isNewProduct } from "../../product-age.util";
 import { isProductInWishlist } from "@/src/features/wishlist/services/wishlist-service";
+import { AppError } from "@/src/lib/errors/app-error";
+import { getErrorMessage } from "@/src/lib/errors/get-error-message";
 
 type ProductCardProps = {
   product: Product;
@@ -16,8 +18,22 @@ type ProductCardProps = {
 async function ProductCard({ product }: ProductCardProps) {
   if (!product) return;
   const primaryImage = product.images.find((image) => image.isPrimary === true);
-  const isInWishlist = await isProductInWishlist(product.id);
-  const isInCart = await getCartItem(product.id);
+
+  let isInWishlist;
+  let isInCart;
+  try {
+    isInWishlist = await isProductInWishlist(product.id);
+    isInCart = await getCartItem(product.id);
+  } catch (error) {
+    if (error instanceof AppError)
+      return (
+        <section className="wrapper mt-35 flex items-center flex-col">
+          <p className="text-red-500">{getErrorMessage(error.code)}</p>
+        </section>
+      );
+
+    throw error;
+  }
 
   return (
     <article className="group relative w-full max-w-78 bg-white border border-gray-1 rounded-lg p-4 transition-all duration-300 hover:border-primary hover:shadow-[0_0_15px_rgba(0,178,7,0.15)] flex flex-col">

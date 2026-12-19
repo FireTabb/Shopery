@@ -33,15 +33,18 @@ function EtitAccountForm({ profile }: EtitAccountFormProps) {
 
   const onSubmit = (values: EditAccountFormValues) => {
     startTransition(async () => {
-      const result = await updateProfileAction(values);
+      try {
+        const result = await updateProfileAction(values);
 
-      if (!result.success) {
-        setError("root.server", { message: getErrorMessage(result.error.code) });
-        return;
-      }
+        if (!result.success) {
+          setError("root.server", { message: getErrorMessage(result.error.code) });
+          return;
+        }
 
-      if (result.success) {
         toast.add({ title: "changed", description: "information changed successfully" });
+      } catch {
+        // unexpected error (e.g. network / createClient throw)
+        setError("root.server", { message: "Something went wrong. Please try again." });
       }
     });
   };

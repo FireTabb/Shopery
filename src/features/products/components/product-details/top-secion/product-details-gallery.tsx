@@ -67,7 +67,7 @@ function ProductDetailsImageGallery({ images }: ProductDetailsImageGalleryProps)
         </button>
         
         {/* Embla Thumbs Viewport */}
-        <div className="overflow-hidden h-[300px] lg:h-[400px]" ref={emblaThumbsRef}>
+        <div className="overflow-hidden h-75 lg:h-100" ref={emblaThumbsRef}>
           {/* 
             FIX: Removed 'h-full' from the inner container. 
             It must grow naturally to allow Embla to calculate the scroll height. 
@@ -117,7 +117,7 @@ function ProductDetailsImageGallery({ images }: ProductDetailsImageGalleryProps)
               className="relative flex-[0_0_100%] min-w-0 h-full flex items-center justify-center p-4"
             >
               <Image
-                className="object-contain mix-blend-multiply w-auto h-auto max-h-[400px]"
+                className="object-contain mix-blend-multiply w-auto h-auto max-h-100"
                 src={image.imageUrl}
                 alt={image.altText || image.imageUrl}
                 priority={index === 0}

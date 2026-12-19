@@ -7,6 +7,8 @@ import OrderDetailsProductsTable from "./order-details-products-table";
 import { getOrderItems } from "../../../services/order-item-services";
 import { mapOrderItem } from "../../../mappers/order-item.mapper";
 import Link from "next/link";
+import { AppError } from "@/src/lib/errors/app-error";
+import { getErrorMessage } from "@/src/lib/errors/get-error-message";
 
 type OrderDetailProps = {
   params: Promise<{ orderNumber: string }>;
@@ -15,11 +17,35 @@ type OrderDetailProps = {
 async function OrderDetail({ params }: OrderDetailProps) {
   const { orderNumber } = await params;
 
-  const databaseOrder = await getOrder(orderNumber);
+  let databaseOrder;
+  try {
+    databaseOrder = await getOrder(orderNumber);
+  } catch (error) {
+    if (error instanceof AppError)
+      return (
+        <section className="wrapper mt-35 flex items-center flex-col">
+          <p className="text-red-500">{getErrorMessage(error.code)}</p>
+        </section>
+      );
+
+    throw error;
+  }
 
   if (!databaseOrder) notFound();
 
-  const databaseOrderItems = await getOrderItems(databaseOrder.id);
+  let databaseOrderItems;
+  try {
+    databaseOrderItems = await getOrderItems(databaseOrder.id);
+  } catch (error) {
+    if (error instanceof AppError)
+      return (
+        <section className="wrapper mt-35 flex items-center flex-col">
+          <p className="text-red-500">{getErrorMessage(error.code)}</p>
+        </section>
+      );
+
+    throw error;
+  }
 
   const order = mapOrder(databaseOrder);
   const orderItems = databaseOrderItems.map((orderItem) => mapOrderItem(orderItem));

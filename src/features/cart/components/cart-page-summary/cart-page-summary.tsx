@@ -1,9 +1,23 @@
 import Link from "next/link";
 import { calculateCartSummary } from "../../services/calculate-cart-summary";
 import { getCartSummary } from "../../services/get-cart-summary";
+import { AppError } from "@/src/lib/errors/app-error";
+import { getErrorMessage } from "@/src/lib/errors/get-error-message";
 
 async function CartPageSummary() {
-  const cartItems = await getCartSummary();
+  let cartItems;
+  try {
+    cartItems = await getCartSummary();
+  } catch (error) {
+    if (error instanceof AppError)
+      return (
+        <section className="wrapper mt-35 flex items-center flex-col">
+          <p className="text-red-500">{getErrorMessage(error.code)}</p>
+        </section>
+      );
+
+    throw error;
+  }
 
   const summary = calculateCartSummary(cartItems);
 
