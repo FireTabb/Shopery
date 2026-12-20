@@ -1,36 +1,97 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Shopery
+
+A full-stack e-commerce web application built with Next.js, TypeScript, and Supabase. Shopery provides a complete shopping experience, including product discovery, user authentication, shopping cart, wishlist, checkout, and order management.
+
+## Features
+
+- **Authentication:** User registration, login, logout, and password reset.
+- **Product Catalog:** Browse products with search, filtering, sorting, and pagination.
+- **Product Details:** Dedicated product pages and quick view functionality.
+- **Shopping Cart:** Add, remove, and update product quantities.
+- **Wishlist:** Save and manage favorite products.
+- **Checkout:** Place orders with address information and simulated payment processing.
+- **Order Management:** View order history and detailed order information.
+- **User Profile:** Manage account information and profile settings.
+- **Inventory Management:** Update product stock when orders are placed.
+- **Error Handling:** Centralized error handling across services and server actions.
+
+## Tech Stack
+
+**Frontend**
+- Next.js (App Router)
+- React
+- TypeScript
+- Tailwind CSS
+
+**Backend & Data Management**
+- Supabase (Authentication and PostgreSQL Database)
+- TanStack Query
+- Axios
+
+**Forms, Validation & UI**
+- React Hook Form
+- Zod
+- shadcn/ui
+- Embla Carousel
+- Lucide React
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js
+- pnpm
+- A Supabase project
+
+### Installation
+
+Clone the repository:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/FireTabb/Shopery.git
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Navigate to the project directory:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+cd Shopery
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Install dependencies:
 
-## Learn More
+```bash
+pnpm install
+```
 
-To learn more about Next.js, take a look at the following resources:
+### Environment Variables
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Create a `.env.local` file in the root directory and configure your Supabase credentials:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```env
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your_supabase_publishable_key
+```
 
-## Deploy on Vercel
+Make sure your Supabase project is configured with the required database tables and security policies.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Run the Development Server
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+pnpm dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## Available Scripts
+
+| Command | Description |
+| --- | --- |
+| `pnpm dev` | Start the development server |
+| `pnpm build` | Create a production build |
+| `pnpm start` | Start the production server |
+| `pnpm lint` | Run ESLint |
+
+## Notes
+
+- Payment processing is simulated; no real payment gateway is integrated.
+- This project was developed as a portfolio project to demonstrate frontend and full-stack web development skills.
