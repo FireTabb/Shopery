@@ -5,12 +5,34 @@ import { Heart, ShoppingCart } from "lucide-react";
 import { getWishlistProductCount } from "@/src/features/wishlist/services/wishlist-service";
 import { getCartItemsCount } from "@/src/features/cart/services/cart-services";
 import { getProfile } from "@/src/features/profile/services/profile-services";
+import { AppError } from "@/src/lib/errors/app-error";
 
 async function ActionButtons() {
   const user = await getCurrentUser();
-  const wishlistCount = await getWishlistProductCount();
-  const cartItemsCount = await getCartItemsCount();
-  const profile = await getProfile();
+
+  if (!user) {
+    return (
+      <Link
+        className="hover:text-primary px-3! hover:border-soft-primary/50 transition-colors h-full! border rounded-full p-2"
+        href={"/login"}
+      >
+        Log in
+      </Link>
+    );
+  }
+
+  let wishlistCount;
+  let cartItemsCount;
+  let profile;
+  try {
+    wishlistCount = await getWishlistProductCount();
+    cartItemsCount = await getCartItemsCount();
+    profile = await getProfile();
+  } catch (error) {
+    if (error instanceof AppError) return null;
+
+    throw error;
+  }
 
   return (
     <div className="flex items-center gap-4 sm:gap-6">
@@ -42,18 +64,8 @@ async function ActionButtons() {
         </Link>
 
         {/* User Icon */}
-        {user ? (
-          <>
-            <ProfileDropDown userFullName={`${profile.first_name} ${profile.last_name}`} />
-          </>
-        ) : (
-          <Link
-            className="hover:text-primary px-3! hover:border-soft-primary/50 transition-colors h-full! border rounded-full p-2"
-            href={"/login"}
-          >
-            Log in
-          </Link>
-        )}
+
+        <ProfileDropDown userFullName={`${profile.first_name} ${profile.last_name}`} />
       </div>
     </div>
   );

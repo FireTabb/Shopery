@@ -14,16 +14,6 @@ export async function GET(request: NextRequest) {
     if (!error) {
       const response = NextResponse.redirect(new URL(redirectPath, origin));
 
-      if (redirectPath === "/reset-password") {
-        response.cookies.set("password_recovery", "true", {
-          httpOnly: true,
-          secure: process.env.NODE_ENV === "production",
-          sameSite: "lax",
-          path: "/",
-          maxAge: 30 * 60,
-        });
-      }
-
       return response;
     }
   }

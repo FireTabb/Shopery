@@ -35,7 +35,17 @@ export async function updateSession(request: NextRequest) {
     },
   );
 
-  await supabase.auth.getClaims();
+  const { data, error } = await supabase.auth.getClaims();
 
-  return supabaseResponse;
+  const claims = error ? null : data?.claims;
+  const isAuthenticated = Boolean(claims?.sub);
+  const isRecoveryFlow =
+    claims?.amr?.some((method) => typeof method !== "string" && method.method === "recovery") ??
+    false;
+
+  return {
+    response: supabaseResponse,
+    isAuthenticated,
+    isRecoveryFlow,
+  };
 }

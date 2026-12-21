@@ -1,14 +1,18 @@
 import { redirect } from "next/navigation";
-import { getCurrentUser } from "../services/get-current-user";
-import { cookies } from "next/headers";
 import ResetPasswordForm from "./reset-password-form";
+import { createClient } from "@/src/lib/supabase/server";
 
 async function ResetPasswordPageContent() {
-  const cookieStore = await cookies();
-  const isRecoveryFlow = cookieStore.get("password_recovery")?.value === "true";
-  const user = await getCurrentUser();
+  const supabase = await createClient();
 
-  if (!user || !isRecoveryFlow) {
+  const { data, error } = await supabase.auth.getClaims();
+
+  const isRecoveryFlow =
+    !error &&
+    Boolean(data?.claims.sub) &&
+    data?.claims.amr?.some((method) => typeof method !== "string" && method.method === "recovery");
+
+  if (!isRecoveryFlow) {
     redirect("/");
   }
 
