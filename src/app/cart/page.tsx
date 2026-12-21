@@ -1,9 +1,10 @@
+import CartPageSkeleton from "@/src/features/cart/components/card-skeleton";
 import CartPageContent from "@/src/features/cart/components/cart-page-content";
 import { Suspense } from "react";
 
 function CartPage() {
   return (
-    <Suspense fallback={<p className="wrapper">Loading...</p>}>
+    <Suspense fallback={<CartPageSkeleton />}>
       <CartPageContent />;
     </Suspense>
   );

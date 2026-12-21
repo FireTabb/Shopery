@@ -12,12 +12,30 @@ async function ActionButtons() {
 
   if (!user) {
     return (
-      <Link
-        className="hover:text-primary px-3! hover:border-soft-primary/50 transition-colors h-full! border rounded-full p-2"
-        href={"/login"}
-      >
-        Log in
-      </Link>
+      <div className="flex items-center gap-4 sm:gap-6">
+        <div className="flex items-center gap-4 sm:gap-5 text-gray-9">
+          <Link
+            href={"/login"}
+            className="hover:text-primary relative transition-colors cursor-default"
+          >
+            <Heart />
+          </Link>
+
+          {/* Cart with Badge */}
+          <Link
+            href={"/login"}
+            className="hover:text-primary relative transition-colors cursor-default"
+          >
+            <ShoppingCart />
+          </Link>
+          <Link
+            className="hover:text-primary px-3! hover:border-soft-primary/50 transition-colors h-full! border rounded-full p-2"
+            href={"/login"}
+          >
+            Log in
+          </Link>
+        </div>
+      </div>
     );
   }
 

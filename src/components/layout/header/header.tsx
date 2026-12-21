@@ -5,6 +5,7 @@ import ActionButtons from "./action-buttons";
 import { Suspense } from "react";
 import AppBreadcrumb from "./app-breadcrumb";
 import Image from "next/image";
+import ActionButtonsSkeleton from "./action-buttons-skeleton";
 
 function Header() {
   return (
@@ -20,12 +21,10 @@ function Header() {
             <NavigationMenu />
 
             {/* search bar */}
-            <Suspense fallback={<p>Loading ...</p>}>
-              <SearchBar />
-            </Suspense>
+            <SearchBar />
 
             {/* Action Icons */}
-            <Suspense fallback={<p>Loading ...</p>}>
+            <Suspense fallback={<ActionButtonsSkeleton />}>
               <ActionButtons />
             </Suspense>
           </div>
