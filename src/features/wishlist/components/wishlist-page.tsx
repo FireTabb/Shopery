@@ -9,7 +9,7 @@ type WishlistPageProps = {
 
 function WishListPage({ wishlist }: WishlistPageProps) {
   return (
-    <div className="w-full max-w-7xl mx-auto px-4 py-12">
+    <div className="w-fullpx-4 py-12">
       {/* Page Title */}
       <h2 className="h5s text-center text-gray-900 mb-10">My Wishlist</h2>
 

@@ -1,3 +1,5 @@
+'use client'
+
 type tab = "descriptions" | "feedback";
 
 type TabNavigationProps = {

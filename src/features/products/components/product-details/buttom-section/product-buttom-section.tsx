@@ -3,19 +3,20 @@
 import { useState } from "react";
 import TabNavigation from "./tab-navigation";
 import TabContent from "./tab-content";
-import { Product } from "../../../types/product";
+import { Review } from "@/src/features/reviews/types/review";
 
 type ProductButtomSectionProps = {
   fullDescription: string | null;
+  reviews: Review[] | undefined;
 };
 
-function ProductButtomSection({ fullDescription }: ProductButtomSectionProps) {
+function ProductButtomSection({ fullDescription, reviews }: ProductButtomSectionProps) {
   // Tab state management
   const [activeTab, setActiveTab] = useState<"descriptions" | "feedback">("descriptions");
   return (
     <div className="w-full">
       <TabNavigation activeTab={activeTab} onActive={setActiveTab} />
-      <TabContent activeTab={activeTab} fullDescription={fullDescription} />
+      <TabContent reviews={reviews} activeTab={activeTab} fullDescription={fullDescription} />
     </div>
   );
 }
