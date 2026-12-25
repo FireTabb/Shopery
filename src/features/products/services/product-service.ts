@@ -71,8 +71,8 @@ export async function getProducts(filters?: ProductSearchParams) {
     query = query.or(`name.ilike.%${filters.search}%,slug.ilike.%${filters.search}%`);
   }
 
-  if(filters?.featured){
-    query = query.eq("is_featured", true)
+  if (filters?.featured) {
+    query = query.eq("is_featured", true);
   }
 
   if (filters?.category) {
@@ -186,7 +186,6 @@ export async function getProductBySlug(slug: string) {
       cause: error,
     });
   }
-  
 
   return data;
 }
@@ -209,4 +208,41 @@ export async function getProductById(id: string) {
   }
 
   return data;
+}
+
+export async function getTopSellingProducts() {
+  const supabase = await createClient();
+
+  const { data: topProducts, error: topProductsError } = await supabase.rpc(
+    "get_top_selling_products",
+    {
+      product_limit: 8,
+    },
+  );
+
+  if (topProductsError) {
+    throw new AppError({
+      message: "Failed to fetch top selling products.",
+      code: ERROR_CODES.PRODUCT_FETCH_FAILED,
+      cause: topProductsError,
+    });
+  }
+
+  if (!topProducts?.length) return [];
+
+  const productIds = topProducts.map((item) => item.product_id);
+
+  const { data, error } = await productsQuery(supabase).eq("is_active", true).in("id", productIds);
+
+  if (error) {
+    throw new AppError({
+      message: "Failed to fetch top selling products.",
+      code: ERROR_CODES.PRODUCT_FETCH_FAILED,
+      cause: error,
+    });
+  }
+
+  return productIds
+    .map((id) => data?.find((product) => product.id === id))
+    .filter((product) => product !== undefined);
 }

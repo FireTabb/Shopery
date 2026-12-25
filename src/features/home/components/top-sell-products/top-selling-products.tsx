@@ -1,15 +1,26 @@
 import ProductCard from "../../../products/components/product-card/product-card";
-import type { Product } from "../../../products/types/product";
 import { mapProduct } from "../../../products/mapper/product.mapper";
-import { getProducts } from "../../../products/services/product-service";
+import { getTopSellingProducts } from "../../../products/services/product-service";
 import { SectionHeader } from "../section-header";
+import { AppError } from "@/src/lib/errors/app-error";
+import { getErrorMessage } from "@/src/lib/errors/get-error-message";
 
 console.log("best selling product is not functional, it can work when order section work");
 async function TopSellingProducts() {
-  const { products: databaseProducts } = await getProducts();
-  const products: Product[] = databaseProducts
-    .map((databaseProduct) => mapProduct(databaseProduct))
-    .slice(0, 5);
+  let products;
+  try {
+    const databaseProducts = await getTopSellingProducts();
+    products = databaseProducts.map((databaseProduct) => mapProduct(databaseProduct)).slice(0, 5);
+  } catch (error) {
+    if (error instanceof AppError)
+      return (
+        <section className="wrapper mt-35 flex items-center flex-col">
+          <p className="text-red-500">{getErrorMessage(error.code)}</p>
+        </section>
+      );
+
+    throw error;
+  }
 
   return (
     <section className="wrapper mt-35">
