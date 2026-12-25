@@ -1,16 +1,21 @@
+import ReviewCard from "@/src/features/reviews/components/review-card";
 import ReviewForm from "@/src/features/reviews/components/review-form";
 import { Review } from "@/src/features/reviews/types/review";
-import { formatDate } from "@/src/lib/format-date";
-import { Star } from "lucide-react";
 import Link from "next/link";
 
 type TabContentFeedbackProps = {
   reviews: Review[] | undefined;
   isSignedIn: boolean;
   productId: string;
+  currentUserId: string | null;
 };
 
-function TabContentFeedback({ reviews, isSignedIn, productId }: TabContentFeedbackProps) {
+function TabContentFeedback({
+  reviews,
+  isSignedIn,
+  productId,
+  currentUserId,
+}: TabContentFeedbackProps) {
   if (!reviews || reviews.length === 0)
     return (
       <div className="flex flex-col divide-y w-full divide-gray-100">
@@ -40,37 +45,8 @@ function TabContentFeedback({ reviews, isSignedIn, productId }: TabContentFeedba
         Reviews List
         ========================================= */}
       <div className="flex flex-col divide-y divide-gray-100">
-        {/* TODO: Map through your reviews data here */}
         {reviews.map((review) => (
-          <div key={review.id} className="py-5 first:pt-0 flex flex-col gap-2.5">
-            {/* Top Row: User Info & Date */}
-            <div className="flex items-start justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full overflow-hidden bg-gray-100 shrink-0"></div>
-                <div className="flex flex-col gap-0.5">
-                  <span className="bms text-gray-900">{`${review.profile?.firstName} ${review.profile?.lastName}`}</span>
-                  <div className="flex items-center gap-0.5">
-                    {[...Array(5)].map((_, i) => (
-                      <Star
-                        key={i}
-                        className={`w-3.5 h-3.5 ${
-                          i < review.rate
-                            ? "fill-[#FFB800] text-[#FFB800]"
-                            : "fill-gray-200 text-gray-200"
-                        }`}
-                      />
-                    ))}
-                  </div>
-                </div>
-              </div>
-              <span className="bsr text-gray-400 whitespace-nowrap">
-                {formatDate(review.createdAt, { includeTime: true })}
-              </span>
-            </div>
-
-            {/* Review Text */}
-            <p className="bmr text-gray-500 leading-relaxed">{review.text}</p>
-          </div>
+          <ReviewCard key={review.id} review={review} isOwner={review.userId === currentUserId} />
         ))}
       </div>
 

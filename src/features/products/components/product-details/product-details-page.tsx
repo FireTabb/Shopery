@@ -16,6 +16,7 @@ async function ProductDetailsPage({ params }: ProductDetailsPage) {
   let databaseProduct;
   let productReviews;
   const user = await getCurrentUser();
+  const currentUserId = user?.id ?? null;
 
   try {
     databaseProduct = await getProductBySlug(slug);
@@ -46,6 +47,7 @@ async function ProductDetailsPage({ params }: ProductDetailsPage) {
         reviews={productReviews}
         fullDescription={product.fullDescription}
         isSignedIn={user ? true : false}
+        currentUserId={currentUserId}
         productId={product.id}
       />
     </div>

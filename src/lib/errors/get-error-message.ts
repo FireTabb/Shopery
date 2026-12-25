@@ -75,6 +75,12 @@ export function getErrorMessage(error: AppErrorCode): string {
     case ERROR_CODES.PAYMENT_PROCESS_FAILED:
       return "Failed to process paymeny.";
 
+    // review errors
+    case ERROR_CODES.REVIEW_DELETE_FAILED:
+      return "Failed to delete your review.";
+    case ERROR_CODES.REVIEW_NOT_FOUND:
+      return "Review not found or you don't have permission to delete it.";
+
     default:
       return "Something went wrong. Please try again.";
   }

@@ -10,6 +10,7 @@ type TabContentProps = {
   reviews: Review[] | undefined;
   isSignedIn: boolean;
   productId: string;
+  currentUserId: string | null;
 };
 
 function TabContent({
@@ -18,6 +19,7 @@ function TabContent({
   reviews,
   isSignedIn,
   productId,
+  currentUserId,
 }: TabContentProps) {
   return (
     <>
@@ -31,7 +33,12 @@ function TabContent({
         {/* Customer Feedback Tab (Empty as requested) */}
         {activeTab === "feedback" && (
           <div className="w-full py-10 flex items-center justify-center">
-            <TabContentFeedback productId={productId} reviews={reviews} isSignedIn={isSignedIn} />
+            <TabContentFeedback
+              currentUserId={currentUserId}
+              productId={productId}
+              reviews={reviews}
+              isSignedIn={isSignedIn}
+            />
           </div>
         )}
       </div>

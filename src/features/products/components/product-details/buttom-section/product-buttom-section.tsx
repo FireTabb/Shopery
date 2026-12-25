@@ -10,6 +10,7 @@ type ProductButtomSectionProps = {
   reviews: Review[] | undefined;
   isSignedIn: boolean;
   productId: string;
+  currentUserId: string | null;
 };
 
 function ProductButtomSection({
@@ -17,6 +18,7 @@ function ProductButtomSection({
   reviews,
   isSignedIn,
   productId,
+  currentUserId,
 }: ProductButtomSectionProps) {
   // Tab state management
   const [activeTab, setActiveTab] = useState<"descriptions" | "feedback">("descriptions");
@@ -29,6 +31,7 @@ function ProductButtomSection({
         fullDescription={fullDescription}
         isSignedIn={isSignedIn}
         productId={productId}
+        currentUserId={currentUserId}
       />
     </div>
   );
