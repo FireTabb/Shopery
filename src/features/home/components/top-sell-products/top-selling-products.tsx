@@ -5,12 +5,10 @@ import { SectionHeader } from "../section-header";
 import { AppError } from "@/src/lib/errors/app-error";
 import { getErrorMessage } from "@/src/lib/errors/get-error-message";
 
-console.log("best selling product is not functional, it can work when order section work");
 async function TopSellingProducts() {
-  let products;
+  let databaseProducts;
   try {
-    const databaseProducts = await getTopSellingProducts();
-    products = databaseProducts.map((databaseProduct) => mapProduct(databaseProduct)).slice(0, 5);
+    databaseProducts = await getTopSellingProducts();
   } catch (error) {
     if (error instanceof AppError)
       return (
@@ -22,9 +20,13 @@ async function TopSellingProducts() {
     throw error;
   }
 
+  const products = databaseProducts
+    .map((databaseProduct) => mapProduct(databaseProduct))
+    .slice(0, 5);
+
   return (
     <section className="wrapper mt-35">
-      <SectionHeader header={"Best Seller Products"} href="/" />
+      <SectionHeader header={"Best Seller Products"} href="/products" />
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 gap-8">
         {products.map((product) => (
           <ProductCard key={product.id} product={product} />

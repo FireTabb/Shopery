@@ -10,7 +10,6 @@ type TopCategoriesSliderProps = {
 };
 
 function TopCategoriesSlider({ topTenCategories }: TopCategoriesSliderProps) {
-  // برای اینکه در دسکتاپ 6 تا و در موبایل کمتر نمایش داده شود، میتوانید breakpoints اضافه کنید
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: false, slidesToScroll: 1 });
 
   const goToPrev = () => emblaApi?.scrollPrev();

@@ -15,7 +15,7 @@ function NavigationMenu() {
       >
         Shop
       </Link>
-      <Link
+      {/* <Link
         href="/blog"
         className="flex items-center gap-1 text-gray-6 bss hover:text-primary transition-colors"
       >
@@ -29,7 +29,7 @@ function NavigationMenu() {
         >
           <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
         </svg>
-      </Link>
+      </Link> */}
       <Link href="/about" className="text-gray-6 bss hover:text-primary transition-colors">
         About Us
       </Link>
