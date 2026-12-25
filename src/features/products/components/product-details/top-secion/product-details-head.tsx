@@ -1,5 +1,5 @@
-import { Star } from "lucide-react";
 import type { Product } from "../../../types/product";
+import ProductRating from "../../shared/product-rating";
 
 type ProductDetailslHeadProps = {
   product: Product;
@@ -17,18 +17,7 @@ function ProductDetailslHead({ product }: ProductDetailslHeadProps) {
       </div>
 
       {/* Rating & SKU */}
-      <div className="flex items-center gap-4 mb-6">
-        <div className="flex items-center gap-1">
-          {[...Array(5)].map((_, i) => (
-            <Star
-              key={i}
-              className={`w-4 h-4 ${i < product.rating ? "fill-[#FFB800] text-[#FFB800]" : "fill-gray-200 text-gray-200"}`}
-            />
-          ))}
-          <span className="bsr text-gray-500 ml-1">{product.reviewsCount || ""} Review</span>
-        </div>
-        <span className="bsr text-gray-400">•</span>
-      </div>
+      <ProductRating rating={product.rating} reviewCount={product.reviewCount} size={23} />
 
       {/* Pricing Section */}
       <div className="flex items-center gap-3 mb-6">

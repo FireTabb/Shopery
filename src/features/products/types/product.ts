@@ -38,4 +38,6 @@ export type Product = {
   slug: string;
   stockQuantity: number;
   discountedPrice: number | null;
+  rating: number;
+  reviewCount: number;
 };

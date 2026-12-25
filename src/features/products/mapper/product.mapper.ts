@@ -23,5 +23,7 @@ export function mapProduct(row: DatabaseProduct): Product {
     createdAt: row.created_at,
     description: row.description,
     fullDescription: row.full_description,
+    rating: row.review_stats?.[0]?.average_rating ?? 0,
+    reviewCount: row.review_stats?.[0]?.review_count ?? 0,
   };
 }

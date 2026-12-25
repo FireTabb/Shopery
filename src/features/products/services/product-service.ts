@@ -44,6 +44,10 @@ const PRODUCT_SELECT = `
     alt_text,
     display_order,
     is_primary
+  ),
+  review_stats:product_review_stats (
+    average_rating,
+    review_count
   )
 `;
 
