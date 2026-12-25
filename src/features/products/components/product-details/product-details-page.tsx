@@ -7,6 +7,7 @@ import { AppError } from "@/src/lib/errors/app-error";
 import { getErrorMessage } from "@/src/lib/errors/get-error-message";
 import { notFound } from "next/navigation";
 import { getProductReviews } from "@/src/features/reviews/services/get-product-reviews";
+import { getCurrentUser } from "@/src/features/auth/services/get-current-user";
 type ProductDetailsPage = {
   params: Promise<{ slug: string }>;
 };
@@ -14,6 +15,7 @@ async function ProductDetailsPage({ params }: ProductDetailsPage) {
   const { slug } = await params;
   let databaseProduct;
   let productReviews;
+  const user = await getCurrentUser();
 
   try {
     databaseProduct = await getProductBySlug(slug);
@@ -22,7 +24,7 @@ async function ProductDetailsPage({ params }: ProductDetailsPage) {
     }
   } catch (error) {
     if (error instanceof AppError)
-      return <p className="text-red-500 bsm">{getErrorMessage(error.code)}</p>;
+      return <p className="text-red-500 bsm wrapper my-10!">{getErrorMessage(error.code)}</p>;
 
     throw error;
   }
@@ -40,7 +42,12 @@ async function ProductDetailsPage({ params }: ProductDetailsPage) {
       {/* =========================================
           Bottom Section: Tabs (Descriptions & Feedback)
           ========================================= */}
-      <ProductButtomSection reviews={productReviews} fullDescription={product.fullDescription} />
+      <ProductButtomSection
+        reviews={productReviews}
+        fullDescription={product.fullDescription}
+        isSignedIn={user ? true : false}
+        productId={product.id}
+      />
     </div>
   );
 }

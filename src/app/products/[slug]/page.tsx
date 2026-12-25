@@ -1,4 +1,5 @@
 import ProductDetailsPage from "@/src/features/products/components/product-details/product-details-page";
+import ProductDetailsPageSkeleton from "@/src/features/products/components/product-details/product-details-page-skeleton";
 import { Suspense } from "react";
 
 type Props = {
@@ -9,7 +10,7 @@ type Props = {
 
 async function Page({ params }: Props) {
   return (
-    <Suspense fallback={<p className="wrapper">Loading...</p>}>
+    <Suspense fallback={<ProductDetailsPageSkeleton />}>
       <ProductDetailsPage params={params} />
     </Suspense>
   );

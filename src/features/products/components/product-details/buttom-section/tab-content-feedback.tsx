@@ -1,22 +1,36 @@
 import ReviewForm from "@/src/features/reviews/components/review-form";
 import { Review } from "@/src/features/reviews/types/review";
+import { formatDate } from "@/src/lib/format-date";
 import { Star } from "lucide-react";
+import Link from "next/link";
 
 type TabContentFeedbackProps = {
   reviews: Review[] | undefined;
+  isSignedIn: boolean;
+  productId: string;
 };
 
-function TabContentFeedback({ reviews }: TabContentFeedbackProps) {
+function TabContentFeedback({ reviews, isSignedIn, productId }: TabContentFeedbackProps) {
   if (!reviews || reviews.length === 0)
     return (
       <div className="flex flex-col divide-y w-full divide-gray-100">
-        <span className="bmr text-gray-400">No comment yet! write the first one.</span>
+        <span className="bmr text-gray-400 mb-10">No comment yet! write the first one.</span>
 
-        <div className="mt-10 pt-8 border-t border-gray-100">
-          <h4 className="bms text-gray-900 mb-4">Write a Review</h4>
-
-          <ReviewForm />
-        </div>
+        {isSignedIn ? (
+          <div className="mt-10 pt-8 border-t border-gray-100">
+            <h4 className="bms text-gray-900 mb-4">Write a Review</h4>
+            <ReviewForm productId={productId} />
+          </div>
+        ) : (
+          <div className="w-full py-20 border border-green-gray-1 ">
+            <p className="text-center bgr">
+              Login to your account to write a comment!{" "}
+              <Link href="/login" className="text-primary hover:text-hard-primary">
+                Login
+              </Link>
+            </p>
+          </div>
+        )}
       </div>
     );
 
@@ -49,7 +63,9 @@ function TabContentFeedback({ reviews }: TabContentFeedbackProps) {
                   </div>
                 </div>
               </div>
-              <span className="bsr text-gray-400 whitespace-nowrap">{review.createdAt}</span>
+              <span className="bsr text-gray-400 whitespace-nowrap">
+                {formatDate(review.createdAt, { includeTime: true })}
+              </span>
             </div>
 
             {/* Review Text */}
@@ -77,7 +93,7 @@ function TabContentFeedback({ reviews }: TabContentFeedbackProps) {
       <div className="mt-10 pt-8 border-t border-gray-100">
         <h4 className="bms text-gray-900 mb-4">Write a Review</h4>
 
-        <ReviewForm />
+        <ReviewForm productId={productId} />
       </div>
     </div>
   );
