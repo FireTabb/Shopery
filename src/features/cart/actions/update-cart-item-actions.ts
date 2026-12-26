@@ -69,7 +69,7 @@ export async function increaseCartItemAction(values: unknown): Promise<ActionRes
   ) {
     return {
       success: false,
-      error: { code: ERROR_CODES.PRODUCT_UNAVALABLE },
+      error: { code: ERROR_CODES.PRODUCT_UNAVAILABLE },
     };
   }
 
@@ -154,7 +154,7 @@ export async function decreaseCartItemAction(values: unknown): Promise<ActionRes
   if (!cartItem.product || !cartItem.product.is_active) {
     return {
       success: false,
-      error: { code: ERROR_CODES.PRODUCT_UNAVALABLE },
+      error: { code: ERROR_CODES.PRODUCT_UNAVAILABLE },
     };
   }
 

@@ -163,7 +163,7 @@ export async function getFeaturedProducts() {
   if (error) {
     throw new AppError({
       message: "Failed to fetch featured products.",
-      code: ERROR_CODES.FEATUREDN_PRODUCT_FETCH_FAILED,
+      code: ERROR_CODES.FEATURED_PRODUCT_FETCH_FAILED,
       cause: error,
     });
   }

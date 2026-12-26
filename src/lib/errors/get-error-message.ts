@@ -6,14 +6,14 @@ export function getErrorMessage(error: AppErrorCode): string {
     // product errors
     case ERROR_CODES.PRODUCT_FETCH_FAILED:
       return "Failed to load products. Please try again.";
-    case ERROR_CODES.FEATUREDN_PRODUCT_FETCH_FAILED:
+    case ERROR_CODES.FEATURED_PRODUCT_FETCH_FAILED:
       return "Failed to load featured products. Please try again.";
     case ERROR_CODES.PRODUCT_NOT_FOUND:
       return "This product could not be found or is no longer available.";
     case ERROR_CODES.PRODUCT_OUT_OF_STOCK:
       return "This product is out of stock! Check later.";
-    case ERROR_CODES.PRODUCT_UNAVALABLE:
-      return "This product is out of stock or not accessible. try later.";
+    case ERROR_CODES.PRODUCT_UNAVAILABLE:
+      return "This product is unavailable. Please try again later.";
 
     // category errors
     case ERROR_CODES.CATEGORY_FETCH_FAILED:
@@ -42,8 +42,10 @@ export function getErrorMessage(error: AppErrorCode): string {
       return "Invalid email or password.";
     case ERROR_CODES.AUTH_USER_SIGN_OUT_FAILED:
       return "Failed to sign out. Please try again.";
-    case ERROR_CODES.VALIDATION_INVALID_INPUT:
-      return "Please check your input and make sure all fields are valid.";
+    case ERROR_CODES.AUTH_USER_NOT_AUTHENTICATED:
+      return "You must be logged in to perform this action.";
+    case ERROR_CODES.AUTH_PROFILE_FETCH_FAILED:
+      return "Failed to load your account profile. Please try again.";
     case ERROR_CODES.AUTH_PASSWORD_RESET_EMAIL_FAILED:
       return "We couldn't send the password reset email. Please try again.";
     case ERROR_CODES.AUTH_PASSWORD_UPDATE_FAILED:
@@ -69,17 +71,39 @@ export function getErrorMessage(error: AppErrorCode): string {
     case ERROR_CODES.CART_PRODUCT_NOT_FOUND:
       return "Failed to find product in the cart.";
 
-    // order errors
+    // checkout errors
     case ERROR_CODES.ORDER_CREATE_FAILED:
-      return "Failed to create order.";
+      return "Failed to create your order. Please try again.";
     case ERROR_CODES.PAYMENT_PROCESS_FAILED:
-      return "Failed to process paymeny.";
+      return "Failed to process your payment. Please try again.";
+
+    // validation errors
+    case ERROR_CODES.VALIDATION_INVALID_INPUT:
+      return "Please check your input and make sure all fields are valid.";
+
+    // profile errors
+    case ERROR_CODES.PROFILE_CREATE_FAILED:
+      return "Failed to create your profile. Please try again.";
+    case ERROR_CODES.PROFILE_FETCH_FAILED:
+      return "Failed to load your profile. Please try again.";
+    case ERROR_CODES.ORDERS_FETCH_FAILED:
+      return "Failed to load your orders. Please try again.";
+    case ERROR_CODES.AUTH_PROFILE_UPDATE_FAILED:
+      return "Failed to update your profile. Please try again.";
 
     // review errors
+    case ERROR_CODES.REVIEW_FETCH_FAILED:
+      return "Failed to load reviews. Please try again.";
+    case ERROR_CODES.REVIEW_CREATE_FAILED:
+      return "Failed to submit your review. Please try again.";
     case ERROR_CODES.REVIEW_DELETE_FAILED:
-      return "Failed to delete your review.";
+      return "Failed to delete your review. Please try again.";
     case ERROR_CODES.REVIEW_NOT_FOUND:
       return "Review not found or you don't have permission to delete it.";
+
+    // default error
+    case ERROR_CODES.INTERNAL_SERVER_ERROR:
+      return "An unexpected server error occurred. Please try again.";
 
     default:
       return "Something went wrong. Please try again.";
