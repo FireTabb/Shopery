@@ -41,7 +41,7 @@ function FilterByPrice() {
     <div className="relative w-full sm:w-auto">
       <button
         onClick={() => setIsOpen((prev) => !prev)}
-        className="flex items-center justify-between border border-gray-300 rounded-xs px-4 py-2 text-sm text-gray-500 bg-white hover:border-gray-400 w-full sm:min-w-[160px]"
+        className="flex items-center justify-between border border-gray-300 rounded-xs px-4 py-2 text-sm text-gray-500 bg-white hover:border-gray-400 w-full sm:min-w-40"
       >
         <span>Select Price</span>
         <ChevronDown className="w-4 h-4" />

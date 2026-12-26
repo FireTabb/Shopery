@@ -1,6 +1,5 @@
 import FilterByCategoryLoader from "./filter-by-category/filter-by-category-loader";
 import FilterByPrice from "./filter-by-price";
-import FilterByRating from "./filter-by-rating";
 import SortBy from "./sort-by";
 import { Suspense } from "react";
 import RemoveActiveFilters from "./remove-active-filters";
@@ -33,9 +32,6 @@ async function FilterPanel({ params, foundProductsCount }: FilterPanelProps) {
 
           {/* --- Price Range Filter (Custom UI for Min/Max) --- */}
           <FilterByPrice />
-
-          {/* --- Rating Select --- */}
-          <FilterByRating />
         </div>
 
         {/* --- RIGHT SIDE: SORT BY --- */}

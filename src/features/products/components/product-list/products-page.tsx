@@ -40,7 +40,6 @@ async function ProductsPage({ searchParams }: ProductsPageProps) {
     brand: filter.brand,
     minPrice: filter.minPrice,
     maxPrice: filter.maxPrice,
-    rate: filter.rate,
     sort: filter.sort,
     page: filter.page ?? 1,
     featured: filter.featured,

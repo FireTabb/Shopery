@@ -4,7 +4,7 @@ import { X } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 type RemoveActiveFiltersProps = {
-  filters: [string, string | number | string[]][];
+  filters: [string, string | number | boolean | string[]][]
 };
 
 function RemoveActiveFilters({ filters }: RemoveActiveFiltersProps) {

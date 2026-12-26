@@ -102,9 +102,6 @@ export async function getProducts(filters?: ProductSearchParams) {
   if (filters?.minPrice !== undefined) {
     query = query.gte("price", filters.minPrice);
   }
-  // if (filters?.rate) {
-  //     query = query.gte("", filters.minPrice);
-  // }
   switch (filters?.sort) {
     case "price-asc":
       query = query.order("price", { ascending: true }).order("id", { ascending: true });
