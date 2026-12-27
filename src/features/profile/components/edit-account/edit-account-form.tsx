@@ -8,7 +8,6 @@ import { getErrorMessage } from "@/src/lib/errors/get-error-message";
 import { updateProfileAction } from "../../actions/edit-account-actions";
 import { DatabaseProfile } from "../../services/profile-services";
 import { toast } from "@/components/ui/toast";
-import { Spinner } from "@/src/components/ui/Spinner";
 
 type EtitAccountFormProps = {
   profile: DatabaseProfile;
@@ -21,6 +20,7 @@ function EtitAccountForm({ profile }: EtitAccountFormProps) {
     register,
     handleSubmit,
     setError,
+    clearErrors,
     formState: { errors },
   } = useForm<EditAccountFormValues>({
     resolver: zodResolver(editAccountSchema),
@@ -32,6 +32,8 @@ function EtitAccountForm({ profile }: EtitAccountFormProps) {
   });
 
   const onSubmit = (values: EditAccountFormValues) => {
+    clearErrors("root.server");
+
     startTransition(async () => {
       try {
         const result = await updateProfileAction(values);
@@ -97,20 +99,19 @@ function EtitAccountForm({ profile }: EtitAccountFormProps) {
       </div>
 
       {/* Submit Button */}
-      {isPending ? (
-        <Spinner />
-      ) : (
-        <div className="mt-2">
-          {errors.root && <p className="text-sm text-red-500">{errors.root.server.message}</p>}
-          <button
-            type="submit"
-            disabled={isPending}
-            className="w-fit h-11 px-7 bg-primary text-white rounded-full bms hover:bg-hard-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-          >
-            Save Changes
-          </button>
-        </div>
-      )}
+      <div className="mt-2 flex flex-col gap-3">
+        {errors.root?.server && (
+          <p className="text-sm text-red-500">{errors.root.server.message}</p>
+        )}
+
+        <button
+          type="submit"
+          disabled={isPending}
+          className="w-fit h-11 px-7 bg-primary text-white rounded-full bms hover:bg-hard-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          {isPending ? "Saving..." : "Save Changes"}
+        </button>
+      </div>
     </form>
   );
 }

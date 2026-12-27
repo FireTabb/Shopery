@@ -1,15 +1,14 @@
 "use server";
 
+import { withActionResult } from "@/src/lib/errors/with-action-result";
+import { AppError } from "@/src/lib/errors/app-error";
 import { ActionResult } from "@/src/lib/errors/action-result";
-import { editAccountSchema } from "../schema/edit-account-schema";
 import { ERROR_CODES } from "@/src/lib/errors/error-codes";
 import { createClient } from "@/src/lib/supabase/server";
 
-export async function updateProfileAction(values: {
-  firstName: string;
-  lastName: string;
-  phone: string;
-}): Promise<ActionResult<string>> {
+import { editAccountSchema } from "../schema/edit-account-schema";
+
+export async function updateProfileAction(values: unknown): Promise<ActionResult<string>> {
   const validation = editAccountSchema.safeParse(values);
 
   if (!validation.success) {
@@ -19,38 +18,46 @@ export async function updateProfileAction(values: {
     };
   }
 
-  const supabase = await createClient();
+  return withActionResult("UPDATE_PROFILE", async () => {
+    const supabase = await createClient();
 
-  const {
-    data: { user },
-    error: userError,
-  } = await supabase.auth.getUser();
+    const {
+      data: { user },
+      error: userError,
+    } = await supabase.auth.getUser();
 
-  if (userError || !user) {
-    return {
-      success: false,
-      error: { code: ERROR_CODES.AUTH_USER_NOT_AUTHENTICATED },
-    };
-  }
+    if (userError) {
+      throw new AppError({
+        code: ERROR_CODES.AUTH_USER_FETCH_FAILED,
+        message: "Failed to fetch authenticated user.",
+        cause: userError,
+      });
+    }
 
-  const { error } = await supabase
-    .from("profiles")
-    .update({
-      first_name: validation.data.firstName,
-      last_name: validation.data.lastName,
-      phone: validation.data.phone,
-    })
-    .eq("id", user.id);
+    if (!user) {
+      throw new AppError({
+        code: ERROR_CODES.AUTH_USER_NOT_AUTHENTICATED,
+        message: "User is not authenticated.",
+      });
+    }
 
-  if (error) {
-    return {
-      success: false,
-      error: { code: ERROR_CODES.AUTH_PROFILE_UPDATE_FAILED },
-    };
-  }
+    const { error } = await supabase
+      .from("profiles")
+      .update({
+        first_name: validation.data.firstName,
+        last_name: validation.data.lastName,
+        phone: validation.data.phone,
+      })
+      .eq("id", user.id);
 
-  return {
-    success: true,
-    data: "Profile updated successfully",
-  };
+    if (error) {
+      throw new AppError({
+        code: ERROR_CODES.AUTH_PROFILE_UPDATE_FAILED,
+        message: "Failed to update profile.",
+        cause: error,
+      });
+    }
+
+    return "Profile updated successfully";
+  });
 }

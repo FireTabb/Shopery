@@ -48,28 +48,32 @@ function CartPageItemListQuantityButtons({
   }
   return (
     <div>
-      <div className="flex items-center border border-gray-200 rounded-full h-10 w-fit px-1">
-        <button
-          type="button"
-          disabled={isPending}
-          onClick={handleDecrease}
-          className="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-primary disabled:hover:text-gray-500 transition-colors rounded-full hover:bg-gray-50"
-        >
-          <Minus className="w-4 h-4" />
-        </button>
+      <div className="flex justify-center items-center border border-gray-200 rounded-full h-10  mr-8 px-1">
         {isPending ? (
           <Spinner />
         ) : (
-          <span className="w-8 text-center bmr text-gray-900">{currentQuantity}</span>
+          <>
+            <button
+              type="button"
+              disabled={isPending}
+              onClick={handleDecrease}
+              className="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-primary disabled:hover:text-gray-500 transition-colors rounded-full hover:bg-gray-50"
+            >
+              <Minus className="w-4 h-4" />
+            </button>
+
+            <span className="w-8 text-center bmr text-gray-900">{currentQuantity}</span>
+
+            <button
+              type="button"
+              disabled={isPending}
+              onClick={handleIncrease}
+              className="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-primary disabled:hover:text-gray-500 transition-colors rounded-full hover:bg-gray-50"
+            >
+              <Plus className="w-4 h-4" />
+            </button>
+          </>
         )}
-        <button
-          type="button"
-          disabled={isPending}
-          onClick={handleIncrease}
-          className="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-primary disabled:hover:text-gray-500 transition-colors rounded-full hover:bg-gray-50"
-        >
-          <Plus className="w-4 h-4" />
-        </button>
       </div>
     </div>
   );

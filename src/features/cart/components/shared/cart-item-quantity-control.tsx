@@ -11,6 +11,7 @@ import { getErrorMessage } from "@/src/lib/errors/get-error-message";
 import { toast } from "@/components/ui/toast";
 import { Spinner } from "@/src/components/ui/Spinner";
 import { removeFromCartAction } from "../../actions/remove-from-cart-action";
+import { ActionResult } from "@/src/lib/errors/action-result";
 
 type CartItemQuantityControlProps = {
   productId: string;
@@ -25,53 +26,51 @@ export default function CartItemQuantityControl({
   const queryClient = useQueryClient();
 
   function invalidate() {
-    return queryClient.invalidateQueries({ queryKey: ["cart", productId] });
+    return queryClient.invalidateQueries({
+      queryKey: ["cart", productId],
+    });
+  }
+
+  function handleAction(action: () => Promise<ActionResult>, successMessage?: string) {
+    startTransition(async () => {
+      try {
+        const result = await action();
+
+        if (!result.success) {
+          toast.add({
+            title: "failed",
+            description: getErrorMessage(result.error.code),
+          });
+          return;
+        }
+
+        await invalidate();
+
+        if (successMessage) {
+          toast.add({
+            title: "Removed",
+            description: successMessage,
+          });
+        }
+      } catch {
+        toast.add({
+          title: "failed",
+          description: "Something went wrong. Please try again.",
+        });
+      }
+    });
   }
 
   function handleIncrease() {
-    startTransition(async () => {
-      const result = await increaseCartItemAction({ productId });
-      if (!result.success) {
-        toast.add({
-          title: "failed",
-          description: getErrorMessage(result.error.code),
-        });
-      } else {
-        await invalidate();
-      }
-    });
+    handleAction(() => increaseCartItemAction({ productId }));
   }
 
   function handleDecrease() {
-    startTransition(async () => {
-      const result = await decreaseCartItemAction({ productId });
-      if (!result.success) {
-        toast.add({
-          title: "failed",
-          description: getErrorMessage(result.error.code),
-        });
-      } else {
-        await invalidate();
-      }
-    });
+    handleAction(() => decreaseCartItemAction({ productId }));
   }
 
   function handleRemove() {
-    startTransition(async () => {
-      const result = await removeFromCartAction({ productId });
-      if (!result.success) {
-        toast.add({
-          title: "failed",
-          description: getErrorMessage(result.error.code),
-        });
-      } else {
-        await invalidate();
-        toast.add({
-          title: "Removed",
-          description: "product removed from cart",
-        });
-      }
-    });
+    handleAction(() => removeFromCartAction({ productId }), "Product removed from cart");
   }
 
   if (isPending) {

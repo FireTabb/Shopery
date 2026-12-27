@@ -33,40 +33,32 @@ function WishlistButton({ productId, size = "md", isInWishlist }: WishlistButton
 
   function handleClick() {
     startTransition(async () => {
-      if (isInWishlist) {
-        const result = await removeFromWishlistAction({ productId });
+      try {
+        const result = isInWishlist
+          ? await removeFromWishlistAction({ productId })
+          : await addToWishlistAction({ productId });
 
         if (!result.success) {
           toast.add({
-            title: "failed",
+            title: "Failed",
             description: getErrorMessage(result.error.code),
           });
-        } else {
-          await queryClient.invalidateQueries({
-            queryKey: ["wishlist", productId],
-          });
-          toast.add({
-            title: "Removed",
-            description: "product removed from wishlist",
-          });
+          return;
         }
-      } else {
-        const result = await addToWishlistAction({ productId });
 
-        if (!result.success) {
-          toast.add({
-            title: "failed",
-            description: getErrorMessage(result.error.code),
-          });
-        } else {
-          await queryClient.invalidateQueries({
-            queryKey: ["wishlist", productId],
-          });
-          toast.add({
-            title: "Wishlisted!",
-            description: "product added to wishlist",
-          });
-        }
+        await queryClient.invalidateQueries({
+          queryKey: ["wishlist", productId],
+        });
+
+        toast.add({
+          title: isInWishlist ? "Removed" : "Wishlisted!",
+          description: isInWishlist ? "Product removed from wishlist" : "Product added to wishlist",
+        });
+      } catch {
+        toast.add({
+          title: "Failed",
+          description: "Something went wrong. Please try again.",
+        });
       }
     });
   }

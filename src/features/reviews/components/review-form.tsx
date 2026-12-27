@@ -19,6 +19,7 @@ function ReviewForm({ productId }: ReviewFormProps) {
     handleSubmit,
     setValue,
     setError,
+    clearErrors,
     reset,
     formState: { errors, isSubmitting },
   } = useForm<ReviewFormValues>({
@@ -31,15 +32,27 @@ function ReviewForm({ productId }: ReviewFormProps) {
   });
 
   const onSubmit = async (values: ReviewFormValues) => {
-    const result = await createReviewAction(values);
-    if (!result.success) {
-      setError("root.server", { message: getErrorMessage(result.error?.code) });
-    }
-    if (result.success) {
+    clearErrors("root.server");
+
+    try {
+      const result = await createReviewAction(values);
+
+      if (!result.success) {
+        setError("root.server", {
+          message: getErrorMessage(result.error.code),
+        });
+        return;
+      }
+
       reset();
+
       toast.add({
         title: "Review added",
         description: "Review is added for this product",
+      });
+    } catch {
+      setError("root.server", {
+        message: "Something went wrong. Please try again.",
       });
     }
   };
@@ -55,6 +68,7 @@ function ReviewForm({ productId }: ReviewFormProps) {
           onSetRating={(rate) =>
             setValue("rate", rate, {
               shouldDirty: true,
+              shouldValidate: true,
             })
           }
           size={25}
@@ -89,7 +103,10 @@ function ReviewForm({ productId }: ReviewFormProps) {
         >
           {isSubmitting ? "Submitting..." : "Submit Review"}
         </button>
-        {errors.root && <p className="text-sm text-red-500">{errors.root.server.message}</p>}
+
+        {errors.root?.server && (
+          <p className="text-sm text-red-500">{errors.root.server.message}</p>
+        )}
       </div>
     </form>
   );

@@ -25,32 +25,38 @@ function AddToCartButton({ productId, isInCart = false }: AddToCartButtonProps) 
     e.stopPropagation();
 
     startTransition(async () => {
-      setOptimisticIsInCart(!isInCart);
+      const nextIsInCart = !optimisticIsInCart;
+      setOptimisticIsInCart(nextIsInCart);
 
-      const result = isInCart
-        ? await removeFromCartAction({ productId })
-        : await addToCartAction({ productId });
+      try {
+        const result = nextIsInCart
+          ? await addToCartAction({ productId })
+          : await removeFromCartAction({ productId });
 
-      if (!result.success) {
+        if (!result.success) {
+          toast.add({
+            title: "failed",
+            description: getErrorMessage(result.error.code),
+          });
+          return;
+        }
+
+        router.refresh();
+
+        toast.add({
+          title: "Success",
+          description: nextIsInCart ? "Product added to cart" : "Product removed from cart",
+        });
+      } catch {
         toast.add({
           title: "failed",
-          description: getErrorMessage(result.error.code),
+          description: "Something went wrong. Please try again.",
         });
-        return;
       }
-
-      router.refresh();
-
-      toast.add({
-        title: "Success",
-        description: isInCart ? "Product Removed from cart" : "Product added to cart",
-      });
     });
   }
 
-  return isPending ? (
-    <Spinner />
-  ) : (
+  return (
     <button
       onClick={handleClick}
       disabled={isPending}
@@ -62,7 +68,11 @@ function AddToCartButton({ productId, isInCart = false }: AddToCartButtonProps) 
       )}
       aria-label={optimisticIsInCart ? "Already in Cart" : "Add to Cart"}
     >
-      <ShoppingCart className="w-5 h-5 transition-transform duration-200 group-hover:scale-110" />
+      {isPending ? (
+        <Spinner color="white" />
+      ) : (
+        <ShoppingCart className="w-5 h-5 transition-transform duration-200 group-hover:scale-110" />
+      )}
     </button>
   );
 }

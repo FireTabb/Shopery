@@ -14,40 +14,43 @@ type CartPageItemListRemoveButtonProps = {
 function CartPageItemListRemoveButton({ productId }: CartPageItemListRemoveButtonProps) {
   const [isPending, startTransition] = useTransition();
 
-  async function handleRemove() {
+  function handleRemove() {
     startTransition(async () => {
-      const result = await removeFromCartAction({ productId });
+      try {
+        const result = await removeFromCartAction({ productId });
 
-      if (!result.success) {
-        toast.add({
-          title: "failed",
-          description: getErrorMessage(result.error.code),
-        });
-      }
+        if (!result.success) {
+          toast.add({
+            title: "failed",
+            description: getErrorMessage(result.error.code),
+          });
+          return;
+        }
 
-      if (result.success) {
         toast.add({
           title: "Removed",
           description: "Product removed from cart",
         });
+      } catch {
+        toast.add({
+          title: "failed",
+          description: "Something went wrong. Please try again.",
+        });
       }
     });
   }
+
   return (
     <div className="flex justify-end md:justify-center">
-      {isPending ? (
-        <Spinner />
-      ) : (
-        <button
-          type="button"
-          disabled={isPending}
-          onClick={handleRemove}
-          className="w-8 h-8 rounded-full border border-gray-200 flex items-center justify-center text-gray-400 hover:text-red-500 hover:border-red-500 hover:bg-red-50 transition-all"
-          aria-label="Remove item"
-        >
-          <X className="w-4 h-4" />
-        </button>
-      )}
+      <button
+        type="button"
+        disabled={isPending}
+        onClick={handleRemove}
+        className="w-8 h-8 rounded-full border border-gray-200 flex items-center justify-center text-gray-400 hover:text-red-500 hover:border-red-500 hover:bg-red-50 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+        aria-label="Remove item"
+      >
+        {isPending ? <Spinner /> : <X className="w-4 h-4" />}
+      </button>
     </div>
   );
 }

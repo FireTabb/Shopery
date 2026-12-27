@@ -1,10 +1,11 @@
 "use client";
 
 import { X } from "lucide-react";
+import { useTransition } from "react";
+
 import { removeFromWishlistAction } from "../actions/wishlist-actions";
 import { toast } from "@/components/ui/toast";
 import { getErrorMessage } from "@/src/lib/errors/get-error-message";
-import { useTransition } from "react";
 import { Spinner } from "@/src/components/ui/Spinner";
 import AddToCardButton from "../../cart/components/shared/add-to-cart-button";
 
@@ -16,14 +17,27 @@ type WishlistPageActionButtonsProps = {
 function WishlistPageActionButtons({ isInStock, productId }: WishlistPageActionButtonsProps) {
   const [isPending, startTransition] = useTransition();
 
-  async function handleRemoveFromWishlist() {
+  function handleRemoveFromWishlist() {
     startTransition(async () => {
-      const result = await removeFromWishlistAction({ productId });
+      try {
+        const result = await removeFromWishlistAction({ productId });
 
-      if (!result.success) {
+        if (!result.success) {
+          toast.add({
+            title: "Failed",
+            description: getErrorMessage(result.error.code),
+          });
+          return;
+        }
+
         toast.add({
-          title: "failed",
-          description: getErrorMessage(result.error.code),
+          title: "Removed",
+          description: "Product removed from wishlist.",
+        });
+      } catch {
+        toast.add({
+          title: "Failed",
+          description: "Something went wrong. Please try again.",
         });
       }
     });
@@ -37,11 +51,8 @@ function WishlistPageActionButtons({ isInStock, productId }: WishlistPageActionB
       ) : (
         <button
           type="button"
-          disabled={!isInStock}
-          // TODO: Add onClick handler for adding to cart
-          className={
-            "h-full! w-full! rounded-full bms transition-all duration-200 bg-gray-100 text-gray-400 cursor-not-allowed"
-          }
+          disabled
+          className="h-full! w-full! rounded-full bms transition-all duration-200 bg-gray-100 text-gray-400 cursor-not-allowed"
         >
           Add to Cart
         </button>

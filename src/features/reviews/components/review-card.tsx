@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useTransition } from "react";
 import { Star, MoreHorizontal, Trash2 } from "lucide-react";
 import {
   DropdownMenu,
@@ -21,7 +21,6 @@ import {
 
 import { formatDate } from "@/src/lib/format-date";
 import type { Review } from "../types/review";
-import { useTransition } from "react";
 import { deleteReviewAction } from "../actions/review-actions";
 import { toast } from "@/components/ui/toast";
 import { getErrorMessage } from "@/src/lib/errors/get-error-message";
@@ -37,22 +36,29 @@ export default function ReviewCard({ review, isOwner }: ReviewCardProps) {
 
   const handleDelete = () => {
     startTransition(async () => {
-      const result = await deleteReviewAction(review.id);
+      try {
+        const result = await deleteReviewAction(review.id);
 
-      if (!result.success) {
+        if (!result.success) {
+          toast.add({
+            title: "Failed to delete review",
+            description: getErrorMessage(result.error.code),
+          });
+          return;
+        }
+
+        setIsDeleteDialogOpen(false);
+
+        toast.add({
+          title: "Review deleted",
+          description: "Your review has been deleted successfully.",
+        });
+      } catch {
         toast.add({
           title: "Failed to delete review",
-          description: getErrorMessage(result.error.code),
+          description: "Something went wrong. Please try again.",
         });
-        return;
       }
-
-      setIsDeleteDialogOpen(false);
-
-      toast.add({
-        title: "Review deleted",
-        description: "Your review has been deleted successfully.",
-      });
     });
   };
 
@@ -103,9 +109,7 @@ export default function ReviewCard({ review, isOwner }: ReviewCardProps) {
               <DropdownMenuContent align="end">
                 <DropdownMenuItem
                   className="text-red-600 focus:text-red-600"
-                  onClick={() => {
-                    setIsDeleteDialogOpen(true);
-                  }}
+                  onClick={() => setIsDeleteDialogOpen(true)}
                 >
                   <Trash2 className="w-4 h-4 mr-2" />
                   Delete review
