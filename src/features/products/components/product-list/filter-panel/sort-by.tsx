@@ -1,30 +1,25 @@
 "use client";
 
 import { ChevronDown } from "lucide-react";
-import { usePathname, useSearchParams, useRouter } from "next/navigation";
-import { useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { useUpdateFilters } from "../../../hooks/use-update-filters";
 
 function SortBy() {
-  const [selectedSortBy, setSelectedSortBy] = useState("");
-  const pathname = usePathname();
   const searchParams = useSearchParams();
-  const { replace } = useRouter();
+  const { updateFilters } = useUpdateFilters();
 
-  function handleChang(e: React.ChangeEvent<HTMLSelectElement>) {
-    setSelectedSortBy(e.target.value);
+  const selectedSort = searchParams.get("sort") ?? "";
 
-    const params = new URLSearchParams(searchParams);
-    params.set("sort", e.target.value);
-
-    replace(`${pathname}?${params}`);
+  function handleChange(e: React.ChangeEvent<HTMLSelectElement>) {
+    updateFilters({ sort: e.target.value });
   }
 
   return (
     <div className="w-full lg:w-auto">
       <div className="relative w-full lg:w-auto">
         <select
-          onChange={handleChang}
-          value={selectedSortBy}
+          value={selectedSort}
+          onChange={handleChange}
           className="appearance-none border border-gray-300 rounded-xs px-4 py-2 pr-10 text-sm text-gray-700 bg-white outline-none focus:border-primary w-full lg:min-w-40 cursor-pointer"
         >
           <option value="date-latest">Sort by: Latest</option>

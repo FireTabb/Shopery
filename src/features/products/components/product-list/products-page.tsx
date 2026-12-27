@@ -8,6 +8,9 @@ import {
   productFiltersSchema,
   ProductSearchParams,
 } from "@/src/features/products/schemas/product-filters-schema";
+import { AppError } from "@/src/lib/errors/app-error";
+import { getErrorMessage } from "@/src/lib/errors/get-error-message";
+import Link from "next/link";
 
 type ProductsPageProps = {
   searchParams: Promise<ProductSearchParams>;
@@ -17,6 +20,7 @@ async function ProductsPage({ searchParams }: ProductsPageProps) {
   const params = await searchParams;
 
   const result = productFiltersSchema.safeParse(params);
+
   if (!result.success) {
     return (
       <section className="wrapper">
@@ -25,25 +29,50 @@ async function ProductsPage({ searchParams }: ProductsPageProps) {
       </section>
     );
   }
+
   const filter = result.data;
 
   const selectedTags = Array.isArray(filter.tags) ? filter.tags : filter.tags ? [filter.tags] : [];
 
-  const {
-    products: databaseProducts,
-    totalCount,
-    invalidPage,
-  } = await getProducts({
-    search: filter.search,
-    tags: selectedTags,
-    category: filter.category,
-    brand: filter.brand,
-    minPrice: filter.minPrice,
-    maxPrice: filter.maxPrice,
-    sort: filter.sort,
-    page: filter.page ?? 1,
-    featured: filter.featured,
-  });
+  let databaseProducts;
+  let totalCount;
+  let invalidPage;
+
+  try {
+    const result = await getProducts({
+      search: filter.search,
+      tags: selectedTags,
+      category: filter.category,
+      brand: filter.brand,
+      minPrice: filter.minPrice,
+      maxPrice: filter.maxPrice,
+      sort: filter.sort,
+      page: filter.page ?? 1,
+      featured: filter.featured,
+    });
+
+    databaseProducts = result.products;
+    totalCount = result.totalCount;
+    invalidPage = result.invalidPage;
+  } catch (error) {
+    if (error instanceof AppError) {
+      return (
+        <section className="wrapper">
+          <FilterPanel foundProductsCount={0} params={filter} />
+
+          <div className="py-10 text-center">
+            <p className="text-red-500">{getErrorMessage(error.code)}</p>
+
+            <Link href="/products" className="text-primary underline mt-2 inline-block">
+              Clear filters
+            </Link>
+          </div>
+        </section>
+      );
+    }
+
+    throw error;
+  }
 
   const totalPages = Math.ceil(totalCount / PAGE_SIZE);
 
@@ -53,13 +82,22 @@ async function ProductsPage({ searchParams }: ProductsPageProps) {
 
   return (
     <section className="wrapper">
-      <FilterPanel foundProductsCount={totalCount} params={params} />
-      <ProductsGrid products={products} />
-      <ProductsPagination
-        currentPage={filter.page ?? 1}
-        invalidPage={invalidPage}
-        totalPages={totalPages}
-      />
+      <FilterPanel foundProductsCount={totalCount} params={filter} />
+
+      {databaseProducts.length === 0 ? (
+        <div className="w-full py-10 text-center bgs">
+          <p>No product found</p>
+        </div>
+      ) : (
+        <>
+          <ProductsGrid products={products} />
+          <ProductsPagination
+            currentPage={filter.page ?? 1}
+            invalidPage={invalidPage}
+            totalPages={totalPages}
+          />
+        </>
+      )}
     </section>
   );
 }

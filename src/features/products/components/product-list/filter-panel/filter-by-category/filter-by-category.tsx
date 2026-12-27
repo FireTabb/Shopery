@@ -2,27 +2,21 @@
 
 import { ChevronDown } from "lucide-react";
 import type { DatabaseCategory } from "@/src/features/categories/servicies/category-service";
-import { useSearchParams, usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { useUpdateFilters } from "@/src/features/products/hooks/use-update-filters";
 
 type FilterByCategoryProps = {
   categories: DatabaseCategory[];
 };
 
 function FilterByCategory({ categories }: FilterByCategoryProps) {
-  const [selectedCategory, setSelectedCategory] = useState("");
-  const pathname = usePathname();
-  const { replace } = useRouter();
-
   const searchParams = useSearchParams();
+  const { updateFilters } = useUpdateFilters();
+
+  const selectedCategory = searchParams.get("category") ?? "";
 
   function handleChange(e: React.ChangeEvent<HTMLSelectElement>) {
-    setSelectedCategory(e.target.value);
-    const params = new URLSearchParams(searchParams);
-    params.delete("page");
-    params.set("category", e.target.value);
-
-    replace(`${pathname}?${params.toString()}`);
+    updateFilters({ category: e.target.value });
   }
 
   return (

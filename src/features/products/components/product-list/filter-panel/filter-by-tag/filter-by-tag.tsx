@@ -1,7 +1,8 @@
 "use client";
 
-import { useSearchParams, useRouter, usePathname } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import type { DatabaseTag } from "@/src/features/tags/servicies/tag-service";
+import { useUpdateFilters } from "@/src/features/products/hooks/use-update-filters";
 
 type FilterByTagProps = {
   tags: DatabaseTag[];
@@ -9,23 +10,16 @@ type FilterByTagProps = {
 
 function FilterByTag({ tags }: FilterByTagProps) {
   const searchParams = useSearchParams();
-  const { replace } = useRouter();
-  const pathname = usePathname();
+  const { updateFilters } = useUpdateFilters();
 
   const selectedTags = searchParams.getAll("tags");
 
   function handleSelect(tag: string) {
-    const params = new URLSearchParams(searchParams);
-    params.delete("page");
+    const nextTags = selectedTags.includes(tag)
+      ? selectedTags.filter((item) => item !== tag)
+      : [...selectedTags, tag];
 
-    const selectedTags = params.getAll("tags");
-    if (selectedTags.includes(tag)) {
-      params.delete("tags", tag);
-    } else {
-      params.append("tags", tag);
-    }
-
-    replace(`${pathname}?${params.toString()}`);
+    updateFilters({ tags: nextTags });
   }
 
   return (
@@ -36,10 +30,12 @@ function FilterByTag({ tags }: FilterByTagProps) {
         return (
           <button
             key={tag.id}
+            type="button"
             onClick={() => handleSelect(tag.name)}
             aria-pressed={isActive}
-            value={tag.name}
-            className={`rounded-2xl bsr px-4 py-1.5 hover:bg-soft-primary hover:text-white ${isActive ? "bg-primary text-white" : "bg-gray-05"}`}
+            className={`rounded-2xl bsr px-4 py-1.5 hover:bg-soft-primary hover:text-white ${
+              isActive ? "bg-primary text-white" : "bg-gray-05"
+            }`}
           >
             {tag.name}
           </button>

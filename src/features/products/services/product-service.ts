@@ -62,6 +62,9 @@ type ProductsData = QueryData<ReturnType<typeof productsQuery>>;
 
 export type DatabaseProduct = ProductsData[number];
 
+const escapeLikePattern = (value: string) => value.replace(/[\\%_]/g, "\\$&");
+const escapeFilterValue = (value: string) => value.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
+
 export async function getProducts(filters?: ProductSearchParams) {
   const supabase = await createClient();
 
@@ -72,7 +75,11 @@ export async function getProducts(filters?: ProductSearchParams) {
   const to = from + PAGE_SIZE - 1;
 
   if (filters?.search) {
-    query = query.or(`name.ilike.%${filters.search}%,slug.ilike.%${filters.search}%`);
+    const search = escapeFilterValue(escapeLikePattern(filters.search.trim()));
+
+    if (search) {
+      query = query.or(`name.ilike."%${search}%",slug.ilike."%${search}%"`);
+    }
   }
 
   if (filters?.featured) {
@@ -81,6 +88,9 @@ export async function getProducts(filters?: ProductSearchParams) {
 
   if (filters?.category) {
     const categoryId = await getCategoryIdBySlug(filters?.category);
+    if (categoryId.length === 0) {
+      return { products: [], totalCount: 0, invalidPage: false };
+    }
     query = query.eq("category_id", categoryId[0].id);
   }
 
@@ -94,6 +104,9 @@ export async function getProducts(filters?: ProductSearchParams) {
 
   if (filters?.brand) {
     const brandId = await getBrandIdByName(filters?.brand);
+    if (brandId.length === 0) {
+      return { products: [], totalCount: 0, invalidPage: false };
+    }
     query = query.eq("brand_id", brandId[0].id);
   }
   if (filters?.maxPrice !== undefined) {
