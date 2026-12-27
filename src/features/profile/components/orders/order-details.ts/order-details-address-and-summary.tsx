@@ -58,7 +58,7 @@ function OrderDetailsAddressAndSummary({ order }: OrderDetailsAddressAndSummaryP
         <div className="grid grid-cols-2 divide-x divide-gray-100 pb-4 border-b border-gray-100">
           <div className="pr-3">
             <span className="btr text-gray-400 uppercase tracking-wider block mb-1">Order ID:</span>
-            <span className="bms text-gray-900">#{order.id}</span>
+            <span className="bms text-gray-900">#{order.orderNumber}</span>
           </div>
           <div className="pl-3">
             <span className="btr text-gray-400 uppercase tracking-wider block mb-1">
@@ -76,7 +76,7 @@ function OrderDetailsAddressAndSummary({ order }: OrderDetailsAddressAndSummaryP
           </div>
           <div className="flex justify-between items-center">
             <span className="bsr text-gray-500">Discount</span>
-            <span className="bms text-gray-900">{order.pricing.discountAmount}%</span>
+            <span className="bms text-gray-900">{order.pricing.discountAmount}</span>
           </div>
           <div className="flex justify-between items-center">
             <span className="bsr text-gray-500">Shipping</span>

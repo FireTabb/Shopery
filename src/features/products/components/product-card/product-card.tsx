@@ -56,7 +56,7 @@ async function ProductCard({ product }: ProductCardProps) {
         )}
         {isNewProduct(product.createdAt) && (
           <span className="bsr py-1 px-2 rounded-lg bg-warning text-white">
-            Sale {product.discountPercentage}%
+            Sale {product.discountPercentage}
           </span>
         )}
       </div>

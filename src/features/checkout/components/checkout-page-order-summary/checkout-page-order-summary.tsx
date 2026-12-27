@@ -2,15 +2,20 @@ import { ShieldCheck } from "lucide-react";
 import CheckoutPageSummary from "./checkout-page-summary";
 import CheckoutPagePaymentMethod from "./checkout-page-payment-method";
 import CheckoutSubmitButton from "./checkout-submit-button";
+import { DatabaseCartItem } from "@/src/features/cart/services/cart-services";
 
-function CheckoutPageOrderSummary() {
+type CheckoutPageOrderSummaryProps = {
+  databaseCart: DatabaseCartItem[];
+};
+
+function CheckoutPageOrderSummary({ databaseCart }: CheckoutPageOrderSummaryProps) {
   return (
     <div className="w-full lg:w-[40%] shrink-0 sticky top-24">
       <div className="bg-white rounded-2xl border border-gray-200 p-6 md:p-8">
         <h3 className="bxm text-gray-900 mb-6">Order Summary</h3>
 
         {/* Ordered Products List */}
-        <CheckoutPageSummary />
+        <CheckoutPageSummary databaseCart={databaseCart} />
 
         {/* Payment Method */}
         <h3 className="h4s text-gray-900 mb-6">Payment Method</h3>

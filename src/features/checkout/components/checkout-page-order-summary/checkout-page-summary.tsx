@@ -1,30 +1,15 @@
 import { mapCart } from "@/src/features/cart/mapper/cart-mapper";
 import { calculateCartSummary } from "@/src/features/cart/services/calculate-cart-summary";
-import { getCartItems } from "@/src/features/cart/services/cart-services";
-import { getCartSummary } from "@/src/features/cart/services/get-cart-summary";
+import type { DatabaseCartItem } from "@/src/features/cart/services/cart-services";
 import Image from "next/image";
-import { AppError } from "@/src/lib/errors/app-error";
-import { getErrorMessage } from "@/src/lib/errors/get-error-message";
 
-async function CheckoutPageSummary() {
-  let databaseCart;
-  let cartItems;
-  try {
-    databaseCart = await getCartItems();
-    cartItems = await getCartSummary();
-  } catch (error) {
-    if (error instanceof AppError)
-      return (
-        <section className="wrapper mt-35 flex items-center flex-col">
-          <p className="text-red-500">{getErrorMessage(error.code)}</p>
-        </section>
-      );
+type CheckoutPageSummaryProps = {
+  databaseCart: DatabaseCartItem[];
+};
 
-    throw error;
-  }
-
+function CheckoutPageSummary({ databaseCart }: CheckoutPageSummaryProps) {
   const cart = databaseCart.map((item) => mapCart(item));
-  const summary = calculateCartSummary(cartItems);
+  const summary = calculateCartSummary(databaseCart);
 
   return (
     <>

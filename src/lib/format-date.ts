@@ -1,3 +1,5 @@
+const DEFAULT_TIME_ZONE = "UTC";
+
 type FormatOptions = {
   includeTime?: boolean;
   locale?: string;
@@ -5,7 +7,9 @@ type FormatOptions = {
 };
 
 export function formatDate(input: string | Date, options: FormatOptions = {}): string {
-  const { includeTime = false, locale = "en-US", timeZone } = options;
+  const { includeTime = false, locale = "en-US" } = options;
+  const timeZone = options.timeZone ?? DEFAULT_TIME_ZONE;
+
   const date = input instanceof Date ? input : new Date(input);
 
   if (Number.isNaN(date.getTime())) {
