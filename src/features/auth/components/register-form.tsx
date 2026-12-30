@@ -10,9 +10,6 @@ import Link from "next/link";
 import { getErrorMessage } from "@/src/lib/errors/get-error-message";
 
 function RegisterForm() {
-  // =========================================
-  // UI State (Password Visibility)
-  // =========================================
   const [isPending, startTransition] = useTransition();
 
   const {
@@ -39,20 +36,11 @@ function RegisterForm() {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   return (
-    <div className="w-full flex justify-center items-center py-10 px-4">
-      {/* =========================================
-          Form Card Container
-          ========================================= */}
-      <div className="w-full max-w-130 bg-white rounded-2xl shadow-sm border border-gray-100 p-8 sm:p-10">
-        {/* Header */}
-        <h2 className="h4s text-center text-gray-900 mb-8">Create Account</h2>
+    <div className="w-full flex justify-center items-center py-8 sm:py-10 px-4">
+      <div className="w-full max-w-130 bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-8 md:p-10">
+        <h2 className="h4s text-center text-gray-900 mb-6 sm:mb-8">Create Account</h2>
 
-        <form className="flex flex-col gap-5" onSubmit={handleSubmit(onSubmit)}>
-          {/* =========================================
-              Inputs Section
-              ========================================= */}
-
-          {/* Email Input */}
+        <form className="flex flex-col gap-4 sm:gap-5" onSubmit={handleSubmit(onSubmit)}>
           <div className="flex flex-col gap-1.5">
             <input
               type="email"
@@ -62,7 +50,7 @@ function RegisterForm() {
             />
           </div>
           {errors.email && <p className="text-sm text-red-500">{errors.email.message}</p>}
-          {/* FirstName Input */}
+
           <div className="flex flex-col gap-1.5">
             <input
               type="text"
@@ -72,7 +60,7 @@ function RegisterForm() {
             />
           </div>
           {errors.firstName && <p className="text-sm text-red-500">{errors.firstName.message}</p>}
-          {/* LastName Input */}
+
           <div className="flex flex-col gap-1.5">
             <input
               type="text"
@@ -83,7 +71,6 @@ function RegisterForm() {
           </div>
           {errors.lastName && <p className="text-sm text-red-500">{errors.lastName.message}</p>}
 
-          {/* Password Input */}
           <div className="flex flex-col gap-1.5 relative">
             <input
               type={showPassword ? "text" : "password"}
@@ -102,7 +89,6 @@ function RegisterForm() {
           </div>
           {errors.password && <p className="text-sm text-red-500">{errors.password.message}</p>}
 
-          {/* Confirm Password Input */}
           <div className="flex flex-col gap-1.5 relative">
             <input
               type={showConfirmPassword ? "text" : "password"}
@@ -123,13 +109,10 @@ function RegisterForm() {
             <p className="text-sm text-red-500">{errors.confirmPassword.message}</p>
           )}
 
-          {/* =========================================
-              Submit Button
-              ========================================= */}
           <button
             type="submit"
             disabled={isPending}
-            className="w-full h-12 mt-2 bg-primary text-white rounded-full bms hover:bg-hard-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            className="w-full h-12 mt-1 sm:mt-2 bg-primary text-white rounded-full bms hover:bg-hard-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
             {isPending ? "Creating Account..." : "Create Account"}
           </button>
@@ -138,10 +121,7 @@ function RegisterForm() {
           )}
         </form>
 
-        {/* =========================================
-            Footer (Login Link)
-            ========================================= */}
-        <div className="mt-8 text-center">
+        <div className="mt-6 sm:mt-8 text-center">
           <p className="bsr text-gray-500">
             Already have account{" "}
             <Link

@@ -35,8 +35,8 @@ export function ProfileDropDown({ userFullName }: { userFullName: string | null 
         }
       } catch {
         toast.add({
-          title: "Something went wrong",
-          description: "Please try again.",
+          title: "Loged out",
+          description: "you have loged out from your account.",
         });
       }
     });

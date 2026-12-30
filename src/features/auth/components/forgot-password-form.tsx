@@ -45,20 +45,11 @@ function ForgotPasswordForm() {
   };
 
   return (
-    <div className="w-full flex justify-center items-center py-10 px-4">
-      {/* =========================================
-          Form Card Container
-          ========================================= */}
-      <div className="w-full max-w-130 bg-white rounded-2xl shadow-sm border border-gray-100 p-8 sm:p-10">
-        {/* Header */}
-        <h2 className="h4s text-center text-gray-900 mb-8">Reset Your Password</h2>
+    <div className="w-full flex justify-center items-center py-8 sm:py-10 px-4">
+      <div className="w-full max-w-130 bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-8 md:p-10">
+        <h2 className="h4s text-center text-gray-900 mb-6 sm:mb-8">Reset Your Password</h2>
 
-        <form className="flex flex-col gap-5" onSubmit={handleSubmit(onSubmit)}>
-          {/* =========================================
-              Inputs Section
-              ========================================= */}
-
-          {/* Email Input */}
+        <form className="flex flex-col gap-4 sm:gap-5" onSubmit={handleSubmit(onSubmit)}>
           <div className="flex flex-col gap-1.5">
             <input
               type="email"
@@ -69,14 +60,10 @@ function ForgotPasswordForm() {
           </div>
           {errors.email && <p className="text-sm text-red-500">{errors.email.message}</p>}
 
-          {/* =========================================
-              Submit Button
-              ========================================= */}
-
           <button
             type="submit"
             disabled={isPending}
-            className="w-full h-12 mt-2 bg-primary text-white rounded-full bms hover:bg-hard-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            className="w-full h-12 mt-1 sm:mt-2 bg-primary text-white rounded-full bms hover:bg-hard-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
             {isPending ? "Sending..." : "Send Reset Link"}
           </button>
@@ -92,10 +79,7 @@ function ForgotPasswordForm() {
           )}
         </form>
 
-        {/* =========================================
-            Footer (Login Link)
-            ========================================= */}
-        <div className="mt-8 text-center">
+        <div className="mt-6 sm:mt-8 text-center">
           <p className="bsr text-gray-500">
             Have no Account? {"  "}
             <Link

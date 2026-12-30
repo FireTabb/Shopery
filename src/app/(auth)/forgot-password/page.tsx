@@ -7,9 +7,7 @@ export const metadata: Metadata = {
 };
 
 function forgotPasswordPage() {
-  return (
-      <ForgotPasswordPageContent />
-  );
+  return <ForgotPasswordPageContent />;
 }
 
 export default forgotPasswordPage;
