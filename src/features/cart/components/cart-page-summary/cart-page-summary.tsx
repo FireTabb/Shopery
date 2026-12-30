@@ -11,7 +11,7 @@ async function CartPageSummary() {
   } catch (error) {
     if (error instanceof AppError)
       return (
-        <section className="wrapper mt-35 flex items-center flex-col">
+        <section className="wrapper mt-16 md:mt-35 flex items-center flex-col">
           <p className="text-red-500">{getErrorMessage(error.code)}</p>
         </section>
       );
@@ -22,10 +22,9 @@ async function CartPageSummary() {
   const summary = calculateCartSummary(cartItems);
 
   return (
-    <div className="w-full 2xl:w-95 shrink-0 bg-white rounded-2xl border border-gray-200 p-6 md:p-8 sticky top-24">
+    <div className="w-full 2xl:w-95 shrink-0 bg-white rounded-2xl border border-gray-200 p-6 md:p-8 lg:sticky lg:top-24">
       <h3 className="bxm text-gray-900 mb-6">Cart Total</h3>
 
-      {/* Price Breakdown */}
       <div className="flex flex-col gap-4 mb-6 border-b border-gray-100 pb-6">
         <div className="flex justify-between items-center">
           <span className="bmr text-gray-500">Subtotal:</span>
@@ -39,16 +38,13 @@ async function CartPageSummary() {
           </span>
         </div>
 
-        {/* Added Discount Row */}
         <div className="flex justify-between items-center">
           <span className="bmr text-gray-500">Discount:</span>
           <span className="bms text-red-500">-${summary.discount.toFixed(2)}</span>
         </div>
       </div>
 
-      {/* Final Totals */}
       <div className="flex flex-col gap-3 mb-8">
-        {/* Added Original Total Row */}
         <div className="flex justify-between items-center">
           <span className="bmr text-gray-500">Original Price:</span>
           <span className="bsr text-gray-400 line-through">
@@ -62,7 +58,6 @@ async function CartPageSummary() {
         </div>
       </div>
 
-      {/* Checkout Button */}
       <Link
         href={"/checkout"}
         className="w-full h-14 bg-primary text-white rounded-full bms flex items-center justify-center hover:bg-hard-primary transition-all shadow-lg shadow-primary/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"

@@ -46,9 +46,10 @@ function CartPageItemListQuantityButtons({
       }
     });
   }
+
   return (
     <div>
-      <div className="flex justify-center items-center border border-gray-200 rounded-full h-10  mr-8 px-1">
+      <div className="inline-flex justify-center items-center border border-gray-200 rounded-full h-10 px-1">
         {isPending ? (
           <Spinner />
         ) : (

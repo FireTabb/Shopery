@@ -41,12 +41,12 @@ function CartPageItemListRemoveButton({ productId }: CartPageItemListRemoveButto
   }
 
   return (
-    <div className="flex justify-end md:justify-center">
+    <div className="flex justify-end md:justify-center w-full">
       <button
         type="button"
         disabled={isPending}
         onClick={handleRemove}
-        className="w-8 h-8 rounded-full border border-gray-200 flex items-center justify-center text-gray-400 hover:text-red-500 hover:border-red-500 hover:bg-red-50 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+        className="w-9 h-9 md:w-8 md:h-8 rounded-full border border-gray-200 flex items-center justify-center text-gray-400 hover:text-red-500 hover:border-red-500 hover:bg-red-50 transition-all disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
         aria-label="Remove item"
       >
         {isPending ? <Spinner /> : <X className="w-4 h-4" />}
