@@ -19,7 +19,7 @@ async function WishlistPageContent() {
   } catch (error) {
     if (error instanceof AppError)
       return (
-        <section className="wrapper mt-35 flex items-center flex-col">
+        <section className="wrapper mt-16 md:mt-35 flex items-center flex-col">
           <p className="text-red-500">{getErrorMessage(error.code)}</p>
         </section>
       );

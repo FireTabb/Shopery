@@ -3,31 +3,26 @@ import Link from "next/link";
 function Footer() {
   return (
     <footer className="w-full font-poppins mt-10">
-      {/* --- Newsletter Section --- */}
-      <div className="bg-gray-05 py-10 border-b border-gray-1">
-        <div className="container mx-auto px-4 max-w-330 flex flex-col lg:flex-row items-center justify-between gap-6">
-          <div className="lg:w-1/2">
-            <h3 className="bms font-semibold text-gray-9 mb-2">Subscribe our Newsletter</h3>
-            <p className="bss text-gray-4">
-              Pelentesque eu nibh eget mauris congue mattis mattis nec tellus. Phasellus imperdiet
-              elit eu magna.
+      <div className="bg-gray-9 text-white py-12 md:py-16">
+        <div className="container mx-auto px-4 max-w-330 grid grid-cols-2 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-4">
+          <div className="col-span-2 lg:col-span-4 pr-4">
+            <Link href="/" className="flex items-center gap-2 mb-4">
+              <svg className="w-6 h-6 fill-primary" viewBox="0 0 24 24">
+                <path d="M12 2L2 12h3v8h6v-6h2v6h6v-8h3L12 2z" />
+              </svg>
+              <span className="text-2xl font-bold font-poppins text-white">Shopery</span>
+            </Link>
+            <p className="bss text-gray-4 mb-4">
+              Morbi cursus porttitor enim lobortis molestie. Duis gravida turpis dui, eget bibendum
+              magna congue nec.
             </p>
-          </div>
-
-          <div className="lg:w-1/2 flex flex-col sm:flex-row items-center justify-end gap-6 w-full">
-            <div className="relative w-full max-w-100">
-              <input
-                type="email"
-                placeholder="Your email address"
-                className="w-full bss px-6 py-3 rounded-full border border-gray-1 outline-none focus:border-primary text-gray-8 bg-white"
-              />
-              <button className="absolute right-1 top-1 bottom-1 bg-primary hover:bg-hard-primary text-white bss font-medium px-6 rounded-full transition-colors duration-200">
-                Subscribe
-              </button>
+            <div className="flex flex-wrap items-center gap-2 bss text-white font-medium">
+              <span className="border-b border-gray-7 pb-1">(219) 555-0114</span>
+              <span className="text-gray-4">or</span>
+              <span className="border-b border-gray-7 pb-1">example@gmail.com</span>
             </div>
 
-            <div className="flex items-center gap-3">
-              {/* Social Icons */}
+            <div className="flex items-center gap-3 mt-5">
               <Link
                 href="#"
                 className="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center hover:bg-hard-primary transition-colors"
@@ -62,60 +57,43 @@ function Footer() {
               </Link>
             </div>
           </div>
-        </div>
-      </div>
 
-      {/* --- Main Footer Section --- */}
-      <div className="bg-gray-9 text-white py-16">
-        <div className="container mx-auto px-4 max-w-330 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-4">
-          {/* Logo & Contact */}
-          <div className="lg:col-span-4 pr-4">
-            <Link href="/" className="flex items-center gap-2 mb-4">
-              <svg className="w-6 h-6 fill-primary" viewBox="0 0 24 24">
-                <path d="M12 2L2 12h3v8h6v-6h2v6h6v-8h3L12 2z" />
-              </svg>
-              <span className="text-2xl font-bold font-poppins text-white">Shopery</span>
-            </Link>
-            <p className="bss text-gray-4 mb-4">
-              Morbi cursus porttitor enim lobortis molestie. Duis gravida turpis dui, eget bibendum
-              magna congue nec.
-            </p>
-            <div className="flex items-center gap-2 bss text-white font-medium">
-              <span className="border-b border-gray-7 pb-1">(219) 555-0114</span>
-              <span className="text-gray-4">or</span>
-              <span className="border-b border-gray-7 pb-1">example@gmail.com</span>
-            </div>
-          </div>
-
-          {/* Links: My Account */}
-          <div className="lg:col-span-2">
+          <div className="col-span-1 lg:col-span-2">
             <h4 className="bms font-semibold text-white mb-4">My Account</h4>
             <ul className="flex flex-col gap-3">
               <li>
-                <Link href="#" className="bss text-gray-4 hover:text-white transition-colors">
+                <Link
+                  href={"/profile/dashboard"}
+                  className="bss text-gray-4 hover:text-white transition-colors"
+                >
                   My Account
                 </Link>
               </li>
               <li>
-                <Link href="#" className="bss text-gray-4 hover:text-white transition-colors">
+                <Link
+                  href={"/profile/orders"}
+                  className="bss text-gray-4 hover:text-white transition-colors"
+                >
                   Order History
                 </Link>
               </li>
               <li>
-                <Link href="#" className="bss text-gray-4 hover:text-white transition-colors">
+                <Link href={"/cart"} className="bss text-gray-4 hover:text-white transition-colors">
                   Shopping Cart
                 </Link>
               </li>
               <li>
-                <Link href="#" className="bss text-gray-4 hover:text-white transition-colors">
+                <Link
+                  href={"/wishlist"}
+                  className="bss text-gray-4 hover:text-white transition-colors"
+                >
                   Wishlist
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Links: Helps */}
-          <div className="lg:col-span-2">
+          <div className="col-span-1 lg:col-span-2">
             <h4 className="bms font-semibold text-white mb-4">Helps</h4>
             <ul className="flex flex-col gap-3">
               <li>
@@ -141,35 +119,45 @@ function Footer() {
             </ul>
           </div>
 
-          {/* Links: Proxy */}
-          <div className="lg:col-span-2">
+          <div className="col-span-1 lg:col-span-2">
             <h4 className="bms font-semibold text-white mb-4">Proxy</h4>
             <ul className="flex flex-col gap-3">
               <li>
-                <Link href="#" className="bss text-gray-4 hover:text-white transition-colors">
+                <Link
+                  href={"/about"}
+                  className="bss text-gray-4 hover:text-white transition-colors"
+                >
                   About
                 </Link>
               </li>
               <li>
-                <Link href="#" className="bss text-gray-4 hover:text-white transition-colors">
+                <Link
+                  href={"/products"}
+                  className="bss text-gray-4 hover:text-white transition-colors"
+                >
                   Shop
                 </Link>
               </li>
               <li>
-                <Link href="#" className="bss text-gray-4 hover:text-white transition-colors">
+                <Link
+                  href={"/products"}
+                  className="bss text-gray-4 hover:text-white transition-colors"
+                >
                   Product
                 </Link>
               </li>
               <li>
-                <Link href="#" className="bss text-gray-4 hover:text-white transition-colors">
+                <Link
+                  href="/profile/orders"
+                  className="bss text-gray-4 hover:text-white transition-colors"
+                >
                   Track Order
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Links: Categories */}
-          <div className="lg:col-span-2">
+          <div className="col-span-1 lg:col-span-2">
             <h4 className="bms font-semibold text-white mb-4">Categories</h4>
             <ul className="flex flex-col gap-3">
               <li>
@@ -197,13 +185,13 @@ function Footer() {
         </div>
       </div>
 
-      {/* --- Bottom Bar (Copyright & Payment) --- */}
       <div className="bg-gray-9 border-t border-gray-8 py-6">
         <div className="container mx-auto px-4 max-w-330 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="bss text-gray-4">Shopery eCommerce © 2027. All Rights Reserved</p>
+          <p className="bss text-gray-4 text-center md:text-left">
+            Shopery eCommerce © 2027. All Rights Reserved
+          </p>
 
-          {/* Payment Methods (Placeholders using div/text for simplicity) */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 flex-wrap justify-center">
             <div className="bg-white px-2 py-1 rounded text-[10px] font-bold text-black flex items-center justify-center">
               Apple Pay
             </div>

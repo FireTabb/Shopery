@@ -44,8 +44,7 @@ function WishlistPageActionButtons({ isInStock, productId }: WishlistPageActionB
   }
 
   return (
-    <div className="flex h-10 px-6 items-center gap-4 justify-end">
-      {/* Add to Cart Button */}
+    <div className="flex h-10 w-full items-center gap-3 md:gap-4 justify-end">
       {isInStock ? (
         <AddToCardButton productId={productId} />
       ) : (
@@ -58,13 +57,12 @@ function WishlistPageActionButtons({ isInStock, productId }: WishlistPageActionB
         </button>
       )}
 
-      {/* Remove Button */}
       {isPending ? (
         <Spinner color="black" />
       ) : (
         <button
           type="button"
-          className="w-8! h-8! aspect-square rounded-full border border-gray-200 flex items-center justify-center text-gray-400 hover:text-red-500 hover:border-red-500 hover:bg-red-50 transition-all"
+          className="w-9! h-9! md:w-8! md:h-8! aspect-square rounded-full border border-gray-200 flex items-center justify-center text-gray-400 hover:text-red-500 hover:border-red-500 hover:bg-red-50 transition-all shrink-0"
           aria-label="Remove item"
           disabled={isPending}
           onClick={handleRemoveFromWishlist}
