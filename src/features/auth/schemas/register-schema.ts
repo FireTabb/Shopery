@@ -5,7 +5,7 @@ export const registerSchema = z
     firstName: z.string().trim().min(1, "First name is required"),
     lastName: z.string().trim().min(1, "Last name is required"),
     email: z.email("please enter a valid email address"),
-    password: z.string().min(8, "password must be at least 8 chartacters"),
+    password: z.string().min(8, "password must be at least 8 characters"),
     confirmPassword: z.string(),
   })
   .refine((data) => data.password === data.confirmPassword, {

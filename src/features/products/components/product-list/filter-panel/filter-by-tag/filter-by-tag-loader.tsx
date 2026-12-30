@@ -1,4 +1,4 @@
-import { getTags } from "@/src/features/tags/servicies/tag-service";
+import { getTags } from "@/src/features/tags/services/tag-service";
 import FilterByTag from "./filter-by-tag";
 import { AppError } from "@/src/lib/errors/app-error";
 import { getErrorMessage } from "@/src/lib/errors/get-error-message";

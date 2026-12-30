@@ -3,38 +3,20 @@ import Link from "next/link";
 import AddToCartButton from "@/src/features/products/components/product-card/add-to-cart-button";
 import QuickViewButton from "@/src/features/products/components/product-card/quick-view-button";
 import WishlistButton from "@/src/features/wishlist/components/shared/wishlist-button";
-import { getCartItem } from "@/src/features/cart/services/cart-services";
 
 import type { Product } from "../../types/product";
 import { isNewProduct } from "../../product-age.util";
-import { isProductInWishlist } from "@/src/features/wishlist/services/wishlist-service";
-import { AppError } from "@/src/lib/errors/app-error";
-import { getErrorMessage } from "@/src/lib/errors/get-error-message";
 import ProductRating from "../shared/product-rating";
 
 type ProductCardProps = {
   product: Product;
+  isInWishlist: boolean;
+  isInCart: boolean;
 };
 
-async function ProductCard({ product }: ProductCardProps) {
+function ProductCard({ product, isInWishlist, isInCart }: ProductCardProps) {
   if (!product) return;
   const primaryImage = product.images.find((image) => image.isPrimary === true);
-
-  let isInWishlist;
-  let isInCart;
-  try {
-    isInWishlist = await isProductInWishlist(product.id);
-    isInCart = await getCartItem(product.id);
-  } catch (error) {
-    if (error instanceof AppError)
-      return (
-        <section className="wrapper mt-35 flex items-center flex-col">
-          <p className="text-red-500">{getErrorMessage(error.code)}</p>
-        </section>
-      );
-
-    throw error;
-  }
 
   return (
     <article className="group relative w-full max-w-78 bg-white border border-gray-1 rounded-lg p-4 transition-all duration-300 hover:border-primary hover:shadow-[0_0_15px_rgba(0,178,7,0.15)] flex flex-col">
@@ -55,9 +37,7 @@ async function ProductCard({ product }: ProductCardProps) {
           <span className="bsr py-1 px-2 rounded-lg bg-gray-9 text-white">Out of Stock</span>
         )}
         {isNewProduct(product.createdAt) && (
-          <span className="bsr py-1 px-2 rounded-lg bg-warning text-white">
-            Sale {product.discountPercentage}
-          </span>
+          <span className="bsr py-1 px-2 rounded-lg bg-warning text-white">New</span>
         )}
       </div>
 
@@ -102,7 +82,7 @@ async function ProductCard({ product }: ProductCardProps) {
           </div>
 
           <div className="relative z-20">
-            <AddToCartButton productId={product.id} isInCart={!!isInCart?.quantity} />
+            <AddToCartButton productId={product.id} isInCart={isInCart} />
           </div>
         </div>
       </div>

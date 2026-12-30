@@ -5,7 +5,7 @@ import Footer from "@/src/components/layout/footer";
 export const metadata: Metadata = {
   title: {
     default: "About Us",
-    template: "%s | About | Shopery",
+    template: "%s | Shopery",
   },
   description:
     "Learn about Shopery — our story, mission, and commitment to delivering fresh vegetables and quality groceries to your door.",
@@ -36,8 +36,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "About Us | Shopery",
-    description:
-      "Learn about Shopery — our story, mission, and commitment to fresh groceries.",
+    description: "Learn about Shopery — our story, mission, and commitment to fresh groceries.",
     images: ["/og/og-default.jpg"],
   },
 };

@@ -1,8 +1,8 @@
 import { getProductBySlug } from "../../services/product-service";
 import { mapProduct } from "../../mapper/product.mapper";
 import { Product } from "../../types/product";
-import ProductDetails from "./top-secion/product-details";
-import ProductButtomSection from "./buttom-section/product-buttom-section";
+import ProductDetails from "./top-section/product-details";
+import ProductBottomSection from "./bottom-section/product-bottom-section";
 import { AppError } from "@/src/lib/errors/app-error";
 import { getErrorMessage } from "@/src/lib/errors/get-error-message";
 import { notFound } from "next/navigation";
@@ -43,7 +43,7 @@ async function ProductDetailsPage({ params }: ProductDetailsPage) {
       {/* =========================================
           Bottom Section: Tabs (Descriptions & Feedback)
           ========================================= */}
-      <ProductButtomSection
+      <ProductBottomSection
         reviews={productReviews}
         fullDescription={product.fullDescription}
         isSignedIn={user ? true : false}

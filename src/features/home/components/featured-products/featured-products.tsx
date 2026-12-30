@@ -5,12 +5,22 @@ import { getFeaturedProducts } from "../../../products/services/product-service"
 import { SectionHeader } from "./../section-header";
 import { AppError } from "@/src/lib/errors/app-error";
 import { getErrorMessage } from "@/src/lib/errors/get-error-message";
+import { getWishlistProductIds } from "@/src/features/wishlist/services/wishlist-service";
+import { getCartProductIds } from "@/src/features/cart/services/cart-services";
 
 async function FeaturedProducts() {
   let databaseProducts;
+  let wishlistProductIds: string[] = [];
+  let cartProductIds: string[] = [];
 
   try {
     databaseProducts = await getFeaturedProducts();
+    if (databaseProducts.length > 0) {
+      [wishlistProductIds, cartProductIds] = await Promise.all([
+        getWishlistProductIds(),
+        getCartProductIds(),
+      ]);
+    }
   } catch (error) {
     if (error instanceof AppError)
       return (
@@ -32,10 +42,15 @@ async function FeaturedProducts() {
 
   return (
     <section className="wrapper mt-35 flex items-center flex-col">
-      <SectionHeader header={"Featued Products"} href="/products?featured=true" />
+      <SectionHeader header={"Featured Products"} href="/products?featured=true" />
       <div className="grid w-full grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
         {products.map((product) => (
-          <ProductCard key={product.id} product={product} />
+          <ProductCard
+            key={product.id}
+            product={product}
+            isInWishlist={wishlistProductIds.includes(product.id)}
+            isInCart={cartProductIds.includes(product.id)}
+          />
         ))}
       </div>
     </section>

@@ -18,5 +18,5 @@ export async function GET(request: NextRequest) {
     }
   }
 
-  return NextResponse.redirect(new URL("/login?error=confirmation-failt", origin));
+  return NextResponse.redirect(new URL("/login?error=confirmation-failed", origin));
 }

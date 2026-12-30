@@ -12,6 +12,9 @@ import { AppError } from "@/src/lib/errors/app-error";
 import { getErrorMessage } from "@/src/lib/errors/get-error-message";
 import Link from "next/link";
 
+import { getCartProductIds } from "@/src/features/cart/services/cart-services";
+import { getWishlistProductIds } from "@/src/features/wishlist/services/wishlist-service";
+
 type ProductsPageProps = {
   searchParams: Promise<ProductSearchParams>;
 };
@@ -37,6 +40,8 @@ async function ProductsPage({ searchParams }: ProductsPageProps) {
   let databaseProducts;
   let totalCount;
   let invalidPage;
+  let wishlistProductIds: string[] = [];
+  let cartProductIds: string[] = [];
 
   try {
     const result = await getProducts({
@@ -54,6 +59,13 @@ async function ProductsPage({ searchParams }: ProductsPageProps) {
     databaseProducts = result.products;
     totalCount = result.totalCount;
     invalidPage = result.invalidPage;
+
+    if (databaseProducts.length > 0) {
+      [wishlistProductIds, cartProductIds] = await Promise.all([
+        getWishlistProductIds(),
+        getCartProductIds(),
+      ]);
+    }
   } catch (error) {
     if (error instanceof AppError) {
       return (
@@ -90,7 +102,11 @@ async function ProductsPage({ searchParams }: ProductsPageProps) {
         </div>
       ) : (
         <>
-          <ProductsGrid products={products} />
+          <ProductsGrid
+            products={products}
+            wishlistProductIds={wishlistProductIds}
+            cartProductIds={cartProductIds}
+          />
           <ProductsPagination
             currentPage={filter.page ?? 1}
             invalidPage={invalidPage}

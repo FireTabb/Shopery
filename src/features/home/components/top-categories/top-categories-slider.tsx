@@ -3,7 +3,7 @@
 import useEmblaCarousel from "embla-carousel-react";
 import CategoryCard from "./category-card";
 
-import type { CategoryWithProductCount } from "@/src/features/categories/servicies/category-service";
+import type { CategoryWithProductCount } from "@/src/features/categories/services/category-service";
 
 type TopCategoriesSliderProps = {
   topTenCategories: CategoryWithProductCount[];

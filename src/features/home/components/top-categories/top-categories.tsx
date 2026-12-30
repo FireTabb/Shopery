@@ -1,4 +1,4 @@
-import { getCategoriesWithProductCount } from "@/src/features/categories/servicies/category-service";
+import { getCategoriesWithProductCount } from "@/src/features/categories/services/category-service";
 import TopCategoriesSlider from "./top-categories-slider";
 import { SectionHeader } from "../section-header";
 import { AppError } from "@/src/lib/errors/app-error";

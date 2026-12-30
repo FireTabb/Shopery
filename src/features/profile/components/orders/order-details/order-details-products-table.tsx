@@ -30,7 +30,7 @@ function OrderDetailsProductsTable({ orderItems }: OrderDetailsProductsTableProp
                 <Image
                   width={100}
                   height={100}
-                  src={orderItem.productImageUrl || "/image/default.png"}
+                  src={orderItem.productImageUrl || "/images/default.png"}
                   alt={orderItem.productImageAlt || "product-image"}
                   className="w-full h-full object-contain mix-blend-multiply p-1"
                 />

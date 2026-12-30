@@ -3,9 +3,9 @@ import "server-only";
 import { createClient } from "@/src/lib/supabase/server";
 import type { QueryData } from "@supabase/supabase-js";
 import { ProductSearchParams } from "../schemas/product-filters-schema";
-import { getCategoryIdBySlug } from "../../categories/servicies/category-service";
-import { getBrandIdByName } from "../../brands/servicies/brand-service";
-import { getTagIdByNames } from "../../tags/servicies/tag-service";
+import { getCategoryIdBySlug } from "../../categories/services/category-service";
+import { getBrandIdByName } from "../../brands/services/brand-service";
+import { getTagIdByNames } from "../../tags/services/tag-service";
 import { AppError } from "@/src/lib/errors/app-error";
 import { ERROR_CODES } from "@/src/lib/errors/error-codes";
 
@@ -230,7 +230,7 @@ export async function getTopSellingProducts() {
   const { data: topProducts, error: topProductsError } = await supabase.rpc(
     "get_top_selling_products",
     {
-      product_limit: 8,
+      product_limit: 5,
     },
   );
 

@@ -76,7 +76,7 @@ function OrderDetailsAddressAndSummary({ order }: OrderDetailsAddressAndSummaryP
           </div>
           <div className="flex justify-between items-center">
             <span className="bsr text-gray-500">Discount</span>
-            <span className="bms text-gray-900">{order.pricing.discountAmount}</span>
+            <span className="bms text-gray-900">${order.pricing.discountAmount}</span>
           </div>
           <div className="flex justify-between items-center">
             <span className="bsr text-gray-500">Shipping</span>

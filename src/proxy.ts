@@ -3,13 +3,7 @@ import { updateSession } from "@/src/lib/supabase/proxy";
 
 const authRoutes = ["/login", "/register", "/forgot-password"];
 
-const protectedRoutes = [
-  "/wishlist",
-  "/cart",
-  "/profile",
-  "/profile/orders",
-  "profile/edit-account",
-];
+const protectedRoutes = ["/wishlist", "/cart", "/profile"];
 
 export async function proxy(request: NextRequest) {
   const { response, isAuthenticated, isRecoveryFlow } = await updateSession(request);

@@ -6,21 +6,12 @@ export type BreadcrumbItem = {
   isCurrentPage: boolean;
 };
 
-type GenerateBreadcrumbsOptions = {
-  productName?: string;
-  orderNumber?: string;
-};
-
-export function generateBreadcrumbs(
-  pathname: string,
-  options?: GenerateBreadcrumbsOptions,
-): BreadcrumbItem[] {
+export function generateBreadcrumbs(pathname: string): BreadcrumbItem[] {
   let segments = pathname.split("/").filter(Boolean);
 
-  const profileHref = breadcrumbConfig["profile"]?.href;
   const normalizedPath = "/" + segments.join("/");
 
-  if (profileHref === "/profile/dashboard" && normalizedPath === "/profile/dashboard") {
+  if (normalizedPath === "/profile/dashboard") {
     segments = ["profile"];
   }
 
@@ -40,12 +31,12 @@ export function generateBreadcrumbs(
     let href = `/${segments.slice(0, index + 1).join("/")}`;
 
     if (previousSegment === "products") {
-      label = options?.productName ?? "Product Details";
+      label = "Product Details";
     }
 
     if (previousSegment === "orders") {
-      label = options?.orderNumber ? `Order #${options.orderNumber}` : "Order Details";
-      href = `/orders/${segment}`;
+      label = "Order Details";
+      href = `/profile/orders/${segment}`;
     }
 
     if (config?.href) {

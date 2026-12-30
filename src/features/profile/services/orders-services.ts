@@ -48,7 +48,11 @@ const getOrdersQuery = (supabase: SupabaseClient) => supabase.from("orders").sel
 export type DatabaseOrder = QueryData<ReturnType<typeof getOrdersQuery>>[number];
 
 const getOrderBaseInfoQuery = (supabase: SupabaseClient) =>
-  supabase.from("orders").select(ORDERS_BASE_INFO_SELECT);
+  supabase
+    .from("orders")
+    .select(ORDERS_BASE_INFO_SELECT)
+    .order("created_at", { ascending: false })
+    .order("id", { ascending: false });
 
 type DatabaseOrderBaseInfoTypeData = QueryData<ReturnType<typeof getOrderBaseInfoQuery>>[number];
 export type DatabaseOrderBaseInfo = Omit<DatabaseOrderBaseInfoTypeData, "order_items"> & {

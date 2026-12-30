@@ -28,6 +28,7 @@ function ProductQuickView({ productId }: { productId: string }) {
     },
 
     enabled: !!productId,
+    retry: 0,
   });
 
   if (isPending) {

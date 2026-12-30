@@ -13,20 +13,12 @@ import {
 import { generateBreadcrumbs } from "@/src/lib/breadcrumb/breadcrumb-utils";
 import React from "react";
 
-type AppBreadcrumbProps = {
-  productName?: string;
-  orderNumber?: string;
-};
-
-export default function AppBreadcrumb({ productName, orderNumber }: AppBreadcrumbProps) {
+export default function AppBreadcrumb() {
   const pathname = usePathname();
 
   if (pathname === "/") return null;
 
-  const items = generateBreadcrumbs(pathname, {
-    productName,
-    orderNumber,
-  });
+  const items = generateBreadcrumbs(pathname);
 
   return (
     <div className="w-full relative">

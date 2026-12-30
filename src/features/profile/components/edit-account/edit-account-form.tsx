@@ -8,6 +8,7 @@ import { getErrorMessage } from "@/src/lib/errors/get-error-message";
 import { updateProfileAction } from "../../actions/edit-account-actions";
 import { DatabaseProfile } from "../../services/profile-services";
 import { toast } from "@/components/ui/toast";
+import { useRouter } from "next/navigation";
 
 type EtitAccountFormProps = {
   profile: DatabaseProfile;
@@ -15,6 +16,7 @@ type EtitAccountFormProps = {
 
 function EtitAccountForm({ profile }: EtitAccountFormProps) {
   const [isPending, startTransition] = useTransition();
+  const router = useRouter();
 
   const {
     register,
@@ -43,6 +45,7 @@ function EtitAccountForm({ profile }: EtitAccountFormProps) {
           return;
         }
 
+        router.refresh();
         toast.add({ title: "changed", description: "information changed successfully" });
       } catch {
         // unexpected error (e.g. network / createClient throw)

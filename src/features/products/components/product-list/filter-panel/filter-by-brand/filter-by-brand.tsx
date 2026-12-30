@@ -2,7 +2,7 @@
 
 import { ChevronDown } from "lucide-react";
 import { useSearchParams } from "next/navigation";
-import type { DatabaseBrand } from "@/src/features/brands/servicies/brand-service";
+import type { DatabaseBrand } from "@/src/features/brands/services/brand-service";
 import { useUpdateFilters } from "@/src/features/products/hooks/use-update-filters";
 
 type FilterByBrandProps = {

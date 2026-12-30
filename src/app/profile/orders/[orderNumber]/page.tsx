@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Spinner } from "@/src/components/ui/Spinner";
-import OrderDetail from "@/src/features/profile/components/orders/order-details.ts/order-details";
+import OrderDetail from "@/src/features/profile/components/orders/order-details/order-details";
 import { Suspense } from "react";
 
 export const metadata: Metadata = {

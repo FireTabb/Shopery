@@ -1,0 +1,2 @@
+# Keep TypeScript files UTF-8 with LF
+*.ts text eol=lf

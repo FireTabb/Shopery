@@ -9,7 +9,7 @@ type WishlistPageProps = {
 
 function WishListPage({ wishlist }: WishlistPageProps) {
   return (
-    <div className="w-fullpx-4 py-12">
+    <div className="w-full px-4 py-12">
       {/* Page Title */}
       <h2 className="h5s text-center text-gray-900 mb-10">My Wishlist</h2>
 
@@ -42,14 +42,14 @@ function WishListPage({ wishlist }: WishlistPageProps) {
                     <Image
                       width={100}
                       height={100}
-                      src={item.image?.imageUrl || "/iamges/default.png"}
+                      src={item.image?.imageUrl || "/images/default.png"}
                       alt={item.image?.altText || "product_image"}
                       className="w-full h-full object-contain mix-blend-multiply p-2"
                     />
                   </div>
                   <div className="flex flex-col gap-1">
                     <Link
-                      href={`products/${item.slug}`}
+                      href={`/products/${item.slug}`}
                       className="bgr text-gray-900 font-medium hover:text-primary transition-colors cursor-pointer"
                     >
                       {item.name}
@@ -58,12 +58,16 @@ function WishListPage({ wishlist }: WishlistPageProps) {
                 </div>
 
                 {/* Price */}
-                <div className="flex items-center gap-2">
-                  <span className="bms text-gray-900">${item.price.toFixed(2)}</span>
-                  {item.price && (
+                {item.discountedPrice ? (
+                  <div className="flex items-center gap-2">
+                    <span className="bms text-gray-900">${item.discountedPrice.toFixed(2)}</span>
                     <span className="bsr text-gray-400 line-through">${item.price.toFixed(2)}</span>
-                  )}
-                </div>
+                  </div>
+                ) : (
+                  <div className="flex items-center gap-2">
+                    <span className="bms text-gray-900">${item.price.toFixed(2)}</span>
+                  </div>
+                )}
 
                 {/* Stock Status */}
                 <div>

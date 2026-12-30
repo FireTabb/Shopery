@@ -1,4 +1,4 @@
-import { getBrands } from "@/src/features/brands/servicies/brand-service";
+import { getBrands } from "@/src/features/brands/services/brand-service";
 import FilterByBrand from "./filter-by-brand";
 import { AppError } from "@/src/lib/errors/app-error";
 import { getErrorMessage } from "@/src/lib/errors/get-error-message";

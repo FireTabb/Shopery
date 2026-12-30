@@ -1,6 +1,6 @@
 import { AppError } from "@/src/lib/errors/app-error";
 import FilterByCategory from "./filter-by-category";
-import { getCategories } from "@/src/features/categories/servicies/category-service";
+import { getCategories } from "@/src/features/categories/services/category-service";
 import { getErrorMessage } from "@/src/lib/errors/get-error-message";
 
 async function FilterByCategoryLoader() {

@@ -52,6 +52,22 @@ export async function getCartItems() {
   return data;
 }
 
+export async function getCartProductIds() {
+  const supabase = await createClient();
+
+  const { data, error } = await supabase.from("cart_items").select("product_id");
+
+  if (error) {
+    throw new AppError({
+      message: "Failed to fetch cart product IDs.",
+      code: ERROR_CODES.CART_FETCH_FAILED,
+      cause: error,
+    });
+  }
+
+  return data.map((item) => item.product_id);
+}
+
 export async function getCartItem(productId: string) {
   const supabase = await createClient();
 

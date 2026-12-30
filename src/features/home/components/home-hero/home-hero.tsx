@@ -58,7 +58,7 @@ function HomeHero() {
                   <HeroSlide
                     image="/images/Image.png"
                     description="Free shipping on all your order. we deliver, you enjoy"
-                    title="Best Price, Best Servicies"
+                    title="Best Price, Best services"
                   />
                 </div>{" "}
                 <div className="embla__slide">

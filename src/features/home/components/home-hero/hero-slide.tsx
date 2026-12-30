@@ -1,6 +1,7 @@
 import Image from "next/image";
 import React from "react";
 import { IconButton } from "@/src/components/ui/icon-button";
+import Link from "next/link";
 
 export interface HeroSlideProps {
   image: string;
@@ -49,7 +50,9 @@ export function HeroSlide({
             <p className="bmr text-gray-5 max-w-md mt-1">{description}</p>
 
             {/* CTA Button */}
-            <IconButton>Shop Now </IconButton>
+            <Link href={"/products"}>
+              <IconButton>Shop Now </IconButton>
+            </Link>
           </div>
         </div>
       </div>

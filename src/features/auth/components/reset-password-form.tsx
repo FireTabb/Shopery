@@ -26,11 +26,19 @@ function ResetPasswordForm() {
 
   const onSubmit = (values: ResetPasswordFormValues) => {
     startTransition(async () => {
-      const result = await resetPasswordAction(values);
+      try {
+        const result = await resetPasswordAction(values);
 
-      if (!result.success) {
-        setError("root.server", { message: getErrorMessage(result.error.code) });
-        return;
+        if (!result.success) {
+          setError("root.server", {
+            message: getErrorMessage(result.error.code),
+          });
+          return;
+        }
+      } catch {
+        setError("root.server", {
+          message: "Something went wrong. Please try again.",
+        });
       }
     });
   };
@@ -98,7 +106,7 @@ function ResetPasswordForm() {
             disabled={isPending}
             className="w-full h-12 mt-2 bg-primary text-white rounded-full bms hover:bg-hard-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
-            {isPending ? "Waiting for Confirm..." : "Send Code"}
+            {isPending ? "Updating Password..." : "Reset Password"}
           </button>
           {errors.root?.server && (
             <p className="text-sm text-red-500">{errors.root.server.message}</p>

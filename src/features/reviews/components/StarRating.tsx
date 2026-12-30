@@ -8,6 +8,7 @@ type StarRatingProps = {
   message?: string[];
   onSetRating?: (rate: number) => void;
   allowHalf?: boolean;
+  value?: number;
 };
 
 type StarProps = {
@@ -26,13 +27,14 @@ function StarRating({
   size = 20,
   color = "#facc15",
   defaultRating = 0,
+  value,
   message = [],
   onSetRating,
 }: StarRatingProps) {
   const [finalRating, setFinalRating] = useState(defaultRating);
   const [hoverRating, setHoverRating] = useState<number | null>(null);
 
-  const currentRating = hoverRating ?? finalRating;
+  const currentRating = hoverRating ?? value ?? finalRating;
 
   const containerStyle: CSSProperties = {
     display: "flex",
@@ -61,7 +63,10 @@ function StarRating({
   };
 
   function handleSetFinalRating(rating: number) {
-    setFinalRating(rating);
+    if (value === undefined) {
+      setFinalRating(rating);
+    }
+
     onSetRating?.(rating);
   }
 

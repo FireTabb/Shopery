@@ -1,8 +1,10 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
+
 import { withActionResult } from "@/src/lib/errors/with-action-result";
 import { AppError } from "@/src/lib/errors/app-error";
-import { ActionResult } from "@/src/lib/errors/action-result";
+import type { ActionResult } from "@/src/lib/errors/action-result";
 import { ERROR_CODES } from "@/src/lib/errors/error-codes";
 import { createClient } from "@/src/lib/supabase/server";
 
@@ -57,6 +59,9 @@ export async function updateProfileAction(values: unknown): Promise<ActionResult
         cause: error,
       });
     }
+
+    revalidatePath("/profile/dashboard");
+    revalidatePath("/", "layout");
 
     return "Profile updated successfully";
   });

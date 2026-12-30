@@ -21,7 +21,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://shopery.example.com"), // TODO: replace with the real domain before deploy
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
   title: {
     default: "Shopery — Fresh Vegetables & Groceries Online",
     template: "%s | Shopery",
@@ -44,16 +44,12 @@ export const metadata: Metadata = {
   publisher: "Shopery",
   applicationName: "Shopery",
   category: "shopping",
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     type: "website",
     siteName: "Shopery",
     title: "Shopery — Fresh Vegetables & Groceries Online",
     description:
       "Farm-fresh vegetables, fruits, and everyday groceries delivered to your door. Shop online with Shopery.",
-    url: "/",
     locale: "en_US",
     images: [
       {

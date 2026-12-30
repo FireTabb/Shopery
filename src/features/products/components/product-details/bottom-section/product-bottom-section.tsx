@@ -13,7 +13,7 @@ type ProductButtomSectionProps = {
   currentUserId: string | null;
 };
 
-function ProductButtomSection({
+function ProductBottomSection({
   fullDescription,
   reviews,
   isSignedIn,
@@ -37,4 +37,4 @@ function ProductButtomSection({
   );
 }
 
-export default ProductButtomSection;
+export default ProductBottomSection;

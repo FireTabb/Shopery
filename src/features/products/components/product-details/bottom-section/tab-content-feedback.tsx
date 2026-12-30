@@ -51,26 +51,23 @@ function TabContentFeedback({
       </div>
 
       {/* =========================================
-        Load More Button
-        ========================================= */}
-      <div className="mt-4">
-        {/* TODO: Add onClick handler to load more reviews */}
-        <button
-          type="button"
-          className="px-6 py-2.5 rounded-full bg-primary/10 text-primary bss hover:bg-primary hover:text-white transition-colors"
-        >
-          Load More
-        </button>
-      </div>
-
-      {/* =========================================
         Add Review Form (Logged-in Users Only)
         ========================================= */}
-      <div className="mt-10 pt-8 border-t border-gray-100">
-        <h4 className="bms text-gray-900 mb-4">Write a Review</h4>
-
-        <ReviewForm productId={productId} />
-      </div>
+      {isSignedIn ? (
+        <div className="mt-10 pt-8 border-t border-gray-100">
+          <h4 className="bms text-gray-900 mb-4">Write a Review</h4>
+          <ReviewForm productId={productId} />
+        </div>
+      ) : (
+        <div className="w-full py-20 border border-green-gray-1 ">
+          <p className="text-center bgr">
+            Login to your account to write a comment!{" "}
+            <Link href="/login" className="text-primary hover:text-hard-primary">
+              Login
+            </Link>
+          </p>
+        </div>
+      )}
     </div>
   );
 }

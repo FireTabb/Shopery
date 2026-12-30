@@ -50,6 +50,22 @@ export async function getWishlist() {
   return data;
 }
 
+export async function getWishlistProductIds() {
+  const supabase = await createClient();
+
+  const { data, error } = await supabase.from("wishlist_items").select("product_id");
+
+  if (error) {
+    throw new AppError({
+      message: "Failed to fetch wishlist product IDs.",
+      code: ERROR_CODES.WISHLIST_FETCH_FAILED,
+      cause: error,
+    });
+  }
+
+  return data.map((item) => item.product_id);
+}
+
 export async function isProductInWishlist(productId: string) {
   const supabase = await createClient();
 

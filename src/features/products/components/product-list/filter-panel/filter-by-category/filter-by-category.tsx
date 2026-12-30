@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronDown } from "lucide-react";
-import type { DatabaseCategory } from "@/src/features/categories/servicies/category-service";
+import type { DatabaseCategory } from "@/src/features/categories/services/category-service";
 import { useSearchParams } from "next/navigation";
 import { useUpdateFilters } from "@/src/features/products/hooks/use-update-filters";
 

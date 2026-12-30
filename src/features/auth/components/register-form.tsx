@@ -7,6 +7,7 @@ import { registerSchema, type RegisterFormValues } from "../schemas/register-sch
 import { zodResolver } from "@hookform/resolvers/zod";
 import { registerAction } from "@/src/app/actions/auth-actions";
 import Link from "next/link";
+import { getErrorMessage } from "@/src/lib/errors/get-error-message";
 
 function RegisterForm() {
   // =========================================
@@ -28,7 +29,7 @@ function RegisterForm() {
       const result = await registerAction(values);
 
       if (!result.success) {
-        setError("root.server", { message: result.error.code });
+        setError("root.server", { message: getErrorMessage(result.error.code) });
         return;
       }
     });

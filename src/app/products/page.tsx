@@ -7,14 +7,13 @@ import { Suspense } from "react";
 export const metadata: Metadata = {
   title: "Shop All Products",
   description:
-    "Explore all products at Shopery — fresh vegetables, fruits, and everyday groceries. Filter by category, brand, tag, price, and rating, and sort by price or newest.",
+    "Explore all products at Shopery — fresh vegetables, fruits, and everyday groceries. Filter by category, brand, tag, price, and sort by price or newest.",
   keywords: [
     "Shopery products",
     "all groceries",
     "fresh vegetables",
     "shop groceries online",
     "filter by price",
-    "filter by rating",
     "sort groceries",
   ],
   alternates: {
@@ -24,8 +23,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Shopery",
     title: "Shop All Products | Shopery",
-    description:
-      "Explore all Shopery products — filter by category, brand, tag, price, and rating.",
+    description: "Explore all Shopery products — filter by category, brand, tag and price",
     url: "/products",
     locale: "en_US",
     images: [
@@ -40,8 +38,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Shop All Products | Shopery",
-    description:
-      "Explore all Shopery products — fresh vegetables, fruits, and groceries.",
+    description: "Explore all Shopery products — fresh vegetables, fruits, and groceries.",
     images: ["/og/og-default.jpg"],
   },
 };

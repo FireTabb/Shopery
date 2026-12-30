@@ -57,11 +57,10 @@ const websiteJsonLd = {
   "@type": "WebSite",
   name: "Shopery",
   url: "https://shopery.example.com", // TODO: replace with the real domain
-  description:
-    "Shopery — Fresh vegetables, fruits, and everyday groceries delivered to your door.",
+  description: "Shopery — Fresh vegetables, fruits, and everyday groceries delivered to your door.",
   potentialAction: {
     "@type": "SearchAction",
-    target: "https://shopery.example.com/search?q={search_term_string}", // TODO: adjust to your real search route
+    target: `${process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"}/products?search={search_term_string}`,
     "query-input": "required name=search_term_string",
   },
 };

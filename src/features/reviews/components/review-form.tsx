@@ -1,6 +1,6 @@
 "use client";
 
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import StarRating from "./StarRating";
@@ -14,6 +14,15 @@ type ReviewFormProps = {
 };
 
 function ReviewForm({ productId }: ReviewFormProps) {
+  const form = useForm<ReviewFormValues>({
+    resolver: zodResolver(reviewSchema),
+    defaultValues: {
+      productId,
+      rate: 0,
+      text: "",
+    },
+  });
+
   const {
     register,
     handleSubmit,
@@ -22,13 +31,11 @@ function ReviewForm({ productId }: ReviewFormProps) {
     clearErrors,
     reset,
     formState: { errors, isSubmitting },
-  } = useForm<ReviewFormValues>({
-    resolver: zodResolver(reviewSchema),
-    defaultValues: {
-      productId,
-      rate: 0,
-      text: "",
-    },
+  } = form;
+
+  const rate = useWatch({
+    control: form.control,
+    name: "rate",
   });
 
   const onSubmit = async (values: ReviewFormValues) => {
@@ -65,6 +72,7 @@ function ReviewForm({ productId }: ReviewFormProps) {
 
         <StarRating
           maxRating={5}
+          value={rate}
           onSetRating={(rate) =>
             setValue("rate", rate, {
               shouldDirty: true,

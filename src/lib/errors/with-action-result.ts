@@ -1,5 +1,5 @@
-
-import { ActionResult } from "./action-result";
+import { isRedirectError } from "next/dist/client/components/redirect-error";
+import type { ActionResult } from "./action-result";
 import { AppError } from "./app-error";
 import { ERROR_CODES } from "./error-codes";
 
@@ -13,6 +13,9 @@ export async function withActionResult<T>(
       data: await run(),
     };
   } catch (error) {
+    if (isRedirectError(error)) {
+      throw error;
+    }
     if (error instanceof AppError) {
       return {
         success: false,

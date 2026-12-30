@@ -1,7 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import type { DatabaseTag } from "@/src/features/tags/servicies/tag-service";
+import type { DatabaseTag } from "@/src/features/tags/services/tag-service";
 import { useUpdateFilters } from "@/src/features/products/hooks/use-update-filters";
 
 type FilterByTagProps = {

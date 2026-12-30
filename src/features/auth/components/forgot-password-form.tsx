@@ -1,6 +1,6 @@
 "use client";
 
-import { useTransition } from "react";
+import { useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { ForgotPasswordFormValues, forgotPasswordSchema } from "../schemas/forgot-password-schema";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -10,6 +10,7 @@ import { getErrorMessage } from "@/src/lib/errors/get-error-message";
 
 function ForgotPasswordForm() {
   const [isPending, startTransition] = useTransition();
+  const [isEmailSent, setIsEmailSent] = useState(false);
 
   const {
     register,
@@ -21,12 +22,24 @@ function ForgotPasswordForm() {
   });
 
   const onSubmit = (values: ForgotPasswordFormValues) => {
-    startTransition(async () => {
-      const result = await forgotPasswordAction(values);
+    setIsEmailSent(false);
 
-      if (!result.success) {
-        setError("root.server", { message: getErrorMessage(result.error.code) });
-        return;
+    startTransition(async () => {
+      try {
+        const result = await forgotPasswordAction(values);
+
+        if (!result.success) {
+          setError("root.server", {
+            message: getErrorMessage(result.error.code),
+          });
+          return;
+        }
+
+        setIsEmailSent(true);
+      } catch {
+        setError("root.server", {
+          message: "Something went wrong. Please try again.",
+        });
       }
     });
   };
@@ -65,10 +78,17 @@ function ForgotPasswordForm() {
             disabled={isPending}
             className="w-full h-12 mt-2 bg-primary text-white rounded-full bms hover:bg-hard-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
-            {isPending ? "Waiting for Confirm..." : "Send Code"}
+            {isPending ? "Sending..." : "Send Reset Link"}
           </button>
+
           {errors.root?.server && (
             <p className="text-sm text-red-500">{errors.root.server.message}</p>
+          )}
+
+          {isEmailSent && (
+            <p className="text-sm text-green-600">
+              Password reset email has been sent. Please check your inbox.
+            </p>
           )}
         </form>
 

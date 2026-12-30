@@ -31,7 +31,7 @@ function QuickViewPanel({ product }: ProductQuickViewProps) {
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 overflow-y-auto"
       onClick={closeQuickView}
     >
-      {/* Modal Container - Stops propagation so clicking inside doesn't close it */}
+      {/* Modal Container - Stops propagation so clicking inside don't close it */}
       <div
         className="relative w-full max-w-6xl bg-white rounded-2xl shadow-2xl flex flex-col lg:flex-row overflow-hidden my-auto"
         onClick={(e) => e.stopPropagation()}
