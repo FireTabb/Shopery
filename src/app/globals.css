@@ -149,7 +149,7 @@
 }
 
 /* =========================================
-   Display
+   Display  (reverted to original - fixed sizes)
    ========================================= */
 @utility d1r {
   @apply text-[72px] font-poppins text-gray-9 font-normal;
@@ -265,12 +265,15 @@
   @apply text-[12px] font-poppins text-gray-9 font-semibold;
 }
 
+/* =========================================
+   Layout
+   ========================================= */
 .wrapper {
-  @apply 2xl:mx-75 xl:mx-60 lg:mx-50 md:mx-30 mx-10;
+  @apply 2xl:mx-75 xl:mx-60 lg:mx-50 md:mx-30 sm:mx-10 mx-4;
 }
 
 section {
-  @apply my-20;
+  @apply my-10 md:my-20;
 }
 
 body {
@@ -304,9 +307,17 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px, solid, rgb(230, 230, 230);
+  border: 1px, solid, rgb(230, 230, 230); /* kept as-is (original typo) */
   color: #000000;
   transition: all 0.2s ease-in-out;
+}
+
+/* Hide embla arrows on mobile (pure CSS - safe) */
+@media (max-width: 767px) {
+  .embla__prev,
+  .embla__next {
+    display: none;
+  }
 }
 
 .embla__prev:hover,
@@ -388,10 +399,13 @@ body {
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground;
-  }
   html {
     @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-background text-foreground;
+    overflow-x: hidden;
   }
 }

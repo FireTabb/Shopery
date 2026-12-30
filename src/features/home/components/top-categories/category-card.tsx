@@ -12,9 +12,9 @@ const CategoryCard = ({ imageSrc, title, productCount, href = "#" }: CategoryCar
   return (
     <Link
       href={href}
-      className="group flex flex-col items-center justify-center p-6 bg-white rounded-2xl border-2 border-transparent shadow-sm hover:shadow-md transition-all duration-300 hover:border-green-500 w-full h-52.5"
+      className="group flex flex-col items-center justify-center p-4 md:p-6 bg-white rounded-2xl border-2 border-transparent shadow-sm hover:shadow-md transition-all duration-300 hover:border-green-500 w-full h-44 md:h-52.5"
     >
-      <div className="relative w-20 h-20 mb-4 group-hover:-translate-y-1 transition-transform duration-300">
+      <div className="relative w-16 h-16 md:w-20 md:h-20 mb-3 md:mb-4 group-hover:-translate-y-1 transition-transform duration-300">
         {imageSrc ? (
           <Image
             src={imageSrc}

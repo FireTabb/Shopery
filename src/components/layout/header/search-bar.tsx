@@ -21,11 +21,11 @@ function SearchBar() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="w-auto">
-      <div className="flex w-125 flex-nowrap h-11">
-        <div className="grow flex py-3 pl-4 justify-center items-center flex-nowrap border border-gray-3 rounded-l-[6px]">
+    <form onSubmit={handleSubmit} className="w-full sm:w-auto">
+      <div className="flex w-full sm:w-64 lg:w-125 flex-nowrap h-10 sm:h-11">
+        <div className="grow flex py-3 pl-3 sm:pl-4 justify-center items-center flex-nowrap border border-gray-3 rounded-l-[6px] min-w-0">
           <svg
-            className="w-6 h-6"
+            className="w-5 h-5 sm:w-6 sm:h-6 shrink-0"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -40,14 +40,14 @@ function SearchBar() {
           <input
             value={query}
             onChange={handleChange}
-            className="w-full mx-2 bmr focus:outline-none"
+            className="w-full mx-2 bmr focus:outline-none min-w-0"
             type="text"
             placeholder="Search"
           />
         </div>
         <button
           disabled={!query}
-          className="bg-primary w-25 text-white rounded-r-[6px] h-full hover:bg-hard-primary transition"
+          className="bg-primary w-20 sm:w-25 text-white rounded-r-[6px] h-full hover:bg-hard-primary transition bss shrink-0"
         >
           Search
         </button>

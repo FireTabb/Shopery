@@ -22,8 +22,14 @@ export default function AppBreadcrumb() {
 
   return (
     <div className="w-full relative">
-      <Image src={"/images/Breadcrumbs.png"} alt="" width={1920} height={200} />
-      <Breadcrumb className="absolute  wrapper top-1/2 -translate-y-1/2">
+      <Image
+        src={"/images/Breadcrumbs.png"}
+        alt=""
+        width={1920}
+        height={200}
+        className="w-full h-16 sm:h-24 md:h-32 lg:h-50 object-cover"
+      />
+      <Breadcrumb className="absolute wrapper top-1/2 -translate-y-1/2">
         <BreadcrumbList>
           {items.map((item, index) => (
             <React.Fragment key={item.href}>

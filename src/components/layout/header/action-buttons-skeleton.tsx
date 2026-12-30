@@ -2,8 +2,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 function ActionButtonsSkeleton() {
   return (
-    <div className="flex items-center gap-4 sm:gap-6">
-      <div className="flex items-center gap-4 sm:gap-5">
+    <div className="flex items-center gap-3 sm:gap-4 md:gap-6">
+      <div className="flex items-center gap-3 sm:gap-4 md:gap-5">
         {/* Wishlist Icon + Badge */}
         <div className="relative">
           <Skeleton className="w-6 h-6 rounded-md" />

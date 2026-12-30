@@ -46,13 +46,14 @@ export function ProfileDropDown({ userFullName }: { userFullName: string | null 
     <DropdownMenu>
       <DropdownMenuTrigger
         render={
-          <Button variant="outline">
-            {userFullName} <CircleUser className={`${!userFullName && "w-6! h-6!"}`} />
+          <Button variant="outline" className="px-2 sm:px-4" aria-label="Profile menu">
+            <span className="hidden sm:inline truncate max-w-40">{userFullName}</span>
+            <CircleUser className="w-6! h-6! shrink-0" />
           </Button>
         }
       />
 
-      <DropdownMenuContent className="w-40" align="start">
+      <DropdownMenuContent className="w-40 sm:w-44" align="end" sideOffset={8}>
         <DropdownMenuGroup>
           <Link href={"/profile/dashboard"} className="w-full">
             <DropdownMenuItem className="w-full">Profile</DropdownMenuItem>

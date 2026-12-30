@@ -23,7 +23,7 @@ async function TopSellingProducts() {
   } catch (error) {
     if (error instanceof AppError)
       return (
-        <section className="wrapper mt-35 flex items-center flex-col">
+        <section className="wrapper mt-16 md:mt-35 flex items-center flex-col">
           <p className="text-red-500">{getErrorMessage(error.code)}</p>
         </section>
       );
@@ -36,9 +36,9 @@ async function TopSellingProducts() {
     .slice(0, 5);
 
   return (
-    <section className="wrapper mt-35">
+    <section className="wrapper mt-16 md:mt-35">
       <SectionHeader header={"Best Seller Products"} href="/products" />
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 gap-8">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 gap-4 sm:gap-6 lg:gap-8">
         {products.map((product) => (
           <ProductCard
             key={product.id}

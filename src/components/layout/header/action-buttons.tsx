@@ -12,8 +12,8 @@ async function ActionButtons() {
 
   if (!user) {
     return (
-      <div className="flex items-center gap-4 sm:gap-6">
-        <div className="flex items-center gap-4 sm:gap-5 text-gray-9">
+      <div className="flex items-center gap-3 sm:gap-4 md:gap-6">
+        <div className="flex items-center gap-3 sm:gap-4 md:gap-5 text-gray-9">
           <Link
             href={"/login"}
             className="hover:text-primary relative transition-colors cursor-default"
@@ -53,9 +53,9 @@ async function ActionButtons() {
   }
 
   return (
-    <div className="flex items-center gap-4 sm:gap-6">
+    <div className="flex items-center gap-3 sm:gap-4 md:gap-6">
       {/* Icons */}
-      <div className="flex items-center gap-4 sm:gap-5 text-gray-9">
+      <div className="flex items-center gap-3 sm:gap-4 md:gap-5 text-gray-9">
         <Link
           href={"/wishlist"}
           className="hover:text-primary relative transition-colors cursor-default"
@@ -82,7 +82,6 @@ async function ActionButtons() {
         </Link>
 
         {/* User Icon */}
-
         <ProfileDropDown userFullName={`${profile.first_name} ${profile.last_name}`} />
       </div>
     </div>

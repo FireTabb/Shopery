@@ -11,7 +11,7 @@ async function TopCategory() {
   } catch (error) {
     if (error instanceof AppError)
       return (
-        <section className="wrapper mt-35 flex items-center flex-col">
+        <section className="wrapper mt-16 md:mt-35 flex items-center flex-col">
           <p className="text-red-500">{getErrorMessage(error.code)}</p>
         </section>
       );
@@ -22,7 +22,7 @@ async function TopCategory() {
   return (
     <section>
       <div className="bg-[#F2F5F3]">
-        <div className="py-20 wrapper">
+        <div className="py-10 md:py-20 wrapper">
           <SectionHeader header="Shop by Top Categories" href="/products" />
           <TopCategoriesSlider topTenCategories={categories.slice(0, 10)} />
         </div>

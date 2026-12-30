@@ -3,10 +3,10 @@ import Link from "next/link";
 function TopBar() {
   return (
     <div className="bg-gray-05 border-b border-gray-1 hidden sm:block">
-      <div className="container mx-auto max-w-330 px-4 py-2 flex justify-between items-center">
-        <div className="flex items-center gap-2 w-1/3 text-gray-6 bts">
+      <div className="container mx-auto max-w-330 px-4 py-2 flex justify-between items-center gap-2">
+        <div className="flex items-center gap-2 w-1/3 text-gray-6 bts min-w-0">
           <svg
-            className="w-4 h-4"
+            className="w-4 h-4 shrink-0"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -23,7 +23,10 @@ function TopBar() {
               d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"
             />
           </svg>
-          <span>Store Location: Lincoln- 344, Illinois, Chicago, USA</span>
+          <span className="truncate">
+            <span className="hidden md:inline">Store Location: </span>
+            Lincoln- 344, Illinois, Chicago, USA
+          </span>
         </div>
 
         {/* Logo */}
