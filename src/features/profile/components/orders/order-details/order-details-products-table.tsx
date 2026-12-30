@@ -18,7 +18,6 @@ function OrderDetailsProductsTable({ orderItems }: OrderDetailsProductsTableProp
 
       {/* Product Rows */}
       <div className="flex flex-col">
-        {/* TODO: Map through order.items array here */}
         {orderItems.map((orderItem) => (
           <div
             key={orderItem.id}

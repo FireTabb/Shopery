@@ -64,7 +64,6 @@ async function OrderDetail({ params }: OrderDetailProps) {
           <span className="bmr text-gray-500">{orderItems.length} Products</span>
         </div>
 
-        {/* TODO: Connect to order history route or back handler */}
         <Link
           href="/profile/orders"
           className="bms text-primary hover:text-hard-primary transition-colors w-fit"

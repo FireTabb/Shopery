@@ -29,13 +29,11 @@ async function CartPageSummary() {
       <div className="flex flex-col gap-4 mb-6 border-b border-gray-100 pb-6">
         <div className="flex justify-between items-center">
           <span className="bmr text-gray-500">Subtotal:</span>
-          {/* TODO: Replace with calculated subtotal */}
           <span className="bms text-gray-900">${summary.subtotal.toFixed(2)}</span>
         </div>
 
         <div className="flex justify-between items-center">
           <span className="bmr text-gray-500">Shipping:</span>
-          {/* TODO: Replace with calculated shipping cost */}
           <span className="bms text-gray-900">
             {summary.shipping === 0 ? "Free" : `$${summary.shipping.toFixed(2)}`}
           </span>
@@ -44,7 +42,6 @@ async function CartPageSummary() {
         {/* Added Discount Row */}
         <div className="flex justify-between items-center">
           <span className="bmr text-gray-500">Discount:</span>
-          {/* TODO: Replace with calculated discount amount */}
           <span className="bms text-red-500">-${summary.discount.toFixed(2)}</span>
         </div>
       </div>
@@ -54,7 +51,6 @@ async function CartPageSummary() {
         {/* Added Original Total Row */}
         <div className="flex justify-between items-center">
           <span className="bmr text-gray-500">Original Price:</span>
-          {/* TODO: Replace with original subtotal before discount */}
           <span className="bsr text-gray-400 line-through">
             ${summary.originalTotal.toFixed(2)}
           </span>
@@ -62,7 +58,6 @@ async function CartPageSummary() {
 
         <div className="flex justify-between items-center">
           <span className="bms text-gray-900">Total:</span>
-          {/* TODO: Replace with final calculated total */}
           <span className="bxm text-primary">${summary.finalTotal.toFixed(2)}</span>
         </div>
       </div>

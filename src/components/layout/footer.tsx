@@ -74,7 +74,7 @@ function Footer() {
               <svg className="w-6 h-6 fill-primary" viewBox="0 0 24 24">
                 <path d="M12 2L2 12h3v8h6v-6h2v6h6v-8h3L12 2z" />
               </svg>
-              <span className="text-2xl font-bold font-poppins text-white">Shoppery</span>
+              <span className="text-2xl font-bold font-poppins text-white">Shopery</span>
             </Link>
             <p className="bss text-gray-4 mb-4">
               Morbi cursus porttitor enim lobortis molestie. Duis gravida turpis dui, eget bibendum
@@ -200,7 +200,7 @@ function Footer() {
       {/* --- Bottom Bar (Copyright & Payment) --- */}
       <div className="bg-gray-9 border-t border-gray-8 py-6">
         <div className="container mx-auto px-4 max-w-330 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="bss text-gray-4">Shoppery eCommerce © 2021. All Rights Reserved</p>
+          <p className="bss text-gray-4">Shopery eCommerce © 2027. All Rights Reserved</p>
 
           {/* Payment Methods (Placeholders using div/text for simplicity) */}
           <div className="flex items-center gap-2">

@@ -14,7 +14,6 @@ function CheckoutPageSummary({ databaseCart }: CheckoutPageSummaryProps) {
   return (
     <>
       <div className="flex flex-col gap-4 mb-6 max-h-75 overflow-y-auto pr-2">
-        {/* TODO: Map through your orderItems array here */}
         {cart.map((item) => (
           <div key={item.id} className="flex items-center gap-4">
             <div className="w-16 h-16 bg-gray-50 rounded-lg overflow-hidden shrink-0 border border-gray-100 relative">

@@ -21,7 +21,7 @@ function CartPageItemList({ cart }: CartPageItemListProps) {
 
       {/* Cart Items */}
       <div className="flex flex-col">
-        {/* TODO: Map through your cartItems array here */}
+
         {cart.map((item) => (
           <div
             key={item.id}

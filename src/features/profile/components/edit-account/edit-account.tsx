@@ -30,7 +30,6 @@ async function EditAccount() {
       {/* =========================================
         Form Section
         ========================================= */}
-      {/* TODO: Connect form to your submit handler / server action */}
       <EditAccountForm profile={profile} />
     </div>
   );

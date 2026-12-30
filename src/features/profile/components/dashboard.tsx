@@ -34,7 +34,6 @@ async function Dashboard() {
         <div className="bg-white rounded-xl border border-gray-200 p-8 min-h-69.5 flex flex-col items-center justify-center text-center">
           {/* Avatar */}
           <div className="w-24 h-24 rounded-full overflow-hidden mb-4 bg-gray-100 shrink-0">
-            {/* TODO: Replace with Next.js <Image> if needed */}
             <Image src={"/images/default.png"} alt="profile-img" width={100} height={100} />
           </div>
 
@@ -45,7 +44,6 @@ async function Dashboard() {
           <span className="bsr text-gray-400 mb-4">Customer</span>
 
           {/* Edit Profile Action */}
-          {/* TODO: Connect to profile edit route or modal handler */}
           <Link
             href={"/profile/edit-account"}
             className="bgm text-primary hover:text-hard-primary transition-colors"

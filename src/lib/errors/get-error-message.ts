@@ -44,8 +44,6 @@ export function getErrorMessage(error: AppErrorCode): string {
       return "Failed to sign out. Please try again.";
     case ERROR_CODES.AUTH_USER_NOT_AUTHENTICATED:
       return "You must be logged in to perform this action.";
-    case ERROR_CODES.FEATURED_PRODUCT_FETCH_FAILEDD:
-      return "Failed to load your account profile. Please try again.";
     case ERROR_CODES.AUTH_PASSWORD_RESET_EMAIL_FAILED:
       return "We couldn't send the password reset email. Please try again.";
     case ERROR_CODES.AUTH_PASSWORD_UPDATE_FAILED:

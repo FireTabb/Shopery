@@ -35,7 +35,6 @@ function RegisterForm() {
     });
   };
 
-  // TODO: You can handle form logic (validation, submission) using react-hook-form and zod later.
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 

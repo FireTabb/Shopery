@@ -42,7 +42,6 @@ async function Orders() {
         Orders List
         ========================================= */}
       <div className="flex flex-col">
-        {/* TODO: Map through your orders data here */}
         {orders.map((order) => (
           <div
             key={order.orderNumber}
@@ -79,7 +78,6 @@ async function Orders() {
 
             {/* Action Link */}
             <div className="mt-2 md:mt-0 flex justify-end">
-              {/* TODO: Replace with Next.js <Link href={`/profile/orders/${order.id}`}> */}
               <Link
                 href={`/profile/orders/${order.orderNumber}`}
                 className="bms text-primary hover:text-hard-primary transition-colors whitespace-nowrap"

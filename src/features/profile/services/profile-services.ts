@@ -41,7 +41,7 @@ export async function getProfile() {
   if (error) {
     throw new AppError({
       message: "Failed to fetch user profile.",
-      code: ERROR_CODES.FEATURED_PRODUCT_FETCH_FAILEDD,
+      code: ERROR_CODES.PROFILE_FETCH_FAILED,
       cause: error,
     });
   }
