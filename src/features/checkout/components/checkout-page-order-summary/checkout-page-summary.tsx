@@ -20,7 +20,7 @@ function CheckoutPageSummary({ databaseCart }: CheckoutPageSummaryProps) {
               <Image
                 width={100}
                 height={100}
-                src={item.image.imageUrl || "/images/default.png"}
+                src={item.image?.imageUrl || "/images/default.png"}
                 alt={item.slug}
                 className="w-full h-full object-contain mix-blend-multiply p-1.5"
               />

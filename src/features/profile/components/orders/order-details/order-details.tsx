@@ -23,7 +23,7 @@ async function OrderDetail({ params }: OrderDetailProps) {
   } catch (error) {
     if (error instanceof AppError)
       return (
-        <section className="wrapper mt-35 flex items-center flex-col">
+        <section className="wrapper mt-16 md:mt-35 flex items-center flex-col">
           <p className="text-red-500">{getErrorMessage(error.code)}</p>
         </section>
       );
@@ -39,7 +39,7 @@ async function OrderDetail({ params }: OrderDetailProps) {
   } catch (error) {
     if (error instanceof AppError)
       return (
-        <section className="wrapper mt-35 flex items-center flex-col">
+        <section className="wrapper mt-16 md:mt-35 flex items-center flex-col">
           <p className="text-red-500">{getErrorMessage(error.code)}</p>
         </section>
       );
@@ -51,7 +51,7 @@ async function OrderDetail({ params }: OrderDetailProps) {
   const orderItems = databaseOrderItems.map((orderItem) => mapOrderItem(orderItem));
 
   return (
-    <div className="w-full max-w-246 mx-auto bg-white rounded-2xl border border-gray-200 p-6 sm:p-8">
+    <div className="w-full max-w-246 mx-auto bg-white rounded-2xl border border-gray-200 p-4 sm:p-6 md:p-8">
       {/* =========================================
         Header: Order Title & Back Link
         ========================================= */}

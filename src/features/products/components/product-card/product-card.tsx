@@ -19,7 +19,7 @@ function ProductCard({ product, isInWishlist, isInCart }: ProductCardProps) {
   const primaryImage = product.images.find((image) => image.isPrimary === true);
 
   return (
-    <article className="group relative w-full max-w-78 bg-white border border-gray-1 rounded-lg p-4 transition-all duration-300 hover:border-primary hover:shadow-[0_0_15px_rgba(0,178,7,0.15)] flex flex-col">
+    <article className="group relative w-full max-w-78 bg-white border border-gray-1 rounded-lg p-3 sm:p-4 transition-all duration-300 hover:border-primary hover:shadow-[0_0_15px_rgba(0,178,7,0.15)] flex flex-col">
       <Link
         href={`/products/${product.slug}`}
         className="absolute inset-0 z-10 rounded-lg"
@@ -27,7 +27,7 @@ function ProductCard({ product, isInWishlist, isInCart }: ProductCardProps) {
       />
 
       {/* badg */}
-      <div className="absolute top-4 left-4 z-1">
+      <div className="absolute top-2 sm:top-4 left-2 sm:left-4 z-1 flex flex-col gap-1 items-start">
         {product.discountPercentage && (
           <span className="bsr py-1 px-2 rounded-lg bg-red-500/80 text-white">
             Sale {product.discountPercentage}%
@@ -42,7 +42,7 @@ function ProductCard({ product, isInWishlist, isInCart }: ProductCardProps) {
       </div>
 
       {/* Image Container */}
-      <div className="relative w-full aspect-square mb-4 flex items-center justify-center p-4">
+      <div className="relative w-full aspect-square mb-4 flex items-center justify-center p-2 sm:p-4">
         {primaryImage?.imageUrl ? (
           <Image
             src={primaryImage.imageUrl}
@@ -56,7 +56,8 @@ function ProductCard({ product, isInWishlist, isInCart }: ProductCardProps) {
         )}
       </div>
 
-      <div className="absolute top-4 right-4 z-20 flex flex-col gap-2 opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
+      {/* Action buttons: always visible on mobile, hover-only on md+ */}
+      <div className="absolute top-2 sm:top-4 right-2 sm:right-4 z-20 flex flex-col gap-2 transition-all duration-300 md:opacity-0 md:translate-x-2 md:group-hover:opacity-100 md:group-hover:translate-x-0">
         <WishlistButton productId={product.id} isInWishlist={isInWishlist} />
         <QuickViewButton productId={product.id} />
       </div>
@@ -64,9 +65,9 @@ function ProductCard({ product, isInWishlist, isInCart }: ProductCardProps) {
       {/* Product Details */}
       <div className="mt-auto">
         <h3 className="bss text-gray-6 mb-1 line-clamp-1">{product.name}</h3>
-        <div className="flex items-center justify-between mt-2">
-          <div className="flex flex-col">
-            <div className="flex gap-1">
+        <div className="flex flex-col gap-2 mt-2 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col min-w-0 flex-1">
+            <div className="flex gap-1 flex-wrap">
               {product.discountedPrice ? (
                 <>
                   <span className="bms text-gray-9">${product.discountedPrice}</span>
@@ -76,12 +77,9 @@ function ProductCard({ product, isInWishlist, isInCart }: ProductCardProps) {
                 <span className="bms font-semibold text-gray-9">${product.price.toFixed(2)}</span>
               )}
             </div>
-
-            {/* Rating */}
             <ProductRating rating={product.rating} reviewCount={product.reviewCount} />
           </div>
-
-          <div className="relative z-20">
+          <div className="relative z-20 shrink-0 self-end sm:self-auto">
             <AddToCartButton productId={product.id} isInCart={isInCart} />
           </div>
         </div>

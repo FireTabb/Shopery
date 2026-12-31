@@ -1,4 +1,4 @@
-'use client'
+"use client";
 
 import Image from "next/image";
 
@@ -8,7 +8,7 @@ type TabContentDescriptionProps = {
 
 function TabContentDescription({ fullDescription }: TabContentDescriptionProps) {
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-16">
       {/* Left Column: Text & Features */}
       <div className="flex flex-col gap-6">
         {fullDescription?.split(".").map((sentence, key) => (

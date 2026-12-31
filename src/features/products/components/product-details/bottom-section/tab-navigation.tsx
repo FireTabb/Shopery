@@ -1,4 +1,4 @@
-'use client'
+"use client";
 
 type tab = "descriptions" | "feedback";
 
@@ -11,7 +11,7 @@ function TabNavigation({ activeTab, onActive }: TabNavigationProps) {
   return (
     <>
       {/* Tab Navigation */}
-      <div className="flex items-center justify-center border-b border-gray-200 mb-8 gap-8">
+      <div className="flex items-center justify-center border-b border-gray-200 mb-8 gap-4 sm:gap-8">
         <button
           type="button"
           onClick={() => onActive("descriptions")}

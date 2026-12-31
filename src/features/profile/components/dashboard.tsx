@@ -12,7 +12,7 @@ async function Dashboard() {
   } catch (error) {
     if (error instanceof AppError)
       return (
-        <section className="wrapper mt-35 flex items-center flex-col">
+        <section className="wrapper mt-16 md:mt-35 flex items-center flex-col">
           <p className="text-red-500">{getErrorMessage(error.code)}</p>
         </section>
       );
@@ -27,11 +27,11 @@ async function Dashboard() {
       {/* =========================================
         Profile & Billing Grid
         ========================================= */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-6">
         {/* =========================================
           Left Card: profile Profile Summary
           ========================================= */}
-        <div className="bg-white rounded-xl border border-gray-200 p-8 min-h-69.5 flex flex-col items-center justify-center text-center">
+        <div className="bg-white rounded-xl border border-gray-200 p-6 lg:p-8 min-h-69.5 flex flex-col items-center justify-center text-center">
           {/* Avatar */}
           <div className="w-24 h-24 rounded-full overflow-hidden mb-4 bg-gray-100 shrink-0">
             <Image src={"/images/default.png"} alt="profile-img" width={100} height={100} />
@@ -55,7 +55,7 @@ async function Dashboard() {
         {/* =========================================
           Right Card: Billing Address
           ========================================= */}
-        <div className="bg-white rounded-xl border border-gray-200 p-8 min-h-69.5 flex flex-col justify-center text-left">
+        <div className="bg-white rounded-xl border border-gray-200 p-6 lg:p-8 min-h-69.5 flex flex-col justify-center text-left">
           {/* Section Header */}
           <span className="bts text-gray-400 uppercase tracking-wider mb-3">Billing Address</span>
 
@@ -72,7 +72,7 @@ async function Dashboard() {
 
           {/* Contact Info */}
           <div className="flex flex-col gap-1 mb-5">
-            <span className="bgr text-gray-900">{user?.email}</span>
+            <span className="bgr text-gray-900 break-all">{user?.email}</span>
             <span className="bgr text-gray-900">{profile.phone}</span>
           </div>
         </div>

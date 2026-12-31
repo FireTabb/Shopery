@@ -15,13 +15,13 @@ const steps: { id: OrderStatus; label: string }[] = [
 function OrderDetailsOrderProgress({ status }: OrderDetailsOrderProgressProps) {
   if (status === "cancelled") {
     return (
-      <div className="py-8 border-t border-gray-100">
+      <div className="py-6 sm:py-8 border-t border-gray-100">
         <div className="flex flex-col items-center justify-center py-6 px-4 rounded-xl bg-red-50 border border-red-100">
           <div className="w-10 h-10 rounded-full bg-red-500 text-white flex items-center justify-center">
             <X className="w-5 h-5 stroke-[2.5]" />
           </div>
           <span className="bms text-red-600 mt-3">Order Cancelled</span>
-          <span className="bsr text-red-400 mt-1">This order has been cancelled.</span>
+          <span className="bsr text-red-400 mt-1 text-center">This order has been cancelled.</span>
         </div>
       </div>
     );
@@ -31,7 +31,7 @@ function OrderDetailsOrderProgress({ status }: OrderDetailsOrderProgressProps) {
   const isDelivered = status === "delivered";
 
   return (
-    <div className="py-8 border-t border-gray-100">
+    <div className="py-6 sm:py-8 border-t border-gray-100">
       <div className="grid grid-cols-4">
         {steps.map((step, idx) => {
           const isDone = idx < activeIndex || isDelivered;
@@ -67,7 +67,7 @@ function OrderDetailsOrderProgress({ status }: OrderDetailsOrderProgressProps) {
               </div>
 
               <span
-                className={`bsm mt-3 text-center ${
+                className={`btm sm:bsm mt-2 sm:mt-3 text-center px-1 ${
                   isActiveOrDone ? "text-primary" : "text-gray-700"
                 }`}
               >

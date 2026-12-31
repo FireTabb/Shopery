@@ -43,12 +43,12 @@ export default function ProfileNavigation() {
   };
 
   return (
-    <aside className="w-full max-h-fit max-w-78 bg-white rounded-xl border border-gray-100 shadow-sm py-7 select-none">
-      <div className="px-6 mb-6">
+    <aside className="w-full lg:max-w-78 bg-white rounded-xl border border-gray-100 shadow-sm py-2 lg:py-7 select-none overflow-hidden">
+      <div className="hidden lg:block px-6 mb-6">
         <h3 className="bls text-gray-900">Navigation</h3>
       </div>
 
-      <nav className="flex flex-col">
+      <nav className="flex flex-row lg:flex-col overflow-x-auto lg:overflow-visible">
         {tabs.map((tab) => {
           const isActive = pathname === tab.href || pathname.startsWith(`${tab.href}/`);
           const Icon = tab.icon;
@@ -57,13 +57,15 @@ export default function ProfileNavigation() {
             <Link
               key={tab.href}
               href={tab.href}
-              className={`w-full flex tabs-center gap-4 px-6 py-4 transition-colors relative text-left ${
+              className={`flex items-center gap-2 lg:gap-4 px-4 lg:px-6 py-3 lg:py-4 transition-colors relative text-left shrink-0 whitespace-nowrap ${
                 isActive
                   ? "bg-primary/10 text-gray-900"
                   : "text-gray-400 hover:text-primary hover:bg-gray-50"
               }`}
             >
-              {isActive && <span className="absolute left-0 top-0 bottom-0 w-1 bg-primary" />}
+              {isActive && (
+                <span className="hidden lg:block absolute left-0 top-0 bottom-0 w-1 bg-primary" />
+              )}
 
               <Icon
                 className={`w-5 h-5 shrink-0 transition-colors ${
@@ -85,7 +87,7 @@ export default function ProfileNavigation() {
           type="button"
           disabled={isPending}
           onClick={handleSubmit}
-          className="w-full flex tabs-center cursor-pointer gap-4 px-6 py-4 transition-colors relative text-left text-gray-400 hover:text-red-500 hover:bg-red-50 disabled:opacity-50"
+          className="flex tabs-center cursor-pointer gap-2 lg:gap-4 px-4 lg:px-6 py-3 lg:py-4 transition-colors relative text-left text-gray-400 hover:text-red-500 hover:bg-red-50 disabled:opacity-50 shrink-0 whitespace-nowrap"
         >
           <LogOut className="w-5 h-5 shrink-0 transition-colors" />
           <span className="bmr">{isPending ? "Logging out..." : "Log-out"}</span>

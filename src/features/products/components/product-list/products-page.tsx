@@ -72,7 +72,7 @@ async function ProductsPage({ searchParams }: ProductsPageProps) {
         <section className="wrapper">
           <FilterPanel foundProductsCount={0} params={filter} />
 
-          <div className="py-10 text-center">
+          <div className="py-6 md:py-10 text-center">
             <p className="text-red-500">{getErrorMessage(error.code)}</p>
 
             <Link href="/products" className="text-primary underline mt-2 inline-block">
@@ -97,7 +97,7 @@ async function ProductsPage({ searchParams }: ProductsPageProps) {
       <FilterPanel foundProductsCount={totalCount} params={filter} />
 
       {databaseProducts.length === 0 ? (
-        <div className="w-full py-10 text-center bgs">
+        <div className="w-full py-6 md:py-10 text-center bgs">
           <p>No product found</p>
         </div>
       ) : (

@@ -21,7 +21,7 @@ function ProfileLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
       <Header />
-      <section className="flex gap-6 wrapper justify-center">
+      <section className="flex flex-col lg:flex-row gap-6 wrapper justify-center">
         <Suspense fallback={<Spinner />}>
           <ProfileNavigation />
         </Suspense>

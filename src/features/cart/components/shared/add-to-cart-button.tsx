@@ -47,7 +47,7 @@ function AddToCardButton({ productId }: AddToCardButtonProps) {
   }
 
   return (
-    <div className="h-full! flex justify-center w-full!">
+    <div className="h-12 flex justify-center w-full!">
       <Button
         disabled={isPending}
         onClick={handleAddToCart}

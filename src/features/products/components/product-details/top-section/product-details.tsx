@@ -10,7 +10,7 @@ interface ProductQuickViewProps {
 function ProductDetails({ product }: ProductQuickViewProps) {
   return (
     <div className="w-full">
-      <div className="flex flex-col lg:flex-row gap-10 mb-16">
+      <div className="flex flex-col lg:flex-row gap-6 lg:gap-10 mb-8 lg:mb-16">
         {/* =========================================
             Left Section: Image Gallery
             ========================================= */}
@@ -19,7 +19,7 @@ function ProductDetails({ product }: ProductQuickViewProps) {
         {/* =========================================
             Right Section: Product Details
             ========================================= */}
-        <div className="w-full lg:w-1/2 p-6 lg:p-8 flex flex-col justify-center">
+        <div className="w-full lg:w-1/2 p-4 sm:p-6 lg:p-8 flex flex-col justify-center">
           <ProductDetailsHead product={product} />
 
           <hr className="border-gray-100 mb-6" />

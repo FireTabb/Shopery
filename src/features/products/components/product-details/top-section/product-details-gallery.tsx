@@ -3,7 +3,7 @@
 import useEmblaCarousel from "embla-carousel-react";
 import { useState, useEffect } from "react";
 import Image from "next/image";
-import type { ProductImage } from "../../../types/product"; 
+import type { ProductImage } from "../../../types/product";
 import { ChevronDown, ChevronUp } from "lucide-react";
 
 type ProductDetailsImageGalleryProps = {
@@ -12,11 +12,11 @@ type ProductDetailsImageGalleryProps = {
 
 function ProductDetailsImageGallery({ images }: ProductDetailsImageGalleryProps) {
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
-  
+
   const [emblaThumbsRef, emblaThumbsApi] = useEmblaCarousel({
     dragFree: true,
     containScroll: "keepSnaps",
-    axis: "y", 
+    axis: "y",
   });
 
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -54,31 +54,30 @@ function ProductDetailsImageGallery({ images }: ProductDetailsImageGalleryProps)
   }
 
   return (
-    <div className="w-full lg:w-1/2 p-6 lg:p-8 flex gap-4 lg:gap-6">
-      
+    <div className="w-full lg:w-1/2 p-4 sm:p-6 lg:p-8 flex gap-3 sm:gap-4 lg:gap-6">
       {/* Thumbnails Sidebar */}
       <div className="flex flex-col items-center gap-2 shrink-0">
-        <button 
+        <button
           type="button"
           onClick={scrollPrev}
           className="p-1 text-gray-400 hover:text-primary transition-colors"
         >
           <ChevronUp className="w-5 h-5" />
         </button>
-        
+
         {/* Embla Thumbs Viewport */}
         <div className="overflow-hidden h-75 lg:h-100" ref={emblaThumbsRef}>
-          {/* 
-            FIX: Removed 'h-full' from the inner container. 
-            It must grow naturally to allow Embla to calculate the scroll height. 
+          {/*
+            FIX: Removed 'h-full' from the inner container.
+            It must grow naturally to allow Embla to calculate the scroll height.
           */}
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-2 sm:gap-3">
             {images.map((image, index) => (
               <button
                 type="button"
                 key={index}
                 onClick={() => onThumbClick(index)}
-                className={`relative w-16 h-16 lg:w-20 lg:h-20 rounded-lg overflow-hidden border-2 transition-all flex-[0_0_auto] ${
+                className={`relative w-14 h-14 sm:w-16 sm:h-16 lg:w-20 lg:h-20 rounded-lg overflow-hidden border-2 transition-all flex-[0_0_auto] ${
                   selectedIndex === index
                     ? "border-primary"
                     : "border-transparent hover:border-gray-300"
@@ -96,7 +95,7 @@ function ProductDetailsImageGallery({ images }: ProductDetailsImageGalleryProps)
           </div>
         </div>
 
-        <button 
+        <button
           type="button"
           onClick={scrollNext}
           className="p-1 text-gray-400 hover:text-primary transition-colors"
@@ -128,7 +127,6 @@ function ProductDetailsImageGallery({ images }: ProductDetailsImageGalleryProps)
           ))}
         </div>
       </div>
-
     </div>
   );
 }

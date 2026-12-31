@@ -8,17 +8,20 @@ function ProductDetailsPageSkeleton() {
           Top Section: Product Info
       ========================================= */}
       <div className="w-full">
-        <div className="flex flex-col lg:flex-row gap-10 mb-16">
+        <div className="flex flex-col lg:flex-row gap-6 lg:gap-10 mb-8 lg:mb-16">
           {/* =========================================
               Left Section: Image Gallery
           ========================================= */}
-          <div className="w-full lg:w-1/2 p-6 lg:p-8 flex gap-4 lg:gap-6">
+          <div className="w-full lg:w-1/2 p-4 sm:p-6 lg:p-8 flex gap-3 sm:gap-4 lg:gap-6">
             {/* Thumbnails Sidebar */}
             <div className="flex flex-col items-center gap-2 shrink-0">
               <Skeleton className="w-7 h-7 rounded-md" />
-              <div className="flex flex-col gap-3">
+              <div className="flex flex-col gap-2 sm:gap-3">
                 {Array.from({ length: 4 }).map((_, index) => (
-                  <Skeleton key={index} className="w-16 h-16 lg:w-20 lg:h-20 rounded-lg" />
+                  <Skeleton
+                    key={index}
+                    className="w-14 h-14 sm:w-16 sm:h-16 lg:w-20 lg:h-20 rounded-lg"
+                  />
                 ))}
               </div>
               <Skeleton className="w-7 h-7 rounded-md" />
@@ -31,10 +34,10 @@ function ProductDetailsPageSkeleton() {
           {/* =========================================
               Right Section: Product Details
           ========================================= */}
-          <div className="w-full lg:w-1/2 p-6 lg:p-8 flex flex-col justify-center">
+          <div className="w-full lg:w-1/2 p-4 sm:p-6 lg:p-8 flex flex-col justify-center">
             {/* Head: Title & Stock Badge */}
-            <div className="flex items-center gap-3 mb-2">
-              <Skeleton className="h-7 w-64 rounded-md" />
+            <div className="flex flex-wrap items-center gap-3 mb-2">
+              <Skeleton className="h-7 w-48 sm:w-64 rounded-md" />
               <Skeleton className="h-6 w-20 rounded-md" />
             </div>
 
@@ -49,19 +52,19 @@ function ProductDetailsPageSkeleton() {
             </div>
 
             {/* Pricing Section */}
-            <div className="flex items-center gap-3 mb-6">
+            <div className="flex flex-wrap items-center gap-3 mb-6">
               <Skeleton className="h-5 w-16 rounded-md" />
               <Skeleton className="h-6 w-20 rounded-md" />
               <Skeleton className="h-6 w-16 rounded-md" />
             </div>
 
             {/* Brand & Share Actions */}
-            <div className="flex items-center justify-between mb-6">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
               <div className="flex items-center gap-2">
                 <Skeleton className="h-4 w-14 rounded-md" />
                 <Skeleton className="h-4 w-24 rounded-md" />
               </div>
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3 flex-wrap">
                 <Skeleton className="h-4 w-20 rounded-md" />
                 {Array.from({ length: 4 }).map((_, index) => (
                   <Skeleton key={index} className="w-8 h-8 rounded-full" />
@@ -109,19 +112,19 @@ function ProductDetailsPageSkeleton() {
         ========================================= */}
         <div className="w-full">
           {/* Tab Navigation */}
-          <div className="flex items-center gap-8 border-b border-gray-100 mb-8">
+          <div className="flex items-center justify-center gap-4 sm:gap-8 border-b border-gray-100 mb-8">
             <div className="flex flex-col items-center gap-2 pb-3">
-              <Skeleton className="h-5 w-28 rounded-md" />
+              <Skeleton className="h-5 w-24 sm:w-28 rounded-md" />
               <Skeleton className="h-0.5 w-full rounded-full" />
             </div>
             <div className="flex flex-col items-center gap-2 pb-3">
-              <Skeleton className="h-5 w-28 rounded-md" />
+              <Skeleton className="h-5 w-24 sm:w-28 rounded-md" />
               <Skeleton className="h-0.5 w-full rounded-full opacity-0" />
             </div>
           </div>
 
           {/* Tab Content: Descriptions */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-16">
             {/* Left Column: Text */}
             <div className="flex flex-col gap-6">
               <Skeleton className="h-4 w-full rounded-md" />

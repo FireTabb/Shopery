@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import CheckoutPageContent from "@/src/features/checkout/components/checkout-page-content";
+import CheckoutPageSkeleton from "@/src/features/checkout/components/checkout-page-skeleton";
 import { Suspense } from "react";
 
 export const metadata: Metadata = {
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 
 function CheckoutPage() {
   return (
-    <Suspense fallback={<p className="wrapper">Loading...</p>}>
+    <Suspense fallback={<CheckoutPageSkeleton />}>
       <CheckoutPageContent />
     </Suspense>
   );

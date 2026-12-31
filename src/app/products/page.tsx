@@ -50,7 +50,7 @@ type PageProps = {
 async function Page({ searchParams }: PageProps) {
   return (
     <div>
-      <Suspense fallback={<ProductSkeleton productGridCols={4} productNumber={4} />}>
+      <Suspense fallback={<ProductSkeleton productGridCols={6} productNumber={4} />}>
         <ProductsPage searchParams={searchParams} />
       </Suspense>
     </div>

@@ -24,7 +24,6 @@ function ProductsPagination({ currentPage, totalPages, invalidPage }: ProductsPa
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
-  // if page number was more than total number, we send user to the page 1
   useEffect(() => {
     if (!invalidPage) return;
     const params = new URLSearchParams(searchParams.toString());
@@ -33,7 +32,6 @@ function ProductsPagination({ currentPage, totalPages, invalidPage }: ProductsPa
     router.replace(queryString ? `${pathname}?${queryString}` : pathname);
   }, [invalidPage, pathname, router, searchParams]);
 
-  // handling page changes
   function handlePageChange(page: number) {
     const params = new URLSearchParams(searchParams.toString());
 
@@ -46,7 +44,6 @@ function ProductsPagination({ currentPage, totalPages, invalidPage }: ProductsPa
     router.push(`${pathname}?${params.toString()}`);
   }
 
-  // handling ellipsis and visible pages
   const pages = Array.from({ length: totalPages }, (_, index) => index + 1);
   const visiblePages = pages.filter(
     (page) => page === 1 || page === totalPages || Math.abs(page - currentPage) <= 1,
@@ -63,7 +60,7 @@ function ProductsPagination({ currentPage, totalPages, invalidPage }: ProductsPa
               handlePageChange(currentPage - 1);
             }}
             tabIndex={currentPage <= 1 ? -1 : undefined}
-            className={`rounded-full mr-4 border border-gray-4 ${currentPage <= 1 ? "pointer-events-none opacity-50" : ""}`}
+            className={`rounded-full mr-2 sm:mr-4 border border-gray-4 ${currentPage <= 1 ? "pointer-events-none opacity-50" : ""}`}
             text=""
           />
         </PaginationItem>
@@ -102,7 +99,7 @@ function ProductsPagination({ currentPage, totalPages, invalidPage }: ProductsPa
               handlePageChange(currentPage + 1);
             }}
             tabIndex={currentPage >= totalPages ? -1 : undefined}
-            className={`rounded-full ml-4 border border-gray-4 ${currentPage >= totalPages ? "pointer-events-none opacity-50" : ""}`}
+            className={`rounded-full ml-2 sm:ml-4 border border-gray-4 ${currentPage >= totalPages ? "pointer-events-none opacity-50" : ""}`}
             text=""
           />
         </PaginationItem>
