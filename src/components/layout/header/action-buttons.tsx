@@ -43,9 +43,11 @@ async function ActionButtons() {
   let cartItemsCount;
   let profile;
   try {
-    wishlistCount = await getWishlistProductCount();
-    cartItemsCount = await getCartItemsCount();
-    profile = await getProfile();
+    [wishlistCount, cartItemsCount, profile] = await Promise.all([
+      getWishlistProductCount(),
+      getCartItemsCount(),
+      getProfile(),
+    ]);
   } catch (error) {
     if (error instanceof AppError) return null;
 

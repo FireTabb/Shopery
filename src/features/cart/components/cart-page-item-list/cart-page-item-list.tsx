@@ -51,7 +51,9 @@ function CartPageItemList({ cart }: CartPageItemListProps) {
 
             <div className="md:col-span-3">
               <span className="bts text-gray-500 uppercase block mb-1">Subtotal</span>
-              <span className="bms text-gray-900">${(item.price * item.quantity).toFixed(2)}</span>
+              <span className="bms text-gray-900">
+                ${((item.discountedPrice ?? item.price) * item.quantity).toFixed(2)}
+              </span>
             </div>
 
             <div className="md:col-span-3 flex justify-end">

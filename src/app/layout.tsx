@@ -1,24 +1,16 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Noto_Sans, Playfair_Display } from "next/font/google";
+import { Noto_Sans, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import ProductQuickViewProvider from "../features/products/components/product-quick-view/quick-view-contex/product-quick-view-provider";
 import QueryProvider from "@/src/components/providers/query-provider";
 import { Toaster } from "@/components/ui/toast";
+import Header from "../components/layout/header/header";
+import Footer from "../components/layout/footer";
 
 const playfairDisplayHeading = Playfair_Display({ subsets: ["latin"], variable: "--font-heading" });
 
 const notoSans = Noto_Sans({ subsets: ["latin"], variable: "--font-sans" });
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
@@ -97,8 +89,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         "font-poppins",
         "h-full",
         "antialiased",
-        geistSans.variable,
-        geistMono.variable,
         "font-sans",
         notoSans.variable,
         playfairDisplayHeading.variable,
@@ -106,7 +96,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <QueryProvider>
+          <Header />
           <ProductQuickViewProvider>{children}</ProductQuickViewProvider>
+          <Footer />
         </QueryProvider>
         <Toaster />
       </body>

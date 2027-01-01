@@ -6,8 +6,6 @@ import React, { useState } from "react";
 function SearchBar() {
   const [query, setQuery] = useState("");
 
-  //   const searchParams = useSearchParams();
-  //   const pathname = usePathname();
   const router = useRouter();
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement>) {

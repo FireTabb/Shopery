@@ -1,14 +1,10 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import axios from "axios";
-import type { DatabaseProduct } from "../../services/product-service";
+import { productQueryOptions } from "../../queries/product-queries";
 import QuickViewPanel from "./quick-view-panel/quick-view-panel";
 import { mapProduct } from "../../mapper/product.mapper";
-
-type ProductResponse = {
-  product: DatabaseProduct;
-};
+import QuickViewPanelSkeleton from "./quick-view-panel/quick-view-panel-skeleton";
 
 function ProductQuickView({ productId }: { productId: string }) {
   const {
@@ -16,23 +12,10 @@ function ProductQuickView({ productId }: { productId: string }) {
     isError,
     isPending,
     error,
-  } = useQuery({
-    queryKey: ["products", productId],
-    queryFn: async () => {
-      if (!productId) {
-        throw new Error("Product ID is missing");
-      }
-
-      const { data } = await axios.get<ProductResponse>(`/api/products/${productId}`);
-      return data.product;
-    },
-
-    enabled: !!productId,
-    retry: 0,
-  });
+  } = useQuery(productQueryOptions(productId));
 
   if (isPending) {
-    return <div>Loading product...</div>;
+    return <QuickViewPanelSkeleton />;
   }
 
   if (isError) {
@@ -41,11 +24,7 @@ function ProductQuickView({ productId }: { productId: string }) {
 
   const product = mapProduct(databaseProduct);
 
-  return (
-    <div>
-      <QuickViewPanel product={product} />
-    </div>
-  );
+  return <QuickViewPanel product={product} />;
 }
 
 export default ProductQuickView;

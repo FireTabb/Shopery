@@ -57,7 +57,7 @@ function ProductCard({ product, isInWishlist, isInCart }: ProductCardProps) {
       </div>
 
       {/* Action buttons: always visible on mobile, hover-only on md+ */}
-      <div className="absolute top-2 sm:top-4 right-2 sm:right-4 z-20 flex flex-col gap-2 transition-all duration-300 md:opacity-0 md:translate-x-2 md:group-hover:opacity-100 md:group-hover:translate-x-0">
+      <div className="absolute top-2 sm:top-4 right-2 sm:right-4 z-20 flex flex-col gap-2 transition-all duration-300 xl:opacity-0 xl:translate-x-2 xl:group-hover:opacity-100 xl:group-hover:translate-x-0">
         <WishlistButton productId={product.id} isInWishlist={isInWishlist} />
         <QuickViewButton productId={product.id} />
       </div>

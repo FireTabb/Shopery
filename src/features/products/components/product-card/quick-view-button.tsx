@@ -2,6 +2,8 @@
 
 import clsx from "clsx";
 import { useProductQuickView } from "@/src/features/products/components/product-quick-view/quick-view-contex/use-product-quick-view";
+import { useQueryClient } from "@tanstack/react-query";
+import { productQueryOptions } from "../../queries/product-queries";
 
 type QuickViewButtonProps = {
   productId: string;
@@ -9,14 +11,17 @@ type QuickViewButtonProps = {
 
 function QuickViewButton({ productId }: QuickViewButtonProps) {
   const { openQuickView } = useProductQuickView();
+  const queryClient = useQueryClient();
 
-  const handleClick = () => {
-    openQuickView(productId);
+  const handlePrefetch = () => {
+    queryClient.query(productQueryOptions(productId)).catch(() => {});
   };
 
   return (
     <button
-      onClick={handleClick}
+      onMouseEnter={handlePrefetch}
+      onFocus={handlePrefetch}
+      onClick={() => openQuickView(productId)}
       className={clsx(
         "w-10 h-10 rounded-full flex items-center justify-center",
         "bg-white text-gray-8 border border-gray-1 shadow-sm",

@@ -66,7 +66,7 @@ function Footer() {
                   href={"/profile/dashboard"}
                   className="bss text-gray-4 hover:text-white transition-colors"
                 >
-                  My Account
+                  Dashboard
                 </Link>
               </li>
               <li>
@@ -94,7 +94,7 @@ function Footer() {
           </div>
 
           <div className="col-span-1 lg:col-span-2">
-            <h4 className="bms font-semibold text-white mb-4">Helps</h4>
+            <h4 className="bms font-semibold text-white mb-4">Help</h4>
             <ul className="flex flex-col gap-3">
               <li>
                 <Link href="#" className="bss text-gray-4 hover:text-white transition-colors">
@@ -120,7 +120,7 @@ function Footer() {
           </div>
 
           <div className="col-span-1 lg:col-span-2">
-            <h4 className="bms font-semibold text-white mb-4">Proxy</h4>
+            <h4 className="bms font-semibold text-white mb-4">Pages</h4>
             <ul className="flex flex-col gap-3">
               <li>
                 <Link

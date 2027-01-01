@@ -38,10 +38,12 @@ async function CartPageSummary() {
           </span>
         </div>
 
-        <div className="flex justify-between items-center">
-          <span className="bmr text-gray-500">Discount:</span>
-          <span className="bms text-red-500">-${summary.discount.toFixed(2)}</span>
-        </div>
+        {summary.discount > 0 && (
+          <div className="flex justify-between items-center">
+            <span className="bmr text-gray-500">Discount:</span>
+            <span className="bms text-red-500">-${summary.discount.toFixed(2)}</span>
+          </div>
+        )}
       </div>
 
       <div className="flex flex-col gap-3 mb-8">
